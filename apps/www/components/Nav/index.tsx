@@ -1,28 +1,173 @@
-import Link from 'next/link'
-import { Button } from 'ui'
+'use client'
 
-import OpensteadWordmark from './OpensteadWordmark'
+import ScrollProgress from 'components/ScrollProgress'
+import { getMenu } from 'data/nav'
+import { useSendTelemetryEvent } from 'lib/telemetry'
+import { usePathname } from 'next/navigation'
+import React, { useRef, useState } from 'react'
+import { Button, cn, FloatingPlate } from 'ui'
+import { TopNavMenu, TopNavMenuItem, TopNavMenuLink } from 'ui-patterns/TopNav/TopNavMenu'
+import { TopNavMenuToggle } from 'ui-patterns/TopNav/TopNavMenuToggle'
 
-interface Props { hideNavbar: boolean }
+import GitHubButton from './GitHubButton'
+import { getLinkComponent } from './MenuItem'
+import { MobileMenu } from './MobileMenu'
+import RightClickBrandLogo from './RightClickBrandLogo'
+import { DASHBOARD_SIGN_IN_URL, DASHBOARD_SIGN_UP_URL } from '@/lib/dashboard-links'
 
-const Nav = ({ hideNavbar }: Props) => {
-  if (hideNavbar) return null
+interface Props {
+  hideNavbar: boolean
+  stickyNavbar?: boolean
+}
+
+const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const menu = getMenu()
+  const sendTelemetryEvent = useSendTelemetryEvent()
+
+  const isGAWeekSection = pathname?.startsWith('/ga-week')
+  const isStateOfStartupsPage = pathname?.startsWith('/state-of-startups')
+  const disableStickyNav = isGAWeekSection || !stickyNavbar
+  const showLaunchWeekNavMode = isGAWeekSection && !open
+
+  const [scrolled, setScrolled] = React.useState(false)
+  React.useEffect(() => {
+    if (!isStateOfStartupsPage) return
+    const handleScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [isStateOfStartupsPage])
+
+  const isTransparent = isStateOfStartupsPage && !scrolled && !open
+
+  const handleMenuToggle = () => setOpen(!open)
+  const handleMenuClose = () => setOpen(false)
+
+  if (hideNavbar) {
+    return null
+  }
 
   return (
-    <div className="sticky top-0 z-40 border-b border-border bg-background">
-      <nav aria-label="Main navigation" className="section-container flex h-(--header-height) items-center justify-between">
-        <Link href="/" aria-label="Openstead home"><OpensteadWordmark /></Link>
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-6 md:flex">
-            <Link href="/#products" className="text-sm text-foreground-lighter hover:text-foreground">Platform</Link>
-            <a href="https://v3.dashboard.openstead.tech/settings/billing" className="text-sm text-foreground-lighter hover:text-foreground">Pricing</a>
-            <a href="https://github.com/openstead-tech" className="text-sm text-foreground-lighter hover:text-foreground">GitHub</a>
+    <>
+      <div
+        className={cn(
+          'sticky top-0 z-40 transform',
+          disableStickyNav && 'relative',
+          isStateOfStartupsPage && 'fixed left-0 right-0'
+        )}
+        style={{ transform: 'translate3d(0,0,999px)' }}
+        data-nav-transparent={isTransparent ? '' : undefined}
+      >
+        <div
+          className={cn(
+            'absolute inset-0 h-full w-full bg-background transition-all duration-300',
+            !showLaunchWeekNavMode && !isTransparent && 'opacity-100!',
+            showLaunchWeekNavMode && 'bg-transparent! dark:bg-black!',
+            isGAWeekSection && 'dark:bg-alternative!',
+            isTransparent && 'bg-transparent! dark:bg-transparent! opacity-100!'
+          )}
+        />
+        <nav
+          className={cn(
+            `relative z-40 border-default max-lg:border-b transition-all duration-300`,
+            showLaunchWeekNavMode && 'border-muted border-b bg-transparent',
+            isTransparent && 'border-transparent'
+          )}
+        >
+          <div className="section-container flex justify-between h-(--header-height)">
+            <div className="flex items-center flex-1 sm:items-stretch justify-between">
+              <div className="flex items-center">
+                <div className="flex items-center shrink-0">
+                  <RightClickBrandLogo />
+                </div>
+                <TopNavMenu className="hidden lg:flex ml-5.5">
+                  {menu.primaryNav.map((menuItem) =>
+                    menuItem.hasDropdown ? (
+                      <TopNavMenuItem key={menuItem.title} label={menuItem.title}>
+                        {menuItem.dropdown}
+                      </TopNavMenuItem>
+                    ) : (
+                      <TopNavMenuLink
+                        key={menuItem.title}
+                        linkAs={getLinkComponent(menuItem.url)}
+                        href={menuItem.url}
+                      >
+                        {menuItem.title}
+                      </TopNavMenuLink>
+                    )
+                  )}
+                </TopNavMenu>
+              </div>
+              <div className="flex items-center gap-2 opacity-0 animate-fade-in scale-100! delay-300">
+                <GitHubButton />
+                      {isStateOfStartupsPage ? (
+                        <FloatingPlate rounded="md" className="hidden lg:inline-flex">
+                          <Button asChild>
+                            <a
+                              href={DASHBOARD_SIGN_IN_URL}
+                              onClick={() =>
+                                sendTelemetryEvent({
+                                  action: 'sign_in_button_clicked',
+                                  properties: { buttonLocation: 'Header Nav' },
+                                })
+                              }
+                            >
+                              Sign in
+                            </a>
+                          </Button>
+                        </FloatingPlate>
+                      ) : (
+                        <Button className="hidden lg:inline-flex" asChild>
+                          <a
+                            href={DASHBOARD_SIGN_IN_URL}
+                            onClick={() =>
+                              sendTelemetryEvent({
+                                action: 'sign_in_button_clicked',
+                                properties: { buttonLocation: 'Header Nav' },
+                              })
+                            }
+                          >
+                            Sign in
+                          </a>
+                        </Button>
+                      )}
+                      <Button variant="primary" className="hidden lg:inline-flex" asChild>
+                        <a
+                          href={DASHBOARD_SIGN_UP_URL}
+                          onClick={() =>
+                            sendTelemetryEvent({
+                              action: 'start_project_button_clicked',
+                              properties: { buttonLocation: 'Header Nav' },
+                            })
+                          }
+                        >
+                          Start your project
+                        </a>
+                      </Button>
+
+              </div>
+            </div>
+            <TopNavMenuToggle
+              ref={menuButtonRef}
+              isOpen={open}
+              onClick={handleMenuToggle}
+              className="self-center lg:hidden"
+            />
           </div>
-          <Button asChild size="small"><a href="https://v3.dashboard.openstead.tech/login">Sign in</a></Button>
-          <Button variant="primary" asChild size="small"><a href="https://v3.dashboard.openstead.tech/register">Get started</a></Button>
-        </div>
-      </nav>
-    </div>
+        </nav>
+
+        <ScrollProgress />
+      </div>
+      <MobileMenu
+        open={open}
+        menu={menu}
+        toggleRef={menuButtonRef}
+        onLinkClick={handleMenuClose}
+        className="lg:hidden"
+      />
+    </>
   )
 }
 

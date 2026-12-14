@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { FrameworksSection } from './_components/FrameworksSection'
 import { HomeContent } from './_components/HomeContent'
 import { DEFAULT_META_DESCRIPTION } from '@/lib/constants'
 import {
@@ -61,7 +62,7 @@ export default function HomePage() {
           ),
         }}
       />
-      <HomeContent />
+      <HomeContent frameworksSlot={<FrameworksSection />} />
     </>
   )
 }

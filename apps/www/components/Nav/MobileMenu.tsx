@@ -7,7 +7,6 @@ import { useState, type ComponentProps, type MouseEvent, type RefObject } from '
 import { MobileNavAccountActions } from 'ui-patterns/MobileNav/MobileNavAccountActions'
 import { MobileNavDrawer } from 'ui-patterns/MobileNav/MobileNavDrawer'
 import { MobileNavTabs } from 'ui-patterns/MobileNav/MobileNavTabs'
-import { SignedInSwitch } from 'ui-patterns/SignedInSwitch/SignedInSwitch'
 import { TextLink } from 'ui-patterns/TextLink'
 
 import MenuItem from './MenuItem'
@@ -53,15 +52,10 @@ export const MobileMenu = ({ open, menu, toggleRef, onLinkClick, className }: Mo
       onClick={handleDrawerClick}
       className={className}
       footer={
-        <SignedInSwitch
-          signedIn={<MobileNavAccountActions isLoggedIn dashboardHref="/dashboard/projects" />}
-          signedOut={
-            <MobileNavAccountActions
-              isLoggedIn={false}
-              onSignInClick={handleSignInClick}
-              onSignUpClick={handleSignUpClick}
-            />
-          }
+        <MobileNavAccountActions
+          isLoggedIn={false}
+          onSignInClick={handleSignInClick}
+          onSignUpClick={handleSignUpClick}
         />
       }
     >
@@ -134,7 +128,7 @@ const SubMenu = ({ menuItem }: { menuItem: Menu['primaryNav'][number] }) => {
         <div className="flex flex-col gap-1 leading-3!">
           <span>Features</span>
           <span className="text-foreground-lighter text-xs leading-4">
-            Explore what you can build with Openstead.
+            Explore everything you can do with Supabase.
           </span>
         </div>
         <ChevronRight

@@ -24,14 +24,15 @@ export default () => {
       ),
       subheading: (
         <>
-          Openstead is the managed platform for building with Postgres. <br className="hidden md:block" />
-          Start a project, connect your app, and ship from one place.
+          Supabase is the Postgres development platform. <br className="hidden md:block" />
+          Start your project with a Postgres database, Authentication, instant APIs, Edge Functions,
+          Realtime subscriptions, Storage, and Vector embeddings.
         </>
       ),
       image: '/images/index/gradient-bg.png',
       cta: {
         label: 'Start your project',
-        link: 'https://v3.dashboard.openstead.tech/register',
+        link: 'https://app.supabase.com',
       },
       secondaryCta: {
         label: 'Documentation',
