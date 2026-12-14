@@ -1,0 +1,15 @@
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+.turbo/
+**/.turbo/
+.env
+.env.*
+!.env.*.example
+*.tsbuildinfo
+.DS_Store
+apps/www/next-env.d.ts
+apps/www/app/api-v2/md/content.generated.ts
+apps/www/.generated/
+apps/www/public/.well-known/agent-skills/index.json

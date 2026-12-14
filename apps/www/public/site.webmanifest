@@ -1,0 +1,9 @@
+{
+  "name": "Openstead",
+  "short_name": "Openstead",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f5f5f5",
+  "icons": [{"src": "/brand-assets/openstead-mark.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
