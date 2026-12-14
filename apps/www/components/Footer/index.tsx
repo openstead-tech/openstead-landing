@@ -139,7 +139,7 @@ const Footer = (props: Props) => {
                     <h6 className="text-foreground overwrite text-base">{segment.title}</h6>
                     <ul className="mt-4 space-y-2">
                       {segment.links.map(({ text, url }) => (
-                        <li key={url}>
+                        <li key={`${text}_${url}`}>
                           <a href={url} className="text-sm text-foreground-lighter hover:text-foreground">
                             {text}
                           </a>
