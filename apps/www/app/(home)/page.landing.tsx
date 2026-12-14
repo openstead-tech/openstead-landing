@@ -9,11 +9,9 @@ import {
   softwareApplicationSchema,
   websiteSchema,
 } from '@/lib/json-ld'
-import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
   alternates: {
-    ...mdAlternates('index'),
     canonical: 'https://openstead.tech',
   },
 }
@@ -21,7 +19,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema()) }}

@@ -6,7 +6,6 @@ import codeHikeTheme from 'config/code-hike.theme.json' with { type: 'json' }
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 
-import redirects from './lib/redirects/index.js'
 import remotePatterns from './lib/remotePatterns.js'
 import rewrites from './lib/rewrites.js'
 import securityHeaders from './lib/security-headers.js'
@@ -42,7 +41,7 @@ const withBundleAnalyzer = bundleAnalyzer({
  */
 const nextConfig = {
   basePath: '',
-  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+  pageExtensions: ['landing.ts', 'landing.tsx'],
   trailingSlash: false,
   transpilePackages: [
     'ui',
@@ -210,25 +209,6 @@ const nextConfig = {
         ],
       },
     ]
-  },
-  async rewrites() {
-    return {
-      afterFiles: rewrites,
-      fallback: [
-        {
-          source: '/:path(.*\\.md)',
-          destination: '/api-v2/md-404/:path',
-        },
-        {
-          source: '/:path*',
-          has: [{ type: 'header', key: 'accept', value: '.*text/(markdown|\\*).*' }],
-          destination: '/api-v2/md-404/:path*',
-        },
-      ],
-    }
-  },
-  async redirects() {
-    return redirects
   },
   typescript: {
     // On previews, typechecking is run via GitHub Action only for efficiency
