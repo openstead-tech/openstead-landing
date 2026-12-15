@@ -7,6 +7,12 @@ export function proxy(request: NextRequest) {
   const isLandingAsset =
     pathname === '/' ||
     pathname === '/site.webmanifest' ||
+    pathname === '/rss.xml' ||
+    pathname === '/changelog' ||
+    pathname.startsWith('/changelog/') ||
+    pathname === '/changelog-rss.xml' ||
+    pathname.startsWith('/changelog-rss/') ||
+    pathname === '/changelog.md' ||
     PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 
   // Product, docs, pricing, and legal pages in the source template are not yet
