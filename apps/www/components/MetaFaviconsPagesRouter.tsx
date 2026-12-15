@@ -32,7 +32,7 @@ export const MetaFaviconsPagesRouter = ({
         <link key={link.rel} {...link} />
       ))}
       {includeRssXmlFeed && (
-        <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
+        <link rel="alternate" type="application/rss+xml" title="Openstead Updates" href={`${basePath}/rss.xml`} />
       )}
       {includeManifest && <link rel="manifest" href={`${basePath}${route}/manifest.json`} />}
     </Head>

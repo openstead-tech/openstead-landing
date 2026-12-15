@@ -285,103 +285,64 @@ await fs.writeFile(
 
 console.log(`✅ Generated static content with ${latestBlogPosts.length} latest blog posts`)
 
-// Generate blog and changelog RSS feed
+// Generate RSS from the same MDX source as /blog. Explicit publisher metadata
+// prevents inherited Supabase posts from appearing in Openstead's feed.
 try {
-  const allBlogPosts = await getAllBlogPosts()
-
-  // Transform posts to RSS format
-  const xmlEncode = (str) => {
-    if (str === undefined || str === null) {
-      return ''
-    }
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;')
-  }
-
-  const generateRssItem = (post) => {
-    const encodedTitle = xmlEncode(post.title)
-    const encodedPath = xmlEncode(post.path || post.url || `/blog/${post.slug}`)
-    const encodedDescription = xmlEncode(post.description)
-    const formattedDate = dayjs(post.date)
-      .utcOffset(0, true)
-      .format('ddd, DD MMM YYYY HH:mm:ss [-0700]')
-
-    return `<item>
-  <guid>https://supabase.com${encodedPath}</guid>
-  <title>${encodedTitle}</title>
-  <link>https://supabase.com${encodedPath}</link>
-  <description>${encodedDescription}</description>
-  <pubDate>${formattedDate}</pubDate>
-</item>
-`
-  }
-
-  const formattedDate =
-    allBlogPosts.length > 0
-      ? dayjs(allBlogPosts[0].date)
-          .utcOffset(0, true)
-          .startOf('day')
-          .format('ddd, DD MMM YYYY HH:mm:ss [-0700]')
-      : dayjs().utcOffset(0, true).startOf('day').format('ddd, DD MMM YYYY HH:mm:ss [-0700]')
-
-  const rss = `
-  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-      <title>Supabase Blog</title>
-      <link>https://supabase.com</link>
-      <description>Latest news from Supabase</description>
-      <language>en</language>
-      <lastBuildDate>${formattedDate}</lastBuildDate>
-      <atom:link href="https://supabase.com/rss.xml" rel="self" type="application/rss+xml"/>
-      ${allBlogPosts.map(generateRssItem).join('')}
-    </channel>
-  </rss>
-`
-
-  // Write RSS feed to public directory
-  const rssPath = path.join(__dirname, '../public/rss.xml')
-  await fs.writeFile(rssPath, rss.trim(), 'utf8')
-  console.log(`✅ Generated RSS feed with ${allBlogPosts.length} entries`)
+  const items = (await getAllBlogPosts())
+    .filter((post) =>
+      typeof post.publisher === 'string' && post.publisher.toLowerCase() === 'openstead' &&
+      post.draft !== true &&
+      Number.isFinite(new Date(post.date).getTime()) &&
+      new Date(post.date).getTime() <= Date.now()
+    )
+    .map((post) => ({
+      title: post.title,
+      description: post.description,
+      url: `https://openstead.tech${post.url}`,
+      publishedAt: post.date,
+    }))
+  const xmlEncode = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Openstead Updates</title>
+    <link>https://openstead.tech</link>
+    <description>News and product updates from Openstead Inc.</description>
+    <language>en</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="https://openstead.tech/rss.xml" rel="self" type="application/rss+xml"/>
+    ${items.map((item) => `<item><guid>${xmlEncode(item.url)}</guid><title>${xmlEncode(item.title)}</title><link>${xmlEncode(item.url)}</link><description>${xmlEncode(item.description)}</description><pubDate>${new Date(item.publishedAt).toUTCString()}</pubDate></item>`).join('')}
+  </channel>
+</rss>`
+  await fs.writeFile(path.join(__dirname, '../public/rss.xml'), rss, 'utf8')
+  console.log(`✅ Generated Openstead RSS feed with ${items.length} entries`)
 } catch (error) {
-  console.warn('Error generating RSS feed:', error)
+  console.warn('Error generating Openstead RSS feed:', error)
 }
 
-// Changelog RSS + changelog.md → sourced from supabase/changelog entries/*.md (private repo).
-// Missing secret: warns and skips outside Vercel, but fails Vercel builds so they can't
-// publish stale generated changelog files. Generic CI (typecheck/lint on GitHub Actions)
-// has no access to this secret and isn't publishing anything, so it only warns too.
+// Changelog RSS + changelog.md are sourced from openstead-tech/changelog.
 async function generateChangelogContent() {
-  const appId = process.env.CHANGELOG_SYNC_APP_ID
-  const installationId = process.env.CHANGELOG_SYNC_APP_INSTALLATION_ID
-  const privateKey = process.env.CHANGELOG_SYNC_APP_PRIVATE_KEY
-
-  if (!appId || !installationId || !privateKey) {
-    if (process.env.VERCEL) {
-      throw new Error('CHANGELOG_SYNC_APP_* env vars not set — cannot generate changelog content')
-    }
-    console.warn('⚠️  CHANGELOG_SYNC_APP_* env vars not set — skipping changelog RSS/md generation')
-    return
-  }
+  const appId = process.env.OPENSTEAD_CHANGELOG_APP_ID
+  const installationId = process.env.OPENSTEAD_CHANGELOG_INSTALLATION_ID
+  const privateKey = process.env.OPENSTEAD_CHANGELOG_PRIVATE_KEY
 
   const { getPublishedChangelogEntries, fetchChangelogEntryFilesFromTarball, CHANGE_TYPE_LABELS } =
     await import('../lib/changelog-entries-core.mjs')
   const { generateChangelogRssXml, generateChangelogTagRssXml, labelToFileSlug } =
     await import('../lib/changelog-rss.mjs')
-  const { createAppAuth } = await import('@octokit/auth-app')
   const { Octokit } = await import('@octokit/core')
-  const octokit = new Octokit({
-    authStrategy: createAppAuth,
-    auth: { appId, installationId, privateKey: privateKey.replace(/\\n/g, '\n') },
-  })
+  const appConfigured = appId && installationId && privateKey
+  const octokit = appConfigured
+    ? new Octokit({
+        authStrategy: (await import('@octokit/auth-app')).createAppAuth,
+        auth: { appId, installationId, privateKey: privateKey.replace(/\\n/g, '\n') },
+      })
+    : new Octokit()
 
   // Single tarball request — fetching each entry file individually trips
   // GitHub's secondary rate limit once the entries directory gets large.
   const files = await fetchChangelogEntryFilesFromTarball(octokit, {
-    owner: 'supabase',
+    owner: 'openstead-tech',
     repo: 'changelog',
     entriesPath: 'entries',
   })
@@ -438,13 +399,13 @@ async function generateChangelogContent() {
       date,
       changeType,
       products,
-      `[supabase.com/changelog/${entry.slug}](https://supabase.com/changelog/${entry.slug})`,
+      `[openstead.tech/changelog/${entry.slug}](https://openstead.tech/changelog/${entry.slug})`,
     ]
       .filter(Boolean)
       .join(' · ')
     return [`## ${entry.frontmatter.title}`, meta, entry.summary].filter(Boolean).join('\n\n')
   })
-  const changelogMd = `# Supabase Changelog\n\n${mdSections.join('\n\n---\n\n')}\n`
+  const changelogMd = `# Openstead Changelog\n\n${mdSections.join('\n\n---\n\n')}\n`
   const changelogMdPath = path.join(__dirname, '../public/changelog.md')
   await fs.writeFile(changelogMdPath, changelogMd, 'utf8')
   console.log(`✅ Generated changelog.md (${entries.length} entries)`)
@@ -464,7 +425,7 @@ async function generateChangelogContent() {
     const productsYaml = (entry.frontmatter.affected_products ?? [])
       .map((p) => `  - ${p}`)
       .join('\n')
-    const pageUrl = `https://supabase.com/changelog/${entry.slug}`
+    const pageUrl = `https://openstead.tech/changelog/${entry.slug}`
     const entryMd = `---
 slug: ${entry.slug}
 published: ${published}

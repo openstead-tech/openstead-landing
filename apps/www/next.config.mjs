@@ -88,6 +88,13 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/rss.xml',
+        headers: [
+          { key: 'Content-Type', value: 'application/rss+xml; charset=utf-8' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
+      {
         source: '/changelog-rss.xml',
         headers: [
           { key: 'Content-Type', value: 'application/rss+xml; charset=utf-8' },

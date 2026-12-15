@@ -93,7 +93,7 @@ describe('markdown alternate drift', () => {
 
   it('changelog entry page gates its .md alternate on CHANGELOG_PAGES membership', async () => {
     const source = await fs.readFile(
-      path.join(process.cwd(), 'pages', 'changelog', '[slug].tsx'),
+      path.join(process.cwd(), 'pages', 'changelog', '[slug].landing.tsx'),
       'utf-8'
     )
     expect(

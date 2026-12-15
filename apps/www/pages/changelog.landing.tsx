@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { parseAsArrayOf, parseAsString, useQueryState } from 'nuqs'
 import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 import { useEffect, useMemo, useState } from 'react'
-import { Badge, Button, cn, IconYCombinator, Input } from 'ui'
+import { Badge, Button, cn, Input } from 'ui'
 
 import { ChangelogInlineMarkdown } from '@/components/Changelog/ChangelogInlineMarkdown'
 import { ChangelogLlmMarkdownButton } from '@/components/Changelog/ChangelogLlmMarkdownButton'
@@ -48,8 +48,8 @@ import { mdxSerialize } from '@/lib/mdx/mdxSerialize'
 const FEATURED_COUNT = 3
 
 const TITLE = 'Changelog'
-const DESCRIPTION = 'New updates and improvements to Supabase'
-const CHANGELOG_URL = 'https://supabase.com/changelog'
+const DESCRIPTION = 'New updates and improvements to Openstead'
+const CHANGELOG_URL = 'https://openstead.tech/changelog'
 
 type FeaturedEntry = {
   slug: string
@@ -105,12 +105,12 @@ export default function ChangelogPage(props: PageProps) {
     name: TITLE,
     description: DESCRIPTION,
     items: props.allIndex.map((item) => ({
-      url: `https://supabase.com/changelog/${item.slug}`,
+      url: `https://openstead.tech/changelog/${item.slug}`,
       name: stripTitleMarkdown(item.title),
     })),
   })
   const breadcrumbJsonLd = breadcrumbListSchema([
-    { name: 'Home', url: 'https://supabase.com' },
+    { name: 'Home', url: 'https://openstead.tech' },
     { name: TITLE, url: CHANGELOG_URL },
   ])
   return (
@@ -266,7 +266,7 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="RSS feed for the Supabase changelog"
+          title="RSS feed for the Openstead changelog"
           href="/changelog-rss.xml"
         />
       </Head>
@@ -276,7 +276,7 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
         openGraph={{
           title: TITLE,
           description: DESCRIPTION,
-          url: 'https://supabase.com/changelog',
+          url: 'https://openstead.tech/changelog',
           type: 'article',
         }}
       />
@@ -479,7 +479,9 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
             </div>
           )}
 
-          {filteredIndex != null ? (
+          {allIndex.length === 0 ? (
+            <p className="py-12 text-foreground-lighter">No Openstead updates have been published yet.</p>
+          ) : filteredIndex != null ? (
             <section aria-label="Filtered changelog entries" className="min-w-0">
               {filteredIndex.length === 0 ? (
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -585,21 +587,6 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
                   <ChangelogTimelineList items={restIndex} omitOuterTimelineBorder />
                 </section>
               )}
-              <div className="hidden lg:grid">
-                <div className="col-span-12 -ml-8 mb-8 lg:mb-0 self-start lg:sticky lg:top-0 lg:col-span-4 lg:-mt-20 lg:pt-20">
-                  <div className="flex w-full items-baseline border-b pb-4 lg:gap-8 lg:border-none lg:pb-0">
-                    <Link
-                      href="https://www.ycombinator.com/companies/supabase"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hidden lg:flex -ml-2 text-foreground-lighter hover:text-foreground"
-                      title="YCombinator —  Summer 2020"
-                    >
-                      <IconYCombinator size={16} className="text-current" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
             </section>
           )}
         </div>

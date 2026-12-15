@@ -25,7 +25,7 @@ function buildItemsXml(sorted) {
   return sorted
     .map((e) => {
       const encodedTitle = xmlEncodeRss(e.title)
-      const canonicalUrl = `https://supabase.com/changelog/${e.slug}`
+      const canonicalUrl = `https://openstead.tech/changelog/${e.slug}`
       const encodedCanonical = xmlEncodeRss(canonicalUrl)
       const pubDate = formatRssPubDate(e.sortDate)
       return `      <item>
@@ -63,12 +63,12 @@ export function generateChangelogRssXml(entries) {
   return `
   <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
-      <title>Supabase Changelog</title>
-      <link>https://supabase.com/changelog</link>
-      <description>Product updates and improvements from Supabase</description>
+      <title>Openstead Changelog</title>
+      <link>https://openstead.tech/changelog</link>
+      <description>Product updates and improvements from Openstead</description>
       <language>en</language>
       <lastBuildDate>${lastBuildDate}</lastBuildDate>
-      <atom:link href="https://supabase.com/changelog-rss.xml" rel="self" type="application/rss+xml"/>
+      <atom:link href="https://openstead.tech/changelog-rss.xml" rel="self" type="application/rss+xml"/>
 ${buildItemsXml(sorted)}
   </channel>
 </rss>
@@ -97,14 +97,14 @@ export function generateChangelogTagRssXml(allEntries, tag) {
     ? formatRssPubDate(sorted[0].sortDate)
     : formatRssPubDate(dayjs().toISOString())
 
-  const feedUrl = `https://supabase.com/changelog-rss/${fileSlug}.xml`
+  const feedUrl = `https://openstead.tech/changelog-rss/${fileSlug}.xml`
 
   return `
   <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
-      <title>Supabase Changelog · ${displayLabel}</title>
-      <link>https://supabase.com/changelog</link>
-      <description>${displayLabel} updates and improvements from Supabase</description>
+      <title>Openstead Changelog · ${displayLabel}</title>
+      <link>https://openstead.tech/changelog</link>
+      <description>${displayLabel} updates and improvements from Openstead</description>
       <language>en</language>
       <lastBuildDate>${lastBuildDate}</lastBuildDate>
       <atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>

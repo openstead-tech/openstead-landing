@@ -37,7 +37,7 @@ const ChangelogDetailPage = ({
   hasMarkdownVariant,
 }: PageProps) => {
   const plainTitle = stripTitleMarkdown(title)
-  const url = `https://supabase.com/changelog/${slug}`
+  const url = `https://openstead.tech/changelog/${slug}`
   const techArticleJsonLd = techArticleSchema({
     url,
     headline: plainTitle,
@@ -45,7 +45,7 @@ const ChangelogDetailPage = ({
     datePublished: created_at,
   })
   const breadcrumbJsonLd = breadcrumbListSchema([
-    { name: 'Changelog', url: 'https://supabase.com/changelog' },
+    { name: 'Changelog', url: 'https://openstead.tech/changelog' },
     { name: plainTitle, url },
   ])
   return (
@@ -68,7 +68,7 @@ const ChangelogDetailPage = ({
         description={plainTitle}
         openGraph={{
           title: plainTitle,
-          url: `https://supabase.com/changelog/${slug}`,
+          url: `https://openstead.tech/changelog/${slug}`,
           type: 'article',
           article: {
             publishedTime: created_at,

@@ -6,7 +6,7 @@ import {
   getPublishedChangelogEntries,
 } from './changelog-entries-core.mjs'
 
-const CHANGELOG_REPO_OWNER = 'supabase'
+const CHANGELOG_REPO_OWNER = 'openstead-tech'
 const CHANGELOG_REPO_NAME = 'changelog'
 const CHANGELOG_ENTRIES_PATH = 'entries'
 
@@ -52,18 +52,22 @@ export type ChangelogEntry = {
 }
 
 function createChangelogRepoOctokit() {
+  const appId = process.env.OPENSTEAD_CHANGELOG_APP_ID
+  const installationId = process.env.OPENSTEAD_CHANGELOG_INSTALLATION_ID
+  const privateKey = process.env.OPENSTEAD_CHANGELOG_PRIVATE_KEY
+  if (!appId || !installationId || !privateKey) return new Octokit()
   return new Octokit({
     authStrategy: createAppAuth,
     auth: {
-      appId: process.env.CHANGELOG_SYNC_APP_ID,
-      installationId: process.env.CHANGELOG_SYNC_APP_INSTALLATION_ID,
-      privateKey: process.env.CHANGELOG_SYNC_APP_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+      appId,
+      installationId,
+      privateKey: privateKey.replace(/\\n/g, '\n'),
     },
   })
 }
 
 /**
- * supabase/changelog is the source of truth — no fallback source. If this
+ * openstead-tech/changelog is the source of truth. If this
  * throws (outage, misconfigured App access, etc.), it propagates so the
  * failure is loud and visible rather than silently degrading to a stale or
  * differently-shaped data source.
