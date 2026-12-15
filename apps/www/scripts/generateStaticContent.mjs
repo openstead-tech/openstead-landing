@@ -329,8 +329,6 @@ async function generateChangelogContent() {
 
   const { getPublishedChangelogEntries, fetchChangelogEntryFilesFromTarball, CHANGE_TYPE_LABELS } =
     await import('../lib/changelog-entries-core.mjs')
-  const { generateChangelogRssXml, generateChangelogTagRssXml, labelToFileSlug } =
-    await import('../lib/changelog-rss.mjs')
   const { Octokit } = await import('@octokit/core')
   const appConfigured = appId && installationId && privateKey
   const octokit = appConfigured
@@ -349,46 +347,10 @@ async function generateChangelogContent() {
   })
   const entries = getPublishedChangelogEntries(files)
 
-  const rssEntries = entries.map((entry) => ({
-    slug: entry.slug,
-    title: entry.frontmatter.title,
-    sortDate: entry.sortDate,
-    affectedProducts: entry.frontmatter.affected_products ?? [],
-  }))
-
-  const changelogXml = generateChangelogRssXml(rssEntries)
-  const changelogRssPath = path.join(__dirname, '../public/changelog-rss.xml')
-  await fs.writeFile(changelogRssPath, changelogXml.trim(), 'utf8')
-  console.log(`✅ Generated changelog RSS with ${entries.length} entries`)
-
-  // Per-tag feeds → public/changelog-rss/<label-slug>.xml
-  const productTagsPath = path.join(__dirname, '../data/changelog-product-tags.json')
-  const productTags = JSON.parse(await fs.readFile(productTagsPath, 'utf8'))
-  const tagFeedsDir = path.join(__dirname, '../public/changelog-rss')
-  // Clear first so a renamed/removed product tag doesn't leave a stale feed file behind.
-  await fs.rm(tagFeedsDir, { recursive: true, force: true })
-  await fs.mkdir(tagFeedsDir, { recursive: true })
-  const tagFilenames = productTags.map(({ label }) => `${labelToFileSlug(label)}.xml`)
-  const tagResults = await Promise.allSettled(
-    productTags.map(async ({ label }) => {
-      const fileSlug = labelToFileSlug(label)
-      const tagXml = generateChangelogTagRssXml(rssEntries, { displayLabel: label })
-      await fs.writeFile(path.join(tagFeedsDir, `${fileSlug}.xml`), tagXml.trim(), 'utf8')
-    })
-  )
-  const failedTagFeeds = tagResults.flatMap((result, i) =>
-    result.status === 'rejected' ? [{ file: tagFilenames[i], reason: result.reason }] : []
-  )
-  const succeeded = tagResults.length - failedTagFeeds.length
-  console.log(`✅ Generated ${succeeded}/${productTags.length} per-tag changelog RSS feeds`)
-  if (failedTagFeeds.length > 0) {
-    for (const { file, reason } of failedTagFeeds) {
-      console.error(`Failed to write changelog-rss/${file}:`, reason)
-    }
-    throw new Error(
-      `Failed to generate ${failedTagFeeds.length}/${productTags.length} per-tag changelog RSS feeds`
-    )
-  }
+  // Feeds are served from the GitHub source at request time so publishing an
+  // entry does not require rebuilding the landing site.
+  await fs.rm(path.join(__dirname, '../public/changelog-rss.xml'), { force: true })
+  await fs.rm(path.join(__dirname, '../public/changelog-rss'), { recursive: true, force: true })
 
   // LLM-friendly changelog markdown index (RSS remains canonical syndication format).
   const mdSections = entries.map((entry) => {

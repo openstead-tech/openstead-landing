@@ -21,6 +21,7 @@ import {
 import CTABanner from '@/components/CTABanner'
 import DefaultLayout from '@/components/Layouts/Default'
 import { getChangelogEntries, type ChangeType } from '@/lib/changelog-repo'
+import { labelToFileSlug } from '@/lib/changelog-rss.mjs'
 import {
   CHANGE_TYPE_DISPLAY,
   CHANGE_TYPES,
@@ -319,7 +320,9 @@ function ChangelogIndex({ featured, restIndex, allIndex }: PageProps) {
                   <Link
                     href={
                       singleSelectedTag
-                        ? `/changelog-rss/${singleSelectedTag}.xml`
+                        ? `/changelog-rss/${labelToFileSlug(
+                            CHANGELOG_PRODUCT_TAGS.find((tag) => tag.slug === singleSelectedTag)?.label ?? singleSelectedTag
+                          )}.xml`
                         : '/changelog-rss.xml'
                     }
                   >
