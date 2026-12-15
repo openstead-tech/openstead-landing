@@ -5,7 +5,11 @@ import { getChangelogFeedItems } from '@/lib/changelog-feed'
 import { generateChangelogTagRssXml, labelToFileSlug } from '@/lib/changelog-rss.mjs'
 
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {
-  const slug = params?.slug
+  const rawSlug = params?.slug
+  if (!Array.isArray(rawSlug) || rawSlug.length !== 1 || !rawSlug[0].endsWith('.xml')) {
+    return { notFound: true }
+  }
+  const slug = rawSlug[0].slice(0, -4)
   const tag = tags.find(({ label }) => labelToFileSlug(label) === slug)
   if (!tag) return { notFound: true }
 
