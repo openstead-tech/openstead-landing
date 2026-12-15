@@ -9,6 +9,7 @@ import utc from 'dayjs/plugin/utc.js'
 import matter from 'gray-matter'
 
 import { getGitHubStars } from './lib/githubStars.mjs'
+import { getChangelogAppPrivateKey } from '../lib/changelog-app-key.mjs'
 
 /**
  * Plain `node` does not read `.env` / `.env.local` (Next.js loads those when you run `next`).
@@ -324,7 +325,7 @@ try {
 async function generateChangelogContent() {
   const appId = process.env.OPENSTEAD_CHANGELOG_APP_ID
   const installationId = process.env.OPENSTEAD_CHANGELOG_INSTALLATION_ID
-  const privateKey = process.env.OPENSTEAD_CHANGELOG_PRIVATE_KEY
+  const privateKey = getChangelogAppPrivateKey()
 
   const { getPublishedChangelogEntries, fetchChangelogEntryFilesFromTarball, CHANGE_TYPE_LABELS } =
     await import('../lib/changelog-entries-core.mjs')
@@ -335,7 +336,7 @@ async function generateChangelogContent() {
   const octokit = appConfigured
     ? new Octokit({
         authStrategy: (await import('@octokit/auth-app')).createAppAuth,
-        auth: { appId, installationId, privateKey: privateKey.replace(/\\n/g, '\n') },
+        auth: { appId, installationId, privateKey },
       })
     : new Octokit()
 

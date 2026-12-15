@@ -1,5 +1,6 @@
 import { createAppAuth } from '@octokit/auth-app'
 import { Octokit } from '@octokit/core'
+import { getChangelogAppPrivateKey } from './changelog-app-key.mjs'
 
 import {
   fetchChangelogEntryFilesFromTarball,
@@ -54,14 +55,14 @@ export type ChangelogEntry = {
 function createChangelogRepoOctokit() {
   const appId = process.env.OPENSTEAD_CHANGELOG_APP_ID
   const installationId = process.env.OPENSTEAD_CHANGELOG_INSTALLATION_ID
-  const privateKey = process.env.OPENSTEAD_CHANGELOG_PRIVATE_KEY
+  const privateKey = getChangelogAppPrivateKey()
   if (!appId || !installationId || !privateKey) return new Octokit()
   return new Octokit({
     authStrategy: createAppAuth,
     auth: {
       appId,
       installationId,
-      privateKey: privateKey.replace(/\\n/g, '\n'),
+      privateKey,
     },
   })
 }
