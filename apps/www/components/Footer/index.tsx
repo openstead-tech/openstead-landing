@@ -9,6 +9,7 @@ import {
   cn,
   IconGitHubSolid,
   IconInstagram,
+  IconLinkedinSolid,
   IconTikTok,
   IconTwitterX,
   IconYoutubeSolid,
@@ -111,7 +112,7 @@ const Footer = (props: Props) => {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://www.instagram.com/openstead."
+                href="https://www.instagram.com/openstead"
                 className="text-foreground-lighter hover:text-foreground transition"
               >
                 <span className="sr-only">Instagram</span>
@@ -124,7 +125,7 @@ const Footer = (props: Props) => {
                 className="text-foreground-lighter hover:text-foreground transition"
               >
                 <span className="sr-only">LinkedIn</span>
-                <span aria-hidden className="text-sm font-semibold">in</span>
+                <IconLinkedinSolid size={22} />
               </a>
             </div>
             <p className="max-w-xs text-sm text-foreground-lighter">
