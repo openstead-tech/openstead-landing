@@ -10,7 +10,7 @@ const ORG_SAMEAS = [
   'https://www.linkedin.com/company/opensteadhq',
   'https://youtube.com/@openstead',
   'https://www.tiktok.com/@openstead',
-  'https://www.instagram.com/openstead.',
+  'https://www.instagram.com/openstead',
 ]
 const ORG_LOGO_URL = `${CANONICAL_ORIGIN}/brand-assets/openstead-mark.svg`
 
