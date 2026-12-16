@@ -95,7 +95,7 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph: "Track and debug scheduled Jobs with Supabase's observability tools.",
+        paragraph: 'Track and debug scheduled jobs with job history and available project logs.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +173,7 @@ export default () => ({
       >
         <div className="video-container border-none! rounded-none!">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/miRQPbIJOuQ"
+            src="https://www.youtube-nocookie.com/embed/ku7K7lusTuY"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -198,7 +198,7 @@ export default () => ({
     label: 'UI',
     heading: <>Intuitive Scheduling Interface</>,
     subheading:
-      'Supabase Cron provides a clean and simple interface, including cron syntax and natural language options, to create Jobs with ease.',
+      'Create jobs with a simple interface using cron syntax or natural language schedules.',
     image: (
       <Image
         src={{
@@ -247,7 +247,7 @@ export default () => ({
     label: 'Extensible',
     heading: <>Designed to Just Work</>,
     subheading:
-      'Supabase Cron is integrated with the entire Supabase suite of tools. Create Jobs to call Database Functions, Supabase Edge Functions, and even remote webhooks.',
+      'Schedule SQL statements and database functions, and connect to supported HTTP endpoints for external workflows.',
     image: (
       <Image
         src={{

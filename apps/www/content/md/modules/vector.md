@@ -11,11 +11,11 @@ Openstead Vector is an AI toolkit that lets you store vector embeddings alongsid
 - **Multiple index types**: IVFFlat and HNSW indexes for fast approximate nearest neighbor search
 - **Distance metrics**: cosine distance, L2 (Euclidean) distance, max inner product
 - **Metadata filtering**: filter similarity queries by any column or JSONB metadata
-- **Python client (vecs)**: dedicated Python library for managing collections, upserting vectors, and querying
+- **Python client**: pgvector bindings for Python database libraries and ORMs
 - **LLM integrations**: works with OpenAI, Hugging Face, Amazon SageMaker, LangChain, and more
 - **Edge Functions**: generate embeddings using open source models directly in Edge Functions
 - **Self-hostable**: run the full stack on your own infrastructure
-- **SOC2 Type 2 compliant**: enterprise-grade security
+- **Postgres access controls**: use roles and row level security to protect data
 
 ## Common Use Cases
 
@@ -39,11 +39,11 @@ Openstead Vector is an AI toolkit that lets you store vector embeddings alongsid
 - Extension: pgvector (open source)
 - Max dimensions: 2,000 (HNSW), 16,000+ (flat)
 - Index types: HNSW (recommended), IVFFlat
-- Scaling: same compute scaling as your Supabase database (Micro to 16XL)
+- Scaling: depends on the resources assigned to your Postgres database
 - Backups: automatic daily + PITR available
 
 ## Links
 
-- Documentation: https://supabase.com/docs/guides/ai
-- Python client: https://supabase.com/docs/guides/ai/vecs-python-client
-- Dashboard: https://supabase.com/dashboard
+- Documentation: https://github.com/pgvector/pgvector
+- Python client: https://github.com/pgvector/pgvector-python
+- Dashboard: https://openstead-studio.onrender.com/organizations

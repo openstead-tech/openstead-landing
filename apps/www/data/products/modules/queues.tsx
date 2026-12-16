@@ -62,7 +62,7 @@ export default () => ({
       },
       {
         title: 'Exactly Once Message Delivery',
-        paragraph: 'Supabase Queues delivers a message exactly once within a visibility window.',
+        paragraph: 'Queues delivers a message exactly once within a visibility window.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,7 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph: "Track and manage messages in your Queues with Supabase's observability tools.",
+        paragraph: 'Track and manage messages in your queues with available project logs.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -161,7 +161,7 @@ export default () => ({
       >
         <div className="video-container border-none! rounded-none!">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/UEwfaElBnZk"
+            src="https://www.youtube-nocookie.com/embed/KZw8et-e6vk"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -198,7 +198,7 @@ export default () => ({
     label: 'API',
     heading: <>Manage via API</>,
     subheading:
-      'Create and manage messages either server-side or client-side via PostgREST using any Supabase client library.',
+      'Create and manage messages through SQL or the PostgREST API.',
     cta: {
       label: 'Start message queuing',
       url: 'https://openstead-studio.onrender.com/organizations',

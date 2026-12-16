@@ -10,7 +10,7 @@
 - **Cron syntax and natural language**: use familiar cron expressions or plain English to define intervals
 - **Sub-minute scheduling**: run jobs as frequently as every 1-59 seconds
 - **Real-time monitoring**: track and debug scheduled jobs with built-in observability tools
-- **Extensible**: trigger database functions, Supabase Edge Functions, or HTTP webhooks
+- **Extensible**: schedule database functions and supported HTTP endpoints
 - **Dashboard management**: create, edit, and monitor jobs through an intuitive UI
 - **SQL-based**: manage jobs using simple SQL commands, track changes with Postgres migrations
 - **100% open source**: built on pg_cron, a trusted community-driven extension
@@ -34,5 +34,5 @@
 
 ## Links
 
-- Documentation: https://supabase.com/docs/guides/cron
-- Dashboard: https://supabase.com/dashboard/project/_/integrations/cron/overview
+- Documentation: https://github.com/citusdata/pg_cron
+- Dashboard: https://openstead-studio.onrender.com/organizations

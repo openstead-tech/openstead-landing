@@ -21,7 +21,7 @@ const IntegrationsImage = () => {
   const ResolvedImage = () => (
     <Image
       src={image}
-      alt="Diagram of Machine Learning tools that integrate with Supabase Vector"
+      alt="Diagram of machine learning tools that integrate with Openstead Vector"
       layout="fill"
       objectFit="contain"
       quality={100}

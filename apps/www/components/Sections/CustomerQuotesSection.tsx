@@ -58,7 +58,7 @@ const CustomerQuotesSection = (props: Props) => {
             <div className="relative w-full flex items-center justify-center h-10">
               <Image
                 src={logo}
-                alt={`Supabase + ${customer.customer}`}
+                alt={`${customer.customer} logo`}
                 layout="fill"
                 objectFit="contain"
                 objectPosition="center"
