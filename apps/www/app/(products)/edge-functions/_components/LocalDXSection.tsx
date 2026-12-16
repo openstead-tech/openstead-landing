@@ -45,16 +45,7 @@ function ParityCard() {
       <div className="flex flex-col gap-2 px-6 py-5">
         <h4 className="text-foreground text-base font-medium">Dev and Prod parity</h4>
         <p className="text-foreground-lighter text-sm">
-          The open source{' '}
-          <Link
-            href="https://github.com/supabase/edge-runtime/"
-            className="underline hover:text-foreground-light transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Edge runtime
-          </Link>{' '}
-          runs locally in dev and powers functions in production
+          The open source Edge runtime runs locally in dev and powers functions in production
         </p>
       </div>
     </div>
@@ -84,12 +75,10 @@ function CICard() {
         <p className="text-foreground-lighter text-sm">
           Use the{' '}
           <a
-            href="https://supabase.com/docs/guides/functions/deploy#cicd-deployment"
+            href="/docs/guides/functions/deploy#cicd-deployment"
             className="underline hover:text-foreground-light transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            Supabase CLI with GitHub actions
+            Openstead CLI with GitHub Actions
           </a>{' '}
           to preview and deploy your functions along with the rest of your application
         </p>

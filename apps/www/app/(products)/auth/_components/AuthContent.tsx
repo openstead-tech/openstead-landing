@@ -24,7 +24,7 @@ export function AuthContent({
       >
         <FeaturesSection />
       </section>
-      <section id="quote" className="border-t border-border" aria-label="Customer quote">
+      <section id="quote" className="border-t border-border" aria-label="Openstead product statement">
         <QuoteSection />
       </section>
       <section
@@ -41,7 +41,7 @@ export function AuthContent({
         {rlsSlot}
       </section>
       <section
-        id="built-with-supabase"
+        id="built-with-openstead"
         className="border-t border-border"
         aria-label="Built with Openstead"
       >

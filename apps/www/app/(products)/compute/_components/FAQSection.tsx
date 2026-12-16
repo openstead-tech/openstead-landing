@@ -2,39 +2,24 @@ import { FaqList } from '~/components/FaqList'
 
 const faqs = [
   {
+    question: 'Is Compute generally available?',
+    answer: 'No. Compute is in private alpha. Availability, supported runtimes, and limits will be confirmed before wider access.',
+  },
+  {
     question: 'How does Compute relate to Edge Functions?',
-    answer:
-      "Compute complements Edge Functions, which remain fully supported and best for short-lived work like webhooks and lightweight APIs. Compute handles what they can't: long-running jobs, background workers, and heavier workloads with no wall-clock limits. If a function outgrows Edge Functions, you can migrate it to Compute without code changes.",
+    answer: 'Compute is being developed for backend services and longer-running workloads. Edge Functions are intended for smaller request-driven tasks.',
   },
   {
-    question: 'Which languages and runtimes are supported?',
-    answer:
-      'In Private Alpha, Node, Deno, and any Dockerfile are supported — no wrapper scripts or extra orchestration code required. Bun and Python are on the way; until they land, a Dockerfile covers anything else you need to run.',
-  },
-  {
-    question: 'Can a service run indefinitely?',
-    answer:
-      'There are no wall-clock limits, so jobs and pipelines run as long as the work takes. For HTTP services, Compute suspends automatically when idle on network I/O and resumes in under a second, so a service configured as always-on behaves like one without billing you for idle time.',
-  },
-  {
-    question: 'Where does Compute run?',
-    answer:
-      "During Private Alpha, Compute is only available in us-west-2, with more regions rolling out over time until every Supabase region is covered. Sandboxes and services deploy to your primary database's region — that's where writes happen, and it keeps behavior predictable. They can still read from replicas via the load-balanced connection endpoint, so replica capacity isn't wasted. Pinning a workload to a specific replica region is on the roadmap.",
-  },
-  {
-    question: 'Can I attach a persistent disk?',
-    answer:
-      'Sandboxes and services are designed to scale to zero and restart on demand, so the local filesystem is fast scratch space, not durable storage. For state that needs to persist, use your Postgres database for structured data and Supabase Storage for files, both reachable with near-zero intra-region latency. Mountable persistent disks are on the roadmap.',
+    question: 'Which regions and runtimes are supported?',
+    answer: 'Availability depends on the alpha environment. We will confirm supported regions and runtimes with each participant.',
   },
   {
     question: 'How will pricing work?',
-    answer:
-      'Compute bills per compute-hour based on the instance size you choose, with no per-request metering. Idle sandboxes and services suspend automatically, so you pay nothing while they sleep. Traffic between a workload and its own database is free. There is no separate subscription — usage appears on your existing Supabase invoice with the same spend caps and credits. Final rates will be published before general availability.',
+    answer: 'Compute pricing has not been announced. We will show pricing before enabling paid usage.',
   },
   {
     question: 'How do I get access?',
-    answer:
-      'Compute is in Private Alpha. Join the waitlist and we will send invites in waves as capacity grows. Feedback from alpha participants directly shapes the product ahead of public launch.',
+    answer: 'Join the private alpha waitlist. We will contact selected teams as capacity becomes available.',
   },
 ]
 

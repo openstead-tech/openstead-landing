@@ -10,10 +10,10 @@ const CODE_LINES = [
   '',
   '    steps:',
   '      - uses: actions/checkout@v4',
-  '      - uses: supabase/setup-cli@v1',
+  '      - uses: openstead-tech/setup-cli@v1',
   '        with:',
   '          version: latest',
-  '      - run: supabase functions deploy',
+  '      - run: openstead functions deploy',
 ]
 
 type TokenType = 'key' | 'value' | 'punct' | 'dim' | 'plain'
@@ -23,7 +23,7 @@ interface Token {
   type: TokenType
 }
 
-// Colors from supabase-light / supabase-dark shiki themes
+// Colors from openstead-light / openstead-dark shiki themes
 const TOKEN_CLASS: Record<TokenType, string> = {
   key: '[color:#6b35dc] dark:[color:#bda4ff]',
   value: '[color:#f1a10d] dark:[color:#ffcda1]',

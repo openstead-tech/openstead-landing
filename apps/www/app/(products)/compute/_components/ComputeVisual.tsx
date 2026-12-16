@@ -660,7 +660,7 @@ export function ComputeVisual() {
     <SectionContainerWithCn>
       <figure ref={containerRef} className="relative w-full max-w-3xl mx-auto">
         <span className="sr-only">
-          A diagram showing humans and agents connecting to Supabase Compute. Two always-on backend
+          A diagram showing humans and agents connecting to Openstead Compute. Two always-on backend
           services serve the application; agents spin up short-lived sandboxes on demand, which
           build, run, and suspend automatically.
         </span>

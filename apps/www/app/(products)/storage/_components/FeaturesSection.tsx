@@ -27,12 +27,19 @@ function InteroperableSkeleton() {
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,black_40%,transparent_80%)] [webkit-mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,black_40%,transparent_80%)]">
       <div className="relative h-[220px] w-[310px]">
-        <div className="pointer-events-none absolute inset-0 text-foreground-muted/12">
+        <svg
+          viewBox="0 0 310 220"
+          width="310"
+          height="220"
+          fill="none"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 text-foreground-muted/12"
+        >
           <line x1="155" y1="8" x2="155" y2="212" className="stroke-current" strokeWidth="1" />
           <line x1="60" y1="8" x2="60" y2="212" className="stroke-current" strokeWidth="1" />
           <line x1="250" y1="8" x2="250" y2="212" className="stroke-current" strokeWidth="1" />
           <line x1="8" y1="110" x2="302" y2="110" className="stroke-current" strokeWidth="1" />
-        </div>
+        </svg>
 
         <div className="pointer-events-none absolute left-[58px] top-1/2 flex w-[56px] -translate-y-1/2 flex-col gap-1">
           {[0, 1].map((i) => (

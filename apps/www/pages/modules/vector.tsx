@@ -40,7 +40,7 @@ function VectorPage() {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://supabase.com/modules/vector`,
+          url: `https://openstead.tech/modules/vector`,
           images: [
             {
               url: meta_image,
@@ -54,9 +54,9 @@ function VectorPage() {
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(
               softwareApplicationSchema({
-                name: 'Supabase Vector',
+                name: 'Openstead Vector',
                 description: meta_description,
-                url: 'https://supabase.com/modules/vector',
+                url: 'https://openstead.tech/modules/vector',
                 image: meta_image,
               })
             ),

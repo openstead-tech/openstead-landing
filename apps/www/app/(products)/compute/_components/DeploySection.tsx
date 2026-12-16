@@ -6,14 +6,11 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from 'ui'
 
-const TERMINAL_LINES = [
-  { text: '$ supabase compute deploy my-app', delay: 0 },
-  { text: 'Building from Dockerfile...', delay: 0.3, dim: true },
-  { text: "Provisioning 2 GB / 1 vCPU in your database's region...", delay: 0.6, dim: true },
-  { text: 'Issuing scoped project credentials...', delay: 0.9, dim: true },
-  { text: '', delay: 1.1 },
-  { text: '✓ Service deployed:', delay: 1.2, accent: true },
-  { text: '  https://your-project.supabase.co/compute/my-app', delay: 1.3, accent: true },
+const TERMINAL_LINES: { text: string; delay: number; dim?: boolean; accent?: boolean }[] = [
+  { text: 'Openstead Compute — private alpha', delay: 0 },
+  { text: 'Access: invitation required', delay: 0.3, dim: true },
+  { text: 'Runtime and region: confirmed per participant', delay: 0.6, dim: true },
+  { text: 'Pricing: announced before paid usage', delay: 0.9, dim: true },
 ]
 
 function TerminalAnimation() {
@@ -77,8 +74,8 @@ export function DeploySection() {
             <span className="text-foreground-lighter block">wherever you work</span>
           </h2>
           <p className="text-foreground-lighter text-sm lg:text-base">
-            The same deployment surface serves humans and agents: one command in a terminal, one
-            tool call in an agent session, one request against the API.
+            Compute deployment access is currently limited to the private alpha. We will share the
+            supported workflows with invited participants.
           </p>
           <Button asChild>
             <Link href="#waitlist">Join the waitlist</Link>

@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/nextjs'
 
-const portalId = '150004485'
-const formId = 'ab3e9e13-bc6a-4abe-93b0-f5e4f5f0a257'
+const portalId = process.env.HUBSPOT_PORTAL_ID || '150004485'
+const formId = process.env.HUBSPOT_SALES_FORM_GUID || 'ab3e9e13-bc6a-4abe-93b0-f5e4f5f0a257'
 const reply = (message: string, status: number) => Response.json({ message }, { status })
 
 export async function POST(req: Request) {

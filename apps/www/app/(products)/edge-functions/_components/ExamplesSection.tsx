@@ -1,7 +1,6 @@
 import SectionContainerWithCn from '~/components/Layouts/SectionContainerWithCn'
 import Examples from 'data/Examples'
 import Link from 'next/link'
-import { PRODUCT_NAMES } from 'shared-data/products'
 
 const EXAMPLE_ICON: Record<string, { src: string; invert?: boolean; className?: string }> = {
   Resend: { src: '/images/logos/resend-wordmark.svg', invert: true, className: 'h-4 w-auto' },
@@ -9,11 +8,10 @@ const EXAMPLE_ICON: Record<string, { src: string; invert?: boolean; className?: 
   Stripe: { src: '/images/logos/frameworks/stripe.svg', className: 'h-7 w-auto' },
   Postgres: { src: '/images/product/database/postgresql-icon.svg', className: 'h-5 w-5' },
   Huggingface: { src: '/images/logos/hugging-face-icon.svg', className: 'h-5 w-5' },
-  Supabase: { src: '/images/supabase-logo-icon.svg', className: 'h-5 w-5' },
 }
 
 export function ExamplesSection() {
-  const examples = Examples.filter((example) => example.products.includes(PRODUCT_NAMES.FUNCTIONS))
+  const examples = Examples
   const featuredExamples = examples.slice(0, 2)
   const gridExamples = examples.slice(2, 6)
 
@@ -23,10 +21,10 @@ export function ExamplesSection() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <h3 className="text-2xl md:text-4xl text-foreground-lighter max-w-xl">
           What you can build <br />
-          <span className="text-foreground">with Edge Functions</span>
+          <span className="text-foreground">with Openstead</span>
         </h3>
         <a
-          href="/docs/guides/functions#examples"
+          href="https://github.com/openstead-tech"
           className="text-sm text-foreground-light hover:text-foreground underline"
         >
           View all examples

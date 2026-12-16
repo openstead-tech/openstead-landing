@@ -13,14 +13,14 @@ export function RealtimeContent({ apiSlot }: { apiSlot: React.ReactNode }) {
       <section id="features" className="border-t border-border" aria-label="Realtime features">
         <FeaturesSection />
       </section>
-      <section id="quote" className="border-t border-border" aria-label="Customer quote">
+      <section id="quote" className="border-t border-border" aria-label="Openstead product statement">
         <QuoteSection />
       </section>
       <section id="api" className="border-t border-border" aria-label="API examples">
         {apiSlot}
       </section>
       <section
-        id="built-with-supabase"
+        id="built-with-openstead"
         className="border-t border-border"
         aria-label="Built with Openstead"
       >

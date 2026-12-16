@@ -19,8 +19,8 @@ export function Hero() {
             </p>
           </div>
           <p className="text-foreground-lighter text-sm lg:text-base text-balance">
-            Agent sandboxes and always-on backend services running inside your Supabase project —
-            next to your data, behind your auth.
+            Explore Openstead Compute for backend services and agent workloads. Join the private alpha
+            to learn about availability as it develops.
           </p>
         </div>
         <div className="flex items-center gap-2 mt-2 lg:mt-4">

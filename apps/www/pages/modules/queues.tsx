@@ -27,7 +27,7 @@ function CronPage() {
         openGraph={{
           title: pageData.metaTitle,
           description: pageData.metaDescription,
-          url: `https://supabase.com/modules/queues`,
+          url: `https://openstead.tech/modules/queues`,
           images: [
             {
               url: pageData.metaImage,

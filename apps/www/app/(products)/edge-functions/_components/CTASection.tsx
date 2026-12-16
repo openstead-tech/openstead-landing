@@ -8,15 +8,15 @@ import { Button } from 'ui'
 import { StartYourProjectButton } from '@/components/StartYourProjectButton'
 
 const TERMINAL_LINES = [
-  { text: '$ supabase functions new hello-world', delay: 0 },
-  { text: 'Created function: supabase/functions/hello-world/index.ts', delay: 0.3, dim: true },
+  { text: '$ openstead functions new hello-world', delay: 0 },
+  { text: 'Created function: openstead/functions/hello-world/index.ts', delay: 0.3, dim: true },
   { text: '', delay: 0.5 },
-  { text: '$ supabase functions deploy hello-world', delay: 0.6 },
+  { text: '$ openstead functions deploy hello-world', delay: 0.6 },
   { text: 'Bundling function...', delay: 0.9, dim: true },
   { text: 'Deploying to 30+ regions...', delay: 1.1, dim: true },
   { text: '', delay: 1.3 },
   { text: '✓ Function deployed:', delay: 1.4, accent: true },
-  { text: '  https://your-project.supabase.co/functions/v1/hello-world', delay: 1.5, accent: true },
+  { text: '  https://your-project.ostead.click/functions/v1/hello-world', delay: 1.5, accent: true },
 ]
 
 function TerminalAnimation() {

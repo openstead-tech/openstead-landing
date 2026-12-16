@@ -7,7 +7,7 @@ const features = [
       <>
         Edge functions run globally or can be{' '}
         <a
-          href="https://supabase.com/docs/guides/functions/regional-invocation"
+          href="/docs/guides/functions/regional-invocation"
           className="underline hover:text-foreground-light transition-colors"
         >
           pinned to your database's proximity

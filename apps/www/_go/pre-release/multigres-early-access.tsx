@@ -4,19 +4,19 @@ const page: GoPageInput = {
   template: 'lead-gen',
   slug: 'multigres-early-access',
   metadata: {
-    title: 'Multigres private alpha - Request access',
+    title: 'Dedicated Postgres - Request access | Openstead',
     description:
-      'Request access to the Multigres private alpha on Supabase. Get multi-node high availability for Postgres, built by the team behind Vitess.',
-    ogImage: '/images/blog/multigres/multigres.png',
+      'Talk to our team about dedicated Postgres capacity, high availability, and production migrations on Openstead.',
+    ogImage: '/brand-assets/openstead-mark.svg',
   },
   hero: {
-    title: 'Multigres on Supabase',
-    subtitle: 'Private alpha',
+    title: 'Postgres on Openstead',
+    subtitle: 'Dedicated capacity',
     description:
-      'Get multi-node high availability for Postgres, built by the team behind Vitess. The private alpha is by invite.',
+      'Need dedicated capacity, custom sizing, or migration help for your Postgres workload? Share your details and our team will reach out.',
     image: {
-      src: '/images/blog/multigres/multigres.png',
-      alt: 'Multigres',
+      src: '/brand-assets/openstead-mark.svg',
+      alt: 'Openstead',
       width: 1200,
       height: 800,
     },
@@ -27,8 +27,8 @@ const page: GoPageInput = {
         variant: 'primary',
       },
       {
-        label: 'Read the announcement',
-        href: '/blog/select-2026-scale-without-limits',
+        label: 'Contact sales',
+        href: '/contact/sales',
         variant: 'secondary',
       },
     ],
@@ -37,23 +37,23 @@ const page: GoPageInput = {
     {
       type: 'feature-grid',
       className: 'border-y border-muted bg-surface-75 py-16 sm:py-24',
-      title: 'Multi-node high availability for Postgres',
-      description: 'It works with Supabase Auth, Storage, and Edge Functions.',
+      title: 'Dedicated Postgres for production workloads',
+      description: 'Works alongside Openstead Auth, Storage, Edge Functions, and Studio.',
       columns: 3,
       items: [
         {
-          title: 'Three nodes across zones',
+          title: 'Dedicated resources',
           description:
-            'Each Multigres cluster runs three nodes across availability zones in one region.',
+            'Configure CPU, memory, and storage sizing tailored to your application workload.',
         },
         {
-          title: 'Failover in seconds',
+          title: 'Portable Postgres',
           description:
-            'When a node fails, Multigres promotes a replica in seconds. Committed writes survive.',
+            'Standard Postgres with full SQL access, extensions, and zero proprietary lock-in.',
         },
         {
-          title: 'No code changes',
-          description: "You don't need to change your application code to move to Multigres.",
+          title: 'Guided onboarding',
+          description: 'Work directly with our team on sizing, setup, and migration planning.',
         },
       ],
     },
@@ -61,10 +61,26 @@ const page: GoPageInput = {
       type: 'form',
       id: 'form',
       className: 'pt-4 pb-16 sm:pt-8 sm:pb-24',
-      title: 'Request access to the Multigres private alpha',
+      title: 'Request dedicated Postgres access',
       description:
-        "This form is for the Supabase-managed Multigres private alpha, not the open-source Multigres project. The alpha is for testing, not production use, and it comes with no guarantees on data, availability, or support. During the alpha, Realtime, point-in-time recovery, and logical replication aren't available, and our team adds read replicas and gateways for you. If your organization is selected, we'll reach out with next steps.",
+        'Share your work email and Openstead organization or project slug. Our team will review your requirements and follow up with next steps.',
       fields: [
+        {
+          type: 'text',
+          name: 'first_name',
+          label: 'First name',
+          placeholder: 'Jane',
+          half: true,
+          required: true,
+        },
+        {
+          type: 'text',
+          name: 'last_name',
+          label: 'Last name',
+          placeholder: 'Doe',
+          half: true,
+          required: true,
+        },
         {
           type: 'email',
           name: 'email',
@@ -75,22 +91,33 @@ const page: GoPageInput = {
         {
           type: 'text',
           name: 'org_slug',
-          label: 'Supabase organization slug',
+          label: 'Openstead organization or project slug',
           placeholder: 'acme-inc',
-          description: 'Use the slug from your Supabase dashboard URL, for example /org/acme-inc.',
+          description: 'Optional: share the slug from your Openstead Studio URL.',
+          required: false,
+        },
+        {
+          type: 'checkbox',
+          name: 'privacy_consent',
+          label: 'I have read and understood the Openstead Privacy Policy.',
           required: true,
         },
       ],
       submitLabel: 'Request access',
       successRedirect: '/go/multigres-early-access/thank-you',
       disclaimer:
-        'By submitting this form, I confirm that I have read and understood the [Privacy Policy](https://supabase.com/privacy).',
+        'By submitting this form, I confirm that I have read and understood the [Privacy Policy](/privacy).',
       crm: {
-        notion: {
-          database_id: 'e345167c699f459bad511549f6cb993a',
-          columnMap: {
-            email: 'Email',
-            org_slug: 'Organization Slug',
+        hubspot: {
+          portalId: '150004485',
+          formGuid: 'ab3e9e13-bc6a-4abe-93b0-f5e4f5f0a257',
+          aggregateMessage: true,
+          consentField: 'privacy_consent',
+          consent: 'I have read and understood the Openstead Privacy Policy.',
+          fieldMap: {
+            first_name: 'firstname',
+            last_name: 'lastname',
+            email: 'email',
           },
         },
       },

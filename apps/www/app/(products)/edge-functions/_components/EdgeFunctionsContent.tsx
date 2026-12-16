@@ -15,15 +15,15 @@ export function EdgeFunctionsContent() {
         <Hero />
         <Highlights />
       </section>
-      <section id="quote" className="border-t border-border" aria-label="Customer quote">
+      <section id="quote" className="border-t border-border" aria-label="Openstead product statement">
         <QuoteSection
-          quote="The thing that makes everything possible, all of our rapid development now and AI-generated or assisted development, is Supabase."
-          highlight="That's the giant whose shoulders we can stand on."
+          quote="Write server-side functions alongside your Openstead project."
+          highlight="Use the project tools to deploy and inspect them."
           author={{
-            name: 'Seth Siegler',
-            role: 'Chief Innovation Officer at eXp Realty',
-            image: '/images/blog/avatars/seth-siegler.jpg',
-            link: '/customers/exprealty',
+            name: 'Openstead',
+            role: 'Edge Functions',
+            image: '/brand-assets/openstead-mark-transparent.svg',
+            link: '/',
           }}
         />
       </section>

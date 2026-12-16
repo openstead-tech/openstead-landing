@@ -149,7 +149,7 @@ const FunctionsHero = () => {
     })
 
     const typed = new Typed(typerRef.current, {
-      strings: ['supabase functions deploy hello'],
+      strings: ['openstead functions deploy hello'],
       typeSpeed: 10,
       startDelay: 300,
       showCursor: false,
@@ -191,7 +191,7 @@ const FunctionsHero = () => {
           2xl:left-[32%] 2xl:w-[40%] 2xl:top-[3%]
         "
       >
-        <CopyToClipboard text="supabase functions new <function-name> && supabase functions deploy <function-name>">
+        <CopyToClipboard text="openstead functions new <function-name> && openstead functions deploy <function-name>">
           <button
             tabIndex={0}
             onClick={handleCopy}

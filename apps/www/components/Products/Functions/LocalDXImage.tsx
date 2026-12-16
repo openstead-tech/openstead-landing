@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import CopyToClipboard from 'react-copy-to-clipboard'
 
-const COMMAND = 'supabase functions serve'
+const COMMAND = 'openstead functions serve'
 const OUTPUT = 'Functions listening on 127.0.0.1:54321/functions/v1/'
 
 const LocalDXImage = ({ isHovered = false }: { isHovered?: boolean }) => {
@@ -74,7 +74,7 @@ const LocalDXImage = ({ isHovered = false }: { isHovered?: boolean }) => {
         draggable={false}
         className="object-cover absolute z-0 inset-0 hidden dark:block"
       />
-      <CopyToClipboard text="supabase functions serve <function-name>">
+      <CopyToClipboard text="openstead functions serve <function-name>">
         <button
           tabIndex={0}
           onClick={handleCopy}

@@ -3,13 +3,13 @@ import { QuoteSection as SharedQuoteSection } from '../../_shared/QuoteSection'
 export function QuoteSection() {
   return (
     <SharedQuoteSection
-      quote="You can have a really great product, but you need to want to work with the people behind it."
-      highlight="With Supabase, we always felt very aligned."
+      quote={"Use Postgres with a project URL and publishable key. Manage tables and data in Studio."}
+      highlight={"Keep your data portable."}
       author={{
-        name: 'Howard Haynes',
-        role: 'CPO at Next Door Lending',
-        image: '/images/blog/avatars/howard-haynes.webp',
-        link: '/customers/next-door-lending',
+        name: 'Openstead',
+        role: 'Database',
+        image: '/brand-assets/openstead-mark-transparent.svg',
+        link: '/',
       }}
     />
   )

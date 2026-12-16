@@ -1,8 +1,8 @@
 import { createHighlighter, type ThemeRegistration } from 'shiki'
 import { ApiSectionClient } from './ApiSectionClient'
 
-const supabaseDark: ThemeRegistration = {
-  name: 'supabase-dark',
+const opensteadDark: ThemeRegistration = {
+  name: 'openstead-dark',
   type: 'dark',
   colors: {
     'editor.background': '#00000000',
@@ -43,8 +43,8 @@ const supabaseDark: ThemeRegistration = {
   ],
 }
 
-const supabaseLight: ThemeRegistration = {
-  name: 'supabase-light',
+const opensteadLight: ThemeRegistration = {
+  name: 'openstead-light',
   type: 'light',
   colors: {
     'editor.background': '#00000000',
@@ -101,32 +101,32 @@ const API_EXAMPLES = [
     description: 'Create new accounts with email/password, phone, or third-party providers.',
     code: {
       JavaScript: `// Sign up with email and password
-const { data, error } = await supabase.auth.signUp({
+const { data, error } = await openstead.auth.signUp({
   email: 'user@example.com',
   password: 'secure-password',
 })`,
       Flutter: `// Sign up with email and password
-final response = await supabase.auth.signUp(
+final response = await openstead.auth.signUp(
   email: 'user@example.com',
   password: 'secure-password',
 );`,
       Python: `# Sign up with email and password
-response = supabase.auth.sign_up({
+response = openstead.auth.sign_up({
     "email": "user@example.com",
     "password": "secure-password",
 })`,
       'C#': `// Sign up with email and password
-var session = await supabase.Auth.SignUp(
+var session = await openstead.Auth.SignUp(
     "user@example.com",
     "secure-password"
 );`,
       Kotlin: `// Sign up with email and password
-supabase.auth.signUpWith(Email) {
+openstead.auth.signUpWith(Email) {
     email = "user@example.com"
     password = "secure-password"
 }`,
       Swift: `// Sign up with email and password
-try await supabase.auth.signUp(
+try await openstead.auth.signUp(
   email: "user@example.com",
   password: "secure-password"
 )`,
@@ -138,64 +138,64 @@ try await supabase.auth.signUp(
     description: 'Authenticate users with multiple strategies in a single call.',
     code: {
       JavaScript: `// Sign in with email
-const { data, error } = await supabase.auth.signInWithPassword({
+const { data, error } = await openstead.auth.signInWithPassword({
   email: 'user@example.com',
   password: 'secure-password',
 })
 
 // Sign in with magic link
-const { data, error } = await supabase.auth.signInWithOtp({
+const { data, error } = await openstead.auth.signInWithOtp({
   email: 'user@example.com',
 })`,
       Flutter: `// Sign in with email
-final response = await supabase.auth.signInWithPassword(
+final response = await openstead.auth.signInWithPassword(
   email: 'user@example.com',
   password: 'secure-password',
 );
 
 // Sign in with magic link
-await supabase.auth.signInWithOtp(
+await openstead.auth.signInWithOtp(
   email: 'user@example.com',
 );`,
       Python: `# Sign in with email
-response = supabase.auth.sign_in_with_password({
+response = openstead.auth.sign_in_with_password({
     "email": "user@example.com",
     "password": "secure-password",
 })
 
 # Sign in with magic link
-response = supabase.auth.sign_in_with_otp({
+response = openstead.auth.sign_in_with_otp({
     "email": "user@example.com",
 })`,
       'C#': `// Sign in with email
-var session = await supabase.Auth.SignIn(
+var session = await openstead.Auth.SignIn(
     "user@example.com",
     "secure-password"
 );
 
 // Sign in with magic link
-await supabase.Auth.SignIn(
+await openstead.Auth.SignIn(
     Constants.SignInType.MagicLink,
     "user@example.com"
 );`,
       Kotlin: `// Sign in with email
-supabase.auth.signInWith(Email) {
+openstead.auth.signInWith(Email) {
     email = "user@example.com"
     password = "secure-password"
 }
 
 // Sign in with magic link
-supabase.auth.signInWith(OTP) {
+openstead.auth.signInWith(OTP) {
     email = "user@example.com"
 }`,
       Swift: `// Sign in with email
-try await supabase.auth.signIn(
+try await openstead.auth.signIn(
   email: "user@example.com",
   password: "secure-password"
 )
 
 // Sign in with magic link
-try await supabase.auth.signInWithOTP(
+try await openstead.auth.signInWithOTP(
   email: "user@example.com"
 )`,
     },
@@ -206,37 +206,37 @@ try await supabase.auth.signInWithOTP(
     description: 'Social sign-in with 20+ providers and custom scopes for extended permissions.',
     code: {
       JavaScript: `// Sign in with GitHub
-const { data, error } = await supabase.auth.signInWithOAuth({
+const { data, error } = await openstead.auth.signInWithOAuth({
   provider: 'github',
   options: {
     scopes: 'repo gist notifications',
   },
 })`,
       Flutter: `// Sign in with GitHub
-await supabase.auth.signInWithOAuth(
+await openstead.auth.signInWithOAuth(
   OAuthProvider.github,
   scopes: 'repo gist notifications',
 );`,
       Python: `# Sign in with GitHub
-response = supabase.auth.sign_in_with_oauth({
+response = openstead.auth.sign_in_with_oauth({
     "provider": "github",
     "options": {
         "scopes": "repo gist notifications",
     },
 })`,
       'C#': `// Sign in with GitHub
-var session = await supabase.Auth.SignIn(
+var session = await openstead.Auth.SignIn(
     Constants.Provider.Github,
     new SignInOptions {
         Scopes = "repo gist notifications"
     }
 );`,
       Kotlin: `// Sign in with GitHub
-supabase.auth.signInWith(Github) {
+openstead.auth.signInWith(Github) {
     scopes = "repo gist notifications"
 }`,
       Swift: `// Sign in with GitHub
-try await supabase.auth.signInWithOAuth(
+try await openstead.auth.signInWithOAuth(
   provider: .github,
   scopes: "repo gist notifications"
 )`,
@@ -248,49 +248,49 @@ try await supabase.auth.signInWithOAuth(
     description: 'Retrieve, refresh, and manage user sessions with built-in token handling.',
     code: {
       JavaScript: `// Get the current user
-const { data: { user } } = await supabase.auth.getUser()
+const { data: { user } } = await openstead.auth.getUser()
 
 // Listen for auth state changes
-supabase.auth.onAuthStateChange((event, session) => {
+openstead.auth.onAuthStateChange((event, session) => {
   console.log(event, session)
 })`,
       Flutter: `// Get the current user
-final user = supabase.auth.currentUser;
+final user = openstead.auth.currentUser;
 
 // Listen for auth state changes
-supabase.auth.onAuthStateChange.listen((data) {
+openstead.auth.onAuthStateChange.listen((data) {
   final event = data.event;
   final session = data.session;
 });`,
       Python: `# Get the current user
-user = supabase.auth.get_user()
+user = openstead.auth.get_user()
 
 # Get the current session
-session = supabase.auth.get_session()`,
+session = openstead.auth.get_session()`,
       'C#': `// Get the current user
-var user = supabase.Auth.CurrentUser;
+var user = openstead.Auth.CurrentUser;
 
 // Listen for auth state changes
-supabase.Auth.AddStateChangedListener(
+openstead.Auth.AddStateChangedListener(
     (sender, changed) => {
         // Handle state change
     }
 );`,
       Kotlin: `// Get the current user
-val user = supabase.auth.currentUserOrNull()
+val user = openstead.auth.currentUserOrNull()
 
 // Listen for auth state changes
-supabase.auth.sessionStatus.collect { status ->
+openstead.auth.sessionStatus.collect { status ->
     when (status) {
         is SessionStatus.Authenticated -> { }
         SessionStatus.NotAuthenticated -> { }
     }
 }`,
       Swift: `// Get the current user
-let user = try await supabase.auth.user()
+let user = try await openstead.auth.user()
 
 // Listen for auth state changes
-for await (event, session) in supabase.auth.authStateChanges {
+for await (event, session) in openstead.auth.authStateChanges {
   print(event, session)
 }`,
     },
@@ -299,7 +299,7 @@ for await (event, session) in supabase.auth.authStateChanges {
 
 export async function ApiSection() {
   const hl = await createHighlighter({
-    themes: [supabaseDark, supabaseLight],
+    themes: [opensteadDark, opensteadLight],
     langs: Object.values(LANG_MAP),
   })
 
@@ -311,8 +311,8 @@ export async function ApiSection() {
       Object.entries(example.code).map(([lang, code]) => [
         lang,
         {
-          darkHtml: hl.codeToHtml(code, { lang: LANG_MAP[lang], theme: 'supabase-dark' }),
-          lightHtml: hl.codeToHtml(code, { lang: LANG_MAP[lang], theme: 'supabase-light' }),
+          darkHtml: hl.codeToHtml(code, { lang: LANG_MAP[lang], theme: 'openstead-dark' }),
+          lightHtml: hl.codeToHtml(code, { lang: LANG_MAP[lang], theme: 'openstead-light' }),
         },
       ])
     ),

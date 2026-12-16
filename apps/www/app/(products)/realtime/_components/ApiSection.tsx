@@ -1,8 +1,8 @@
 import { createHighlighter, type ThemeRegistration } from 'shiki'
 import { ApiSectionClient } from './ApiSectionClient'
 
-const supabaseDark: ThemeRegistration = {
-  name: 'supabase-dark',
+const opensteadDark: ThemeRegistration = {
+  name: 'openstead-dark',
   type: 'dark',
   colors: {
     'editor.background': '#00000000',
@@ -43,8 +43,8 @@ const supabaseDark: ThemeRegistration = {
   ],
 }
 
-const supabaseLight: ThemeRegistration = {
-  name: 'supabase-light',
+const opensteadLight: ThemeRegistration = {
+  name: 'openstead-light',
   type: 'light',
   colors: {
     'editor.background': '#00000000',
@@ -90,10 +90,10 @@ const API_EXAMPLES = [
     icon: 'Database' as const,
     title: 'Database changes',
     description: 'Listen to inserts, updates, and deletes in real time.',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from 'openstead-js'
 
-const supabase = createClient('URL', 'ANON_KEY')
-const channel = supabase
+const openstead = createClient('URL', 'ANON_KEY')
+const channel = openstead
   .channel('db-changes')
   .on('postgres_changes', {
     event: 'INSERT',
@@ -108,10 +108,10 @@ const channel = supabase
     icon: 'Users' as const,
     title: 'Presence',
     description: 'Track and synchronize online user state across clients.',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from 'openstead-js'
 
-const supabase = createClient('URL', 'ANON_KEY')
-const channel = supabase.channel('online-users')
+const openstead = createClient('URL', 'ANON_KEY')
+const channel = openstead.channel('online-users')
 
 channel
   .on('presence', { event: 'sync' }, () => {
@@ -128,10 +128,10 @@ channel
     icon: 'Radio' as const,
     title: 'Broadcast',
     description: 'Send ephemeral messages to all subscribed clients instantly.',
-    code: `import { createClient } from '@supabase/supabase-js'
+    code: `import { createClient } from 'openstead-js'
 
-const supabase = createClient('URL', 'ANON_KEY')
-const channel = supabase.channel('cursor-pos')
+const openstead = createClient('URL', 'ANON_KEY')
+const channel = openstead.channel('cursor-pos')
 
 channel
   .on('broadcast', { event: 'cursor' }, (payload) => {
@@ -151,7 +151,7 @@ channel
 
 export async function ApiSection() {
   const hl = await createHighlighter({
-    themes: [supabaseDark, supabaseLight],
+    themes: [opensteadDark, opensteadLight],
     langs: ['javascript'],
   })
 
@@ -159,8 +159,8 @@ export async function ApiSection() {
     icon: example.icon,
     title: example.title,
     description: example.description,
-    darkHtml: hl.codeToHtml(example.code, { lang: 'javascript', theme: 'supabase-dark' }),
-    lightHtml: hl.codeToHtml(example.code, { lang: 'javascript', theme: 'supabase-light' }),
+    darkHtml: hl.codeToHtml(example.code, { lang: 'javascript', theme: 'openstead-dark' }),
+    lightHtml: hl.codeToHtml(example.code, { lang: 'javascript', theme: 'openstead-light' }),
   }))
 
   hl.dispose()

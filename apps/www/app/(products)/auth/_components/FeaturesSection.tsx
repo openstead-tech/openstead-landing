@@ -39,14 +39,7 @@ const FEATURES = [
     description: (
       <>
         Auth without any external services. Built-in authentication, authorization, and user
-        management. Use{' '}
-        <a
-          href="/library?category=Authentication"
-          className="text-foreground underline underline-offset-2 hover:text-foreground-light"
-        >
-          prebuilt UI components
-        </a>
-        .
+        management.
       </>
     ),
     visual: IntegratedSkeleton,
@@ -288,16 +281,22 @@ function IntegratedSkeleton() {
           <div className="rounded-xl border border-border bg-surface-100 p-5 shadow-sm">
             <div className="flex flex-col items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground">
-                <svg width="16" height="17" viewBox="0 0 109 113" fill="none" aria-hidden>
-                  <path
-                    d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
-                    fill="#249361"
-                  />
-                  <path
-                    d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
-                    fill="#3ECF8E"
-                  />
-                </svg>
+                <img
+                  src="/brand-assets/openstead-icon-white.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  aria-hidden
+                  className="block h-4 w-4 dark:hidden"
+                />
+                <img
+                  src="/brand-assets/openstead-icon-black.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  aria-hidden
+                  className="hidden h-4 w-4 dark:block"
+                />
               </div>
               <div className="text-center">
                 <div className="text-xs font-medium text-foreground">Create your account</div>
@@ -341,16 +340,22 @@ function IntegratedSkeleton() {
             <div className="flex flex-col gap-3">
               <div className="flex flex-col items-center gap-1">
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-foreground">
-                  <svg width="12" height="13" viewBox="0 0 109 113" fill="none" aria-hidden>
-                    <path
-                      d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
-                      fill="#249361"
-                    />
-                    <path
-                      d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
-                      fill="#3ECF8E"
-                    />
-                  </svg>
+                  <img
+                    src="/brand-assets/openstead-icon-white.svg"
+                    alt=""
+                    width={12}
+                    height={12}
+                    aria-hidden
+                    className="block h-3 w-3 dark:hidden"
+                  />
+                  <img
+                    src="/brand-assets/openstead-icon-black.svg"
+                    alt=""
+                    width={12}
+                    height={12}
+                    aria-hidden
+                    className="hidden h-3 w-3 dark:block"
+                  />
                 </div>
                 <span className="text-[11px] font-medium text-foreground">Choose an account</span>
               </div>

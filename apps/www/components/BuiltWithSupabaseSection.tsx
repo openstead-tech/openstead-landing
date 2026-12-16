@@ -3,12 +3,7 @@ import Link from 'next/link'
 import { cn } from 'ui'
 
 const EXAMPLE_LOGO: Record<string, { src: string; invert?: boolean }> = {
-  'Stripe Subscriptions Starter': { src: '/images/logos/frameworks/stripe.svg' },
   'Next.js Starter': { src: '/images/logos/frameworks/nextjs.svg', invert: true },
-  'AI Chatbot': { src: '/images/logos/frameworks/openai.svg', invert: true },
-  'LangChain + Next.js Starter': { src: '/images/logos/frameworks/langchain.svg' },
-  'Flutter User Management': { src: '/images/logos/frameworks/flutter.svg' },
-  'Expo React Native Starter': { src: '/images/logos/frameworks/expo.svg', invert: true },
 }
 
 function SkeletonBar({ className }: { className?: string }) {
@@ -90,7 +85,6 @@ function NextjsSkeleton() {
 }
 
 const SKELETON_CONTENT: Record<string, () => React.JSX.Element> = {
-  'Stripe Subscriptions Starter': StripeSkeleton,
   'Next.js Starter': NextjsSkeleton,
 }
 
@@ -108,7 +102,7 @@ export function BuiltWithSupabaseSection() {
             <span className="text-foreground">with production ready templates</span>
           </h3>
           <a
-            href="/docs/guides/examples"
+            href="https://github.com/openstead-tech"
             className="text-sm text-foreground-light hover:text-foreground underline"
           >
             View all examples

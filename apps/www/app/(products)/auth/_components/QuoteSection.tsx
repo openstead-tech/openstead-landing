@@ -3,13 +3,13 @@ import { QuoteSection as SharedQuoteSection } from '../../_shared/QuoteSection'
 export function QuoteSection() {
   return (
     <SharedQuoteSection
-      quote="Supabase is not only super easy to get started, but also provides all the backend solutions we require as we continue to grow."
-      highlight="The auth system just works out of the box."
+      quote={"Add sign-in to your app and control data access with Postgres Row Level Security."}
+      highlight={"Manage users and sessions in Studio."}
       author={{
-        name: 'Alfred Lua',
-        role: 'Cofounder of Pebblely',
-        image: '/images/blog/avatars/alfred-lua-pebblely.jpeg',
-        link: '/customers/pebblely',
+        name: 'Openstead',
+        role: 'Auth',
+        image: '/brand-assets/openstead-mark-transparent.svg',
+        link: '/',
       }}
     />
   )

@@ -1,5 +1,6 @@
 import SectionContainerWithCn from '~/components/Layouts/SectionContainerWithCn'
 import { MarketingForm } from 'marketing/forms'
+import Link from 'next/link'
 import { Button } from 'ui'
 
 import { getGoPageBySlug } from '@/lib/go'
@@ -33,9 +34,7 @@ export function MultigresAlphaSection() {
           <p className="text-foreground-lighter text-sm">{form.description}</p>
           <div>
             <Button size="small" asChild>
-              <a href="https://multigres.com" target="_blank" rel="noreferrer">
-                Learn about Multigres
-              </a>
+              <Link href="/contact/sales">Contact sales</Link>
             </Button>
           </div>
         </div>

@@ -19,7 +19,7 @@ export function DatabaseContent({ apiSlot }: { apiSlot: React.ReactNode }) {
       <section id="features" className="border-t border-border" aria-label="Database features">
         <FeaturesSection />
       </section>
-      <section id="quote" className="border-t border-border" aria-label="Customer quote">
+      <section id="quote" className="border-t border-border" aria-label="Openstead product statement">
         <QuoteSection />
       </section>
       <section id="highlights" className="border-t border-border" aria-label="Database highlights">
@@ -44,7 +44,7 @@ export function DatabaseContent({ apiSlot }: { apiSlot: React.ReactNode }) {
       <section
         id="multigres"
         className="border-t border-border"
-        aria-label="Multigres private alpha"
+        aria-label="Dedicated Postgres on Openstead"
       >
         <MultigresAlphaSection />
       </section>

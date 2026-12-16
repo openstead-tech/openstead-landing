@@ -211,14 +211,12 @@ export function WaitlistForm() {
                 <span>Project ID</span>
                 <InfoTooltip className="max-w-[450px] text-foreground-light text-pretty">
                   <p>
-                    The 20-letter ID in your project URL: https://
-                    <span className="text-foreground">your-project-ref</span>.supabase.co (shown as
-                    Project ID in{' '}
+                    The project ID shown in your Openstead Studio project settings. See{' '}
                     <a
                       className="hover:text-foreground underline"
                       target="_blank"
                       rel="noreferrer"
-                      href="https://supabase.com/dashboard/project/_/settings/general"
+                      href="https://openstead-studio.onrender.com"
                     >
                       Settings → General
                     </a>
@@ -295,10 +293,10 @@ export function WaitlistForm() {
           </Button>
 
           <p className="text-foreground-lighter text-xs text-left">
-            By submitting this form, you acknowledge that Supabase Compute is offered as a private
+            By submitting this form, you acknowledge that Openstead Compute is offered as a private
             alpha preview, provided on an "as is" and "as available" basis without warranties of any
             kind. It is intended for internal evaluation only and should not be used to serve
-            production workloads or your own end customers. Supabase may modify, suspend, or
+            production workloads or your own end customers. Openstead may modify, suspend, or
             discontinue the preview at any time without notice, and there is no guarantee it will
             become a generally available product. You confirm you are authorized to submit this
             request on behalf of your organization, and that you have read and understood our{' '}

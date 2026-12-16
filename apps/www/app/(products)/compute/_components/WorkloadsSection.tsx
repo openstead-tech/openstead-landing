@@ -31,7 +31,7 @@ const workloads: Workload[] = [
     features: [
       { icon: Shield, text: 'Per-session environment for executing code' },
       { icon: Bot, text: 'Provision programmatically via the API or MCP server' },
-      { icon: Pause, text: 'Suspend and resume with state preserved' },
+      { icon: Pause, text: 'Lifecycle controls are being evaluated' },
     ],
   },
   {
@@ -40,9 +40,9 @@ const workloads: Workload[] = [
     paragraph:
       'Transcription pipelines, embedding jobs, agent frameworks, and APIs — running as long as the work takes.',
     features: [
-      { icon: TrendingUp, text: 'Auto-scaling for traffic surges' },
-      { icon: InfinityIcon, text: 'No wall-clock limits on execution' },
-      { icon: Container, text: 'Any runtime, static binary, or Dockerfile' },
+      { icon: TrendingUp, text: 'Capacity depends on the alpha environment' },
+      { icon: InfinityIcon, text: 'Long-running workload support is being tested' },
+      { icon: Container, text: 'Runtime support varies by workload' },
       { icon: Server, text: 'HTTP services, background jobs, and long-running pipelines' },
     ],
   },
@@ -62,7 +62,7 @@ export function WorkloadsSection() {
           </h2>
           <p className="text-foreground-lighter text-sm lg:text-base text-pretty">
             Sandboxes, APIs, and background jobs usually mean three vendors and a database somewhere
-            else. Compute runs them all in Supabase alongside your application backend.
+            else. Openstead is exploring a common place to run these alongside your application backend.
           </p>
         </div>
       </div>

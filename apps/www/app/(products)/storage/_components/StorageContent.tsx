@@ -20,7 +20,7 @@ export function StorageContent({
       <section id="features" className="border-t border-border" aria-label="Storage features">
         <FeaturesSection />
       </section>
-      <section id="quote" className="border-t border-border" aria-label="Customer quote">
+      <section id="quote" className="border-t border-border" aria-label="Openstead product statement">
         <QuoteSection />
       </section>
       <section id="bucket-types" className="border-t border-border" aria-label="Bucket types">

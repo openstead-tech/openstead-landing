@@ -1,8 +1,8 @@
 import { createHighlighter, type ThemeRegistration } from 'shiki'
 import { IntegratesSectionClient } from './IntegratesSectionClient'
 
-const supabaseDark: ThemeRegistration = {
-  name: 'supabase-dark',
+const opensteadDark: ThemeRegistration = {
+  name: 'openstead-dark',
   type: 'dark',
   colors: {
     'editor.background': '#00000000',
@@ -43,8 +43,8 @@ const supabaseDark: ThemeRegistration = {
   ],
 }
 
-const supabaseLight: ThemeRegistration = {
-  name: 'supabase-light',
+const opensteadLight: ThemeRegistration = {
+  name: 'openstead-light',
   type: 'light',
   colors: {
     'editor.background': '#00000000',
@@ -91,16 +91,16 @@ const USE_CASES = [
     label: 'Zero configuration',
     paragraph: 'Pre-populated environment variables required to access your Openstead project',
     lang: 'javascript' as const,
-    code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
+    code: `import { createClient } from 'npm:openstead-js@2'
 
 Deno.serve(async () => {
   // These are automatically available — no setup needed
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_ANON_KEY')!
+  const openstead = createClient(
+    Deno.env.get('OPENSTEAD_URL')!,
+    Deno.env.get('OPENSTEAD_ANON_KEY')!
   )
 
-  const { data } = await supabase.from('todos').select('*')
+  const { data } = await openstead.from('todos').select('*')
   return new Response(JSON.stringify(data))
 })`,
   },
@@ -108,11 +108,11 @@ Deno.serve(async () => {
     icon: 'Database' as const,
     label: 'Connect to your database',
     paragraph:
-      'Connect to your Postgres database from an Edge Function using the supabase-js client',
+      'Connect to your Postgres database from an Edge Function using the Openstead JS client',
     lang: 'javascript' as const,
-    code: `const supabase = createClient(
-  Deno.env.get('SUPABASE_URL')!,
-  Deno.env.get('SUPABASE_ANON_KEY')!,
+    code: `const openstead = createClient(
+  Deno.env.get('OPENSTEAD_URL')!,
+  Deno.env.get('OPENSTEAD_ANON_KEY')!,
   {
     global: {
       headers: {
@@ -122,7 +122,7 @@ Deno.serve(async () => {
   }
 )
 
-const { data, error } = await supabase
+const { data, error } = await openstead
   .from('countries')
   .select('*')`,
   },
@@ -134,7 +134,7 @@ const { data, error } = await supabase
     lang: 'sql' as const,
     code: `create trigger "my_webhook" after insert
 on "public"."my_table" for each row
-execute function "supabase_functions"."http_request"(
+execute function "openstead_functions"."http_request"(
   'http://localhost:3000',
   'POST',
   '{"Content-Type":"application/json"}',
@@ -147,13 +147,13 @@ execute function "supabase_functions"."http_request"(
     label: 'Works with Openstead Auth',
     paragraph: 'Verify users and enforce permissions directly inside your Edge Functions',
     lang: 'javascript' as const,
-    code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
+    code: `import { createClient } from 'npm:openstead-js@2'
 
 Deno.serve(async (req: Request) => {
-  // Create supabase client
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  // Create Openstead client
+  const openstead = createClient(
+    Deno.env.get('OPENSTEAD_URL')!,
+    Deno.env.get('OPENSTEAD_SERVICE_ROLE_KEY')!,
     { global: {
         headers: {
           Authorization: req.headers.get('Authorization')!}
@@ -162,7 +162,7 @@ Deno.serve(async (req: Request) => {
   )
 
   // Get the session or user object
-  const { data } = await supabase.auth.getUser()
+  const { data } = await openstead.auth.getUser()
   const user = data.user
 })`,
   },
@@ -171,17 +171,17 @@ Deno.serve(async (req: Request) => {
     label: 'Works with Openstead Storage',
     paragraph: 'Upload, transform, and serve files with built-in caching from your Edge Functions',
     lang: 'javascript' as const,
-    code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
+    code: `import { createClient } from 'npm:openstead-js@2'
 
 Deno.serve(async (req: Request) => {
-  // Create supabase client
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+  // Create Openstead client
+  const openstead = createClient(
+    Deno.env.get('OPENSTEAD_URL')!,
+    Deno.env.get('OPENSTEAD_SERVICE_ROLE_KEY')!
   )
 
   // Upload image to storage
-  const { data, error } = await supabase.storage
+  const { data, error } = await openstead.storage
     .from('images')
     .upload('filename.png', file, {
       contentType: 'image/png',
@@ -194,7 +194,7 @@ Deno.serve(async (req: Request) => {
 
 export async function IntegratesSection() {
   const hl = await createHighlighter({
-    themes: [supabaseDark, supabaseLight],
+    themes: [opensteadDark, opensteadLight],
     langs: ['javascript', 'sql'],
   })
 
@@ -202,8 +202,8 @@ export async function IntegratesSection() {
     icon: useCase.icon,
     label: useCase.label,
     paragraph: useCase.paragraph,
-    darkHtml: hl.codeToHtml(useCase.code, { lang: useCase.lang, theme: 'supabase-dark' }),
-    lightHtml: hl.codeToHtml(useCase.code, { lang: useCase.lang, theme: 'supabase-light' }),
+    darkHtml: hl.codeToHtml(useCase.code, { lang: useCase.lang, theme: 'openstead-dark' }),
+    lightHtml: hl.codeToHtml(useCase.code, { lang: useCase.lang, theme: 'openstead-light' }),
   }))
 
   hl.dispose()
