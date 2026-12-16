@@ -19,13 +19,13 @@ export const data = {
         },
         {
           text: 'Contribute',
-          description: 'How to contribute to Supabase.',
+          description: 'How to contribute to Openstead.',
           url: '/contribute',
           icon: () => <Pencil className="w-4 h-4" />,
         },
         {
-          text: 'Supabase Library',
-          url: 'https://supabase.com/library',
+          text: 'Openstead Library',
+          url: 'https://github.com/opensteadhq/openstead-library/tree/master/apps/ui-library',
           icon: (props: any) => (
             <svg
               width="17"

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getUnansweredThreads } from '~/data/contribute'
+import { getOpensteadIssues } from '~/data/contribute/openstead-issues'
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
@@ -14,13 +14,10 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const channel = searchParams.get('channel') || undefined
-  const productArea = searchParams.get('product_area') || undefined
-  const stack = searchParams.get('stack') || undefined
   const search = searchParams.get('search') || undefined
 
   try {
-    const threads = await getUnansweredThreads(productArea, channel, stack, search, offset, 100)
+    const threads = await getOpensteadIssues(search, offset)
     return NextResponse.json(threads)
   } catch (error) {
     console.error('Error fetching threads:', error)

@@ -1,9 +1,4 @@
-import {
-  getAllProductAreas,
-  getAllStacks,
-  getChannelCounts,
-  getUnansweredThreads,
-} from '~/data/contribute'
+import { getOpensteadIssues } from '~/data/contribute/openstead-issues'
 import { Admonition } from 'ui-patterns/Admonition'
 
 import { UnansweredThreadsTable } from './UnansweredThreadsTable'
@@ -20,12 +15,10 @@ export async function UnansweredThreads({
   search?: string
 }) {
   try {
-    const [threads, channelCounts, allProductAreas, allStacks] = await Promise.all([
-      getUnansweredThreads(product_area, channel, stack, search),
-      getChannelCounts(product_area, stack, search),
-      getAllProductAreas(),
-      getAllStacks(),
-    ])
+    const threads = await getOpensteadIssues(search)
+    const channelCounts = { all: threads.length, discord: 0, reddit: 0, github: threads.length }
+    const allProductAreas: string[] = []
+    const allStacks: string[] = []
 
     return (
       <UnansweredThreadsTable

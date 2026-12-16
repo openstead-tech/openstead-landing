@@ -25,7 +25,7 @@ import {
 } from 'ui'
 
 import { FilterPopover } from './FilterPopover'
-import { ChannelIcon, DiscordIcon, GitHubIcon, RedditIcon } from './Icons'
+import { ChannelIcon, GitHubIcon } from './Icons'
 
 interface TabConfig {
   id: string
@@ -61,7 +61,7 @@ function ThreadsTable({
           {threads.length === 0 ? (
             <TableRow className="[&>td]:hover:bg-inherit">
               <TableCell colSpan={3} className="text-center text-foreground-lighter py-6">
-                No threads found
+                No open issues found
               </TableCell>
             </TableRow>
           ) : (
@@ -122,18 +122,6 @@ export function UnansweredThreadsTable({
       label: 'All',
     },
     {
-      id: 'discord',
-      label: 'Discord',
-      icon: DiscordIcon,
-      iconColor: 'text-[#5865F2]',
-    },
-    {
-      id: 'reddit',
-      label: 'Reddit',
-      icon: RedditIcon,
-      iconColor: 'text-[#FF4500]',
-    },
-    {
       id: 'github',
       label: 'GitHub',
       icon: GitHubIcon,
@@ -141,7 +129,7 @@ export function UnansweredThreadsTable({
     },
   ]
 
-  const validTabs = ['all', 'discord', 'reddit', 'github'] as const
+  const validTabs = ['all', 'github'] as const
   const currentTab = (
     validTabs.includes(channel as (typeof validTabs)[number]) ? channel : 'all'
   ) as (typeof validTabs)[number]
@@ -592,7 +580,7 @@ function ThreadRow({
         </div>
         {/* Floating link */}
         <Link
-          href={`/contribute/t/${thread.id}`}
+          href={thread.external_activity_url}
           className="absolute inset-0 z-0"
           aria-label={`View thread: ${thread.title}`}
           tabIndex={1}

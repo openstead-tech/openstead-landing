@@ -1,4 +1,4 @@
-import { Award, Zap, MessageCircle, DollarSign, Gift, TrendingUp, LucideIcon } from 'lucide-react'
+import { Award, Zap, MessageCircle, TrendingUp, LucideIcon } from 'lucide-react'
 
 interface Benefit {
   icon: LucideIcon
@@ -7,43 +7,10 @@ interface Benefit {
 }
 
 const benefits: Benefit[] = [
-  {
-    icon: DollarSign,
-    title: 'Paid Contributions',
-    description:
-      'Top contributors get paid for their efforts. We pay a stipend that recognizes your time and expertise.',
-  },
-  {
-    icon: Award,
-    title: 'Community Recognition',
-    description:
-      'Get a Badge on Discord and flair on Reddit showcasing your SupaSquad status in the community.',
-  },
-  {
-    icon: Zap,
-    title: 'Early Access',
-    description:
-      'Get first access to new Supabase features and provide feedback directly to our team.',
-  },
-  {
-    icon: MessageCircle,
-    title: 'Direct Team Access',
-    description:
-      'Direct communication channel with Supabase team members for questions, suggestions and support.',
-  },
-
-  {
-    icon: Gift,
-    title: 'Exclusive SWAG',
-    description:
-      'Special Supabase merch reserved for SupaSquad members. Show your status with pride.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Growth Opportunities',
-    description:
-      'Room to grow from volunteer to paid contributor to paid employee. Your path is up to you.',
-  },
+  { icon: Award, title: 'Public Credit', description: 'Your contributions appear in GitHub history.' },
+  { icon: Zap, title: 'Shape the Product', description: 'Propose improvements and discuss them in the open.' },
+  { icon: MessageCircle, title: 'Work with the Team', description: 'Collaborate with maintainers through issues and pull requests.' },
+  { icon: TrendingUp, title: 'Build Experience', description: 'Work on real developer tools and grow your portfolio.' },
 ]
 
 export function ContributorBenefits() {
@@ -52,8 +19,7 @@ export function ContributorBenefits() {
       <div>
         <h2 className="text-3xl text-foreground mb-4">Benefits for contributors</h2>
         <p className="text-lg text-foreground-lighter">
-          Becoming a contributor comes with real benefits. From community recognition to paid
-          opportunities, we value your time and impact.
+          Contributions are public and help shape Openstead. There is no paid contributor program at this time.
         </p>
       </div>
 

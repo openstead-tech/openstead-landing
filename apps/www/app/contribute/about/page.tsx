@@ -8,9 +8,7 @@ import {
   Award,
   Bot,
   Code,
-  DollarSign,
   FileText,
-  Gift,
   MessageCircle,
   Smartphone,
   Sparkles,
@@ -25,39 +23,26 @@ import { Badge, Button, cn, Separator } from 'ui'
 
 import { canonicalAlternates } from '@/lib/canonical'
 
-const githubUsers = [
-  'aantti',
-  'carolmonroe',
-  'GaryAustin1',
-  'Hallidayo',
-  'k1ng-arthur',
-  'j4w8n',
-  'kallebysantos',
-  'saltcod',
-  'silentworks',
-  'singh-inder',
-  'tomaspozo',
-  'tristanbob',
-]
+const githubUsers = ['mayowaoladosu']
 
 const waysToContribute = [
   {
     icon: MessageCircle,
     heading: 'Help others across the community',
     subheading:
-      'Help unblock others by answering questions in Discord, GitHub Discussions, Reddit, Twitter, and StackOverflow.',
+      'Help other developers by answering questions and discussing issues in Openstead’s GitHub repositories.',
   },
   {
     icon: Code,
     heading: 'Build and maintain open source projects',
     subheading:
-      'Contribute to the many open source repositories and community-driven libraries that power Supabase.',
+      'Contribute fixes and improvements to Openstead’s open source repositories.',
   },
   {
     icon: FileText,
     heading: 'Write docs and guides',
     subheading:
-      'Help us make Supabase easier to learn and use by improving clarity, adding examples, or filling in gaps.',
+      'Help make Openstead easier to learn by improving guides and examples.',
   },
   {
     icon: Sparkles,
@@ -67,42 +52,10 @@ const waysToContribute = [
 ]
 
 const benefits = [
-  {
-    icon: DollarSign,
-    heading: 'Paid contributions',
-    subheading:
-      'Top contributors get paid for their efforts. We pay a stipend that recognizes your time and expertise.',
-  },
-  {
-    icon: Award,
-    heading: 'Community recognition',
-    subheading:
-      'Get a badge on Discord and flair on Reddit showcasing your SupaSquad status in the community.',
-  },
-  {
-    icon: Zap,
-    heading: 'Early access',
-    subheading:
-      'Get first access to new Supabase features and provide feedback directly to our team.',
-  },
-  {
-    icon: MessageCircle,
-    heading: 'Direct team access',
-    subheading:
-      'Direct communication channel with Supabase team members for questions, suggestions, and support.',
-  },
-  {
-    icon: Gift,
-    heading: 'Exclusive swag',
-    subheading:
-      'Special Supabase merch reserved for SupaSquad members. Show your status with pride.',
-  },
-  {
-    icon: TrendingUp,
-    heading: 'Growth opportunities',
-    subheading:
-      'Room to grow from volunteer to paid contributor to paid employee. Your path is up to you.',
-  },
+  { icon: Award, heading: 'Public credit', subheading: 'Your contributions appear in GitHub history.' },
+  { icon: Zap, heading: 'Shape the product', subheading: 'Propose improvements and discuss them in the open.' },
+  { icon: MessageCircle, heading: 'Work with the team', subheading: 'Collaborate with maintainers through issues and pull requests.' },
+  { icon: TrendingUp, heading: 'Build experience', subheading: 'Work on real developer tools and grow your portfolio.' },
 ]
 
 const especially = [
@@ -111,7 +64,7 @@ const especially = [
     icon: Smartphone,
     heading: (
       <div className="flex items-center gap-x-3">
-        Expo <Badge variant="success">Priority</Badge>
+        Database <Badge variant="success">Focus</Badge>
       </div>
     ),
     subheading:
@@ -122,7 +75,7 @@ const especially = [
     icon: Bot,
     heading: (
       <div className="flex items-center gap-x-3">
-        AI / Vectors <Badge variant="success">Priority</Badge>
+        Authentication <Badge variant="success">Focus</Badge>
       </div>
     ),
     subheading: 'Help the team keep our AI / Vector docs and examples up to date. ',
@@ -130,14 +83,14 @@ const especially = [
   {
     id: 'realtime',
     icon: Realtime,
-    heading: 'Realtime',
+    heading: 'Storage',
     subheading:
       'Help the team by writing docs, creating examples, and making sure our guides are up to date. Experience with React is an extra bonus.',
   },
   {
     id: 'branching',
     icon: Split,
-    heading: 'Branching',
+    heading: 'Documentation',
     subheading:
       'Help the team by writing docs, creating examples, and making sure our guides are up to date.',
   },
@@ -169,9 +122,8 @@ export default function AboutPage() {
               Our mission
             </h1>
             <p className="text-xl text-foreground-light mt-4">
-              We’re building a community of helpers and contributors who help developers succeed. We
-              work in the open anywhere our developers are: Discord, GitHub, Reddit, Twitter, Stack
-              Overflow, and more.
+              We’re building a community of helpers and contributors who help developers succeed.
+              We work in the open through Openstead’s GitHub repositories.
             </p>
           </SectionContainer>
 
@@ -180,14 +132,14 @@ export default function AboutPage() {
           <FeaturesSection
             id="ways-to-contribute"
             heading="Want to get involved?"
-            subheading="There are many ways to get involved in the Supabase community. Whether you want to write code, polish documentation, or help others build with Supabase, there’s a place for you."
+            subheading="There are many ways to help Openstead: write code, improve documentation, or help other developers."
             features={waysToContribute}
             columns={2}
           />
 
           <Image
-            src="/images/contribute/ask-supabase.jpg"
-            alt="Ask Supabase"
+            src="/brand-assets/openstead-mark-transparent.svg"
+            alt="Openstead"
             width={1000}
             height={1000}
             className="rounded-md border"
@@ -197,7 +149,7 @@ export default function AboutPage() {
             id="benefits"
             columns={2}
             heading="Benefits for contributors"
-            subheading="Becoming a contributor comes with real benefits. From community recognition to paid opportunities, we value your time and impact."
+            subheading="Contributions are public and help shape Openstead. There is no paid contributor program at this time."
             features={benefits}
           />
 
@@ -227,9 +179,7 @@ export default function AboutPage() {
               <div>
                 <h2 className="h2 text-foreground">Who are we?</h2>
                 <p className="text-lg text-foreground-lighter mt-4">
-                  We are a team of developers who are passionate about building the best developer
-                  platform. We help support the community on Discord, GitHub, Reddit, Twitter, and
-                  anywhere else we can find them.
+                  We build Openstead and work with contributors through our GitHub repositories.
                 </p>
               </div>
             </div>
@@ -242,11 +192,11 @@ export default function AboutPage() {
 
             <Button asChild variant="primary" size="small">
               <Link
-                href="https://supabase.notion.site/2ce5004b775f80a38acdc3ca5df7b9d3"
+                href="https://github.com/opensteadhq"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Apply to join
+                Explore repositories
               </Link>
             </Button>
           </SectionContainer>
