@@ -200,11 +200,11 @@ export const migrationSolutions = {
   solutions: [
     {
      id: Solutions.supabase,
-     text: 'Migrate from Supabase',
+     text: 'Switch from Supabase',
      name: 'Supabase',
      description: '',
      url: '/solutions/switch-from-supabase',
-     icon: Database,
+     icon: (props: any) => <img src="/brand-assets/supabase-icon-green-transparent.svg" alt="" {...props} />,
    },
     {
       id: Solutions.firebase,

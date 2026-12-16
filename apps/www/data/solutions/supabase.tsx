@@ -63,8 +63,8 @@ const data = {
       <Image
         draggable={false}
         src={{
-          dark: '/brand-assets/openstead-mark.svg',
-          light: '/brand-assets/openstead-mark.svg',
+          dark: '/images/solutions/supabase/supabase-hero-dark.svg',
+          light: '/images/solutions/supabase/supabase-hero-light.svg',
         }}
         alt="Supabase migration illustration"
         width={1000}
@@ -226,8 +226,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/rbac-dark.png',
+              light: '/images/solutions/neon/rbac-light.png',
             }}
             alt="Role Based Access Control diagram"
             width={100}
@@ -268,8 +268,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/storage-dark.png',
+              light: '/images/solutions/neon/storage-light.png',
             }}
             alt="Storage"
             width={1000}
@@ -308,8 +308,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/vectors-dark.png',
+              light: '/images/solutions/neon/vectors-light.png',
             }}
             alt="Vector embeddings"
             width={100}
@@ -327,8 +327,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/rls-dark.svg',
+              light: '/images/solutions/neon/rls-light.svg',
             }}
             alt="Row Level Security"
             width={100}
@@ -402,8 +402,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/mcp-server-dark.svg',
+              light: '/images/solutions/neon/mcp-server-light.svg',
             }}
             alt="Vector embeddings"
             width={100}
@@ -422,8 +422,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/auto-generated-apis-dark.png',
+              light: '/images/solutions/neon/auto-generated-apis-light.png',
             }}
             alt="Auto Generated APIs"
             width={100}
@@ -442,8 +442,8 @@ const data = {
           <Image
             draggable={false}
             src={{
-              dark: '/brand-assets/openstead-mark.svg',
-              light: '/brand-assets/openstead-mark.svg',
+              dark: '/images/solutions/neon/foreign-data-wrappers-dark.png',
+              light: '/images/solutions/neon/foreign-data-wrappers-light.png',
             }}
             alt="Foreign Data Wrappers"
             containerClassName="md:mb-4"
@@ -489,8 +489,8 @@ const data = {
             <Image
               draggable={false}
               src={{
-                dark: '/brand-assets/openstead-mark.svg',
-                light: '/brand-assets/openstead-mark.svg',
+                dark: '/images/solutions/neon/slonik-dark.svg',
+                light: '/images/solutions/neon/slonik-light.svg',
               }}
               alt="Postgres slonik elephant"
               width={100}
