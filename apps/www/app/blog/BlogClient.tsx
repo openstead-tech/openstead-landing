@@ -207,7 +207,7 @@ export default function BlogClient({ initialBlogs, totalPosts, initialView }: Bl
           )
         ) : (
           <div className="px-6 py-12">
-            <p className="text-sm text-light">No results</p>
+            <p className="text-sm text-foreground-light">{initialBlogs.length === 0 ? 'Openstead posts are coming soon.' : 'No results'}</p>
           </div>
         )}
 

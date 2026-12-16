@@ -7,20 +7,7 @@ import type { MarketingFormField } from 'marketing/forms'
  * `'use server'` submission action and its `server-only` guard.
  */
 
-/**
- * `partner_type` controls which conditional sections render. Values match
- * HubSpot's `type_of_partners` picklist option values exactly (not our own
- * slugs) because `staticFormCrm.ts` forwards this field straight through to
- * HubSpot with no value translation — only the field *name* is mapped there.
- * They're also referenced in `showWhen` rules below, in CTA query-string
- * links (`data/partners/index.tsx`, URL-encoded since these contain spaces),
- * and in the Notion `sendWhen` gating TODO in `apps/www/lib/staticFormCrm.ts`.
- *
- * HubSpot has 5 live options here, not 4: `marketplace` ("Technology
- * Partners") and `technology` ("Tech Partner") are two distinct, currently
- * selectable values — not a legacy duplicate — that happen to gate the same
- * downstream fields (see the `in: [...]` showWhen rules below).
- */
+/** These values also drive the conditional fields and partner CTA links. */
 export const PARTNER_TYPES = {
   marketplace: 'Technology Partners',
   technology: 'Tech Partner',
@@ -32,7 +19,7 @@ export const PARTNER_TYPES = {
 const partnerTypeOptions = [
   {
     value: PARTNER_TYPES.marketplace,
-    label: 'Marketplace Partner — listing a tool that plugs into an existing Supabase project',
+    label: 'Marketplace Partner — listing a tool that plugs into an existing Openstead project',
   },
   {
     value: PARTNER_TYPES.technology,
@@ -118,9 +105,7 @@ export const fields: MarketingFormField[] = [
   },
 
   // ----- Technology Partners -----
-  // Gated on BOTH the Marketplace and Technology Partner values — HubSpot
-  // shows this whole section for either (see the PARTNER_TYPES comment
-  // above).
+  // Both marketplace and technology applicants see these fields.
   {
     name: 'solution_product_name',
     label: 'Product or solution name',
@@ -130,7 +115,7 @@ export const fields: MarketingFormField[] = [
   },
   {
     name: 'integration_problem_description',
-    label: 'What problem does your integration solve for a Supabase customer?',
+    label: 'What problem does your integration solve for an Openstead customer?',
     type: 'textarea',
     required: true,
     showWhen: { field: 'partner_type', in: [PARTNER_TYPES.marketplace, PARTNER_TYPES.technology] },
@@ -149,14 +134,10 @@ export const fields: MarketingFormField[] = [
     type: 'select',
     required: true,
     placeholder: 'Select an option',
-    // Option values match HubSpot's `integration_readiness` picklist exactly
-    // (including its straight apostrophes) — this field forwards to HubSpot
-    // by name with no value translation, so the value sent must be one of
-    // HubSpot's registered options.
     options: [
       {
-        value: 'Our product already works with Supabase (users connect today)',
-        label: 'Our product already works with Supabase (users connect today)',
+        value: 'Our product already works with Openstead (users connect today)',
+        label: 'Our product already works with Openstead (users connect today)',
       },
       {
         value: 'We have a working integration or proof of concept',
@@ -181,9 +162,6 @@ export const fields: MarketingFormField[] = [
     showWhen: { field: 'partner_type', in: [PARTNER_TYPES.marketplace, PARTNER_TYPES.technology] },
   },
   // ----- Solution Partners -----
-  // As with `integration_readiness` above, every option `value` below
-  // matches HubSpot's picklist exactly since these fields forward straight
-  // through with no value translation.
   {
     name: 'services_offered',
     label: 'Which services do you offer?',
@@ -215,22 +193,22 @@ export const fields: MarketingFormField[] = [
     showWhen: { field: 'partner_type', equals: PARTNER_TYPES.solutions },
   },
   {
-    name: 'supabase_postgres_experience',
-    label: 'How much Supabase / Postgres experience does your team have?',
+    name: 'openstead_postgres_experience',
+    label: 'How much Openstead / Postgres experience does your team have?',
     type: 'select',
     placeholder: 'Select an option',
     options: [
       {
-        value: 'Yes — active client projects on Supabase',
-        label: 'Yes — active client projects on Supabase',
+        value: 'Yes — active client projects on Openstead',
+        label: 'Yes — active client projects on Openstead',
       },
       {
         value: 'Yes — internal or personal projects only',
         label: 'Yes — internal or personal projects only',
       },
       {
-        value: 'Postgres experience but not Supabase yet',
-        label: 'Postgres experience but not Supabase yet',
+        value: 'Postgres experience but not Openstead yet',
+        label: 'Postgres experience but not Openstead yet',
       },
       { value: 'No experience yet', label: 'No experience yet' },
     ],
@@ -287,5 +265,12 @@ export const fields: MarketingFormField[] = [
     type: 'textarea',
     rows: 4,
     placeholder: 'Tell us more about your project, your team, and your goals for this partnership.',
+  },
+  {
+    name: 'privacy_consent',
+    label: 'I agree that Openstead may store and process this application to review and respond to it.',
+    type: 'checkbox',
+    required: true,
+    description: 'See the Openstead Privacy Policy for details.',
   },
 ]

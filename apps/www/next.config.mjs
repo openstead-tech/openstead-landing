@@ -41,7 +41,7 @@ const withBundleAnalyzer = bundleAnalyzer({
  */
 const nextConfig = {
   basePath: '',
-  pageExtensions: ['landing.ts', 'landing.tsx'],
+  pageExtensions: ['landing.ts', 'landing.tsx', 'ts', 'tsx', 'md', 'mdx'],
   trailingSlash: false,
   transpilePackages: [
     'ui',

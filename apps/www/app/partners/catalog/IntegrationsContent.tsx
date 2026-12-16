@@ -3,7 +3,6 @@
 import DefaultLayout from '~/components/Layouts/Default'
 import SectionContainer from '~/components/Layouts/SectionContainer'
 import Panel from '~/components/Panel'
-import { searchCatalogPartners } from '~/lib/marketplaceDb'
 import type { Partner } from '~/types/partners'
 import { getCategoryIcon } from 'common/marketplace-categories'
 import { useInfiniteScrollWithFetch } from 'hooks/useInfiniteScroll'
@@ -46,6 +45,8 @@ type ViewMode = 'grid' | 'list'
 
 const OFFICIAL_PARTNER_SLUGS = new Set(['grafana', 'stripe', 'aikido', 'doppler', 'resend'])
 const PARTNERS_PAGE_SIZE = 24
+
+const searchCatalogPartners = async (_query: string): Promise<Partner[]> => []
 
 export default function IntegrationsContent({
   initialPartners,
@@ -204,7 +205,7 @@ export default function IntegrationsContent({
               </p>
             </div>
             <Button variant="primary" asChild size="tiny" className="shrink-0">
-              <Link href="/partners#become-a-partner">Apply as a Partner</Link>
+              <Link href="/contact-us">Contact Openstead</Link>
             </Button>
           </div>
         </div>
@@ -390,7 +391,7 @@ export default function IntegrationsContent({
                 </ul>
               ) : (
                 <p className="text-foreground-lighter text-sm">
-                  No partners found with these filters.
+                  The Openstead partner catalog is being prepared.
                 </p>
               ))}
 
@@ -438,7 +439,7 @@ export default function IntegrationsContent({
                 </ul>
               ) : (
                 <p className="text-foreground-lighter text-sm">
-                  No partners found with these filters.
+                  The Openstead partner catalog is being prepared.
                 </p>
               ))}
 
@@ -472,9 +473,9 @@ export default function IntegrationsContent({
           id="become-a-partner"
           className="mx-auto max-w-2xl flex flex-col items-center gap-6 py-32 px-6 text-center"
         >
-          <h2 className="h2 text-balance">Interested in partnering with Supabase?</h2>
+          <h2 className="h2 text-balance">Interested in partnering with Openstead?</h2>
           <Button variant="primary" asChild size="medium" iconRight={<ArrowRight />}>
-            <Link href="/partners#become-a-partner">Apply as a Partner</Link>
+            <Link href="/contact-us">Contact Openstead</Link>
           </Button>
         </div>
       </div>

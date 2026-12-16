@@ -47,11 +47,6 @@ export const RegionsList = ({
                   )}
                 >
                   {/* Flags are SVGs, which next/image can't serve while dangerouslyAllowSVG is off */}
-                  <img
-                    alt=""
-                    className="w-4 shrink-0 rounded-xs"
-                    src={`/images/regions/${region.code}.svg`}
-                  />
                   <span
                     className={cn(
                       'text-xs',

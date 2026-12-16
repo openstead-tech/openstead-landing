@@ -88,16 +88,8 @@ const footerData = [
         url: '/support',
       },
       {
-        text: 'System Status',
-        url: 'https://status.supabase.com/',
-      },
-      {
         text: 'Become a Partner',
         url: '/partners',
-      },
-      {
-        text: 'Partner Catalog',
-        url: '/partners/catalog',
       },
       {
         text: 'Knowledge Base',
@@ -119,18 +111,6 @@ const footerData = [
         text: 'Regions',
         url: '/regions',
       },
-      {
-        text: 'dbarena',
-        url: 'https://dbarena.com',
-      },
-      {
-        text: 'SOC2',
-        url: '/security',
-      },
-      {
-        text: 'HIPAA',
-        url: 'https://forms.supabase.com/hipaa2',
-      },
     ],
   },
   {
@@ -139,10 +119,6 @@ const footerData = [
       {
         text: 'Documentation',
         url: '/docs',
-      },
-      {
-        text: 'Supabase Library',
-        url: 'https://supabase.com/library',
       },
       {
         text: 'Changelog',
@@ -162,16 +138,8 @@ const footerData = [
         url: '/events',
       },
       {
-        text: 'SupaSquad',
-        url: '/supasquad',
-      },
-      {
-        text: 'Contributing',
-        url: 'https://github.com/supabase/supabase/blob/master/CONTRIBUTING.md',
-      },
-      {
-        text: 'Open Source',
-        url: '/open-source',
+        text: 'Openstead on GitHub',
+        url: 'https://github.com/openstead-tech',
       },
     ],
   },
@@ -187,10 +155,6 @@ const footerData = [
         url: '/careers',
       },
       {
-        text: 'General Availability',
-        url: '/ga',
-      },
-      {
         text: 'Legal Hub',
         url: '/legal',
       },
@@ -201,18 +165,6 @@ const footerData = [
       {
         text: 'Acceptable Use Policy',
         url: '/aup',
-      },
-      {
-        text: 'Humans.txt',
-        url: '/humans.txt',
-      },
-      {
-        text: 'Lawyers.txt',
-        url: '/lawyers.txt',
-      },
-      {
-        text: 'Security.txt',
-        url: '/.well-known/security.txt',
       },
       {
         text: 'Contact Us',

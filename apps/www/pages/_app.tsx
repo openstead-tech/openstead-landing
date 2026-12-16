@@ -44,13 +44,12 @@ export default function App({ Component, pageProps }: AppProps) {
   useThemeSandbox()
   usePageviewMetric()
 
-  const site_title = `${APP_NAME} | The Postgres Development Platform.`
-  const { basePath } = useRouter()
+  const site_title = `${APP_NAME} | The managed platform for builders`
 
   const isDarkLaunchWeek = useDarkLaunchWeeks()
   const forceDarkMode = isDarkLaunchWeek
 
-  const applicationName = 'Supabase'
+  const applicationName = 'Openstead'
   const faviconRoute = process.env.NODE_ENV === 'development' ? '/favicon/local' : '/favicon'
   const themeColor = DEFAULT_FAVICON_THEME_COLOR
 
@@ -87,20 +86,20 @@ export default function App({ Component, pageProps }: AppProps) {
         canonical={canonicalHref}
         openGraph={{
           type: 'website',
-          url: 'https://supabase.com/',
-          site_name: 'Supabase',
+          url: 'https://openstead.tech/',
+          site_name: 'Openstead',
           images: [
             {
-              url: `https://supabase.com${basePath}/images/og/supabase-og.png`,
+              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
               width: 800,
               height: 600,
-              alt: 'Supabase Og Image',
+              alt: 'Openstead',
             },
           ],
         }}
         twitter={{
-          handle: '@supabase',
-          site: '@supabase',
+          handle: '@openstead',
+          site: '@openstead',
           cardType: 'summary_large_image',
         }}
       />

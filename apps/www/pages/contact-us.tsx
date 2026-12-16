@@ -1,7 +1,6 @@
 import Layout from '~/components/Layouts/Default'
 import SectionContainer from '~/components/Layouts/SectionContainer'
 import { NextSeo } from 'next-seo'
-import Link from 'next/link'
 import { useRouter } from 'next/router'
 
 type Props = {}
@@ -21,7 +20,7 @@ const ContactSection = ({
       {title}
     </h2>
     <a
-      href={`mailto:${email}`}
+      href={`mailto:${email}?subject=${encodeURIComponent(`Openstead ${title} inquiry`)}`}
       className="inline-block mt-2 lg:mt-3 font-mono text-base lg:text-lg text-primary hover:underline"
     >
       {email}
@@ -33,7 +32,7 @@ const ContactSection = ({
 const ContactUs = ({}: Props) => {
   const router = useRouter()
 
-  const meta_title = 'Contact Us | Supabase'
+  const meta_title = 'Contact Us | Openstead'
   const meta_description =
     'Contact channels for support, legal, privacy, abuse, security, and grievance submissions'
 
@@ -45,10 +44,10 @@ const ContactUs = ({}: Props) => {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://supabase.com/${router.pathname}`,
+          url: `https://openstead.tech/${router.pathname}`,
           images: [
             {
-              url: `https://supabase.com/images/og/supabase-og.png`,
+              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
             },
           ],
         }}
@@ -71,68 +70,27 @@ const ContactUs = ({}: Props) => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12">
               <ContactSection
                 title="Legal"
-                email="legal@supabase.com"
+                email="legal@openstead.tech"
                 description="For general legal inquiries."
               />
 
               <ContactSection
                 title="Privacy"
-                email="privacy@supabase.com"
-                description="For questions about personal data, data subject rights requests, GDPR/CCPA inquiries, or how Supabase processes personal information."
+                email="privacy@openstead.tech"
+                description="For questions about personal data, privacy requests, or how Openstead processes information. Please use Privacy as the subject."
               />
 
               <ContactSection
                 title="Abuse & Acceptable Use"
-                email="abuse@supabase.com"
-                description={
-                  <>
-                    To report suspected violations of our{' '}
-                    <Link href="/aup" className="text-primary hover:underline">
-                      Acceptable Use Policy
-                    </Link>
-                    , including spam, phishing, malware, or unlawful activity involving Supabase
-                    services.
-                  </>
-                }
+                email="abuse@openstead.tech"
+                description="To report spam, phishing, malware, or other suspected abuse involving Openstead. Please use Abuse as the subject."
               />
 
               <ContactSection
                 title="Security"
-                email="security@supabase.com"
-                description="To responsibly disclose potential security vulnerabilities or report suspected security incidents involving Supabase infrastructure or services."
+                email="security@openstead.tech"
+                description="To responsibly disclose a potential security vulnerability or report a suspected incident. Please use Security as the subject."
               />
-
-              <ContactSection
-                title="Events"
-                email="help-events@supabase.com"
-                description="For hackathon or event sponsorship requests. While we can't sponsor every event, we'd love to hear about yours. We'll follow up if it's a good fit."
-              />
-
-              <div className="">
-                <div className="border-t border-brand-500 w-[32px] mb-1"></div>
-                <h2 className="text-xl md:text-2xl lg:text-3xl pt-1.5 lg:pt-3 tracking-[-1px] text-foreground">
-                  Grievance Officer
-                </h2>
-                <div className="mt-2 lg:mt-3">
-                  <a
-                    href="mailto:legal@supabase.com"
-                    className="inline-block font-mono text-base lg:text-lg text-primary hover:underline"
-                  >
-                    legal@supabase.com
-                  </a>
-                  <p className="text-sm text-foreground-lighter mt-1">Attn: Tracy Lane</p>
-                </div>
-                <p className="text-foreground-light text-sm lg:text-base mt-2 lg:mt-3">
-                  In jurisdictions that require the designation of a Grievance Officer or similar
-                  compliance contact, Tracy Lane, General Counsel of Supabase, Inc., serves in that
-                  role. Formal complaints, regulatory inquiries, or legally required grievance
-                  submissions may be directed to the email above.
-                </p>
-                <p className="text-foreground-light text-sm lg:text-base mt-2">
-                  Supabase will acknowledge receipt of grievances and respond within the timeframe
-                  required by applicable law.
-                </p>
-              </div>
             </div>
           </SectionContainer>
         </div>

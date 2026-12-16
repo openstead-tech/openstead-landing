@@ -1,83 +1,33 @@
-import { ArrowUpRight } from 'lucide-react'
-import { IconDiscord, IconDiscussions, IconGitHubSolid } from 'ui'
+import { ArrowUpRight, LifeBuoy, Mail, ShieldAlert } from 'lucide-react'
 
 const data = {
-  meta_title: 'Help & Support | Supabase',
-  meta_description:
-    'Find help and support for Supabase. Our Support team provide answers on all types of issues, including account information, billing, and refunds.',
-  hero: {
-    h1: 'Support',
-    title: 'Hello, how can we help?',
-  },
+  meta_title: 'Help & Support | Openstead',
+  meta_description: 'Get help with your Openstead account, billing, and projects.',
+  hero: { h1: 'Support', title: 'Hello, how can we help?' },
   cards: [
     {
-      title: 'Community support',
-      paragraph:
-        'Our Discord community can help with code-related issues. Many questions are answered in minutes.',
-      links: [
-        {
-          label: 'Join us on Discord',
-          link: 'https://discord.supabase.com/',
-          target: '_blank',
-          icon: <IconDiscord />,
-          type: 'secondary',
-        },
-      ],
+      title: 'Knowledge Base',
+      paragraph: 'Find answers to common questions about Openstead.',
+      links: [{ label: 'Browse articles', link: '/kb', icon: <LifeBuoy />, type: 'secondary' }],
       className: 'col-span-full xl:col-span-1',
     },
     {
-      title: 'Issues',
-      paragraph: 'Found a bug? We’d love to hear about it in our GitHub issues.',
-      links: [
-        {
-          label: 'Report an issue',
-          link: 'https://github.com/supabase/supabase/issues',
-          target: '_blank',
-          icon: <IconGitHubSolid />,
-          type: 'default',
-        },
-      ],
+      title: 'Support tickets',
+      paragraph: 'Get help with an account, billing, or project issue in Openstead Studio.',
+      links: [{ label: 'Open a ticket', link: '/support/new', icon: <ArrowUpRight />, type: 'default' }],
     },
     {
-      title: 'Feature requests',
-      paragraph: 'Want to suggest a new feature? Share it with us on GitHub discussions.',
-      links: [
-        {
-          label: 'Suggest a feature',
-          link: 'https://github.com/orgs/supabase/discussions/categories/feature-requests',
-          target: '_blank',
-          icon: <IconDiscussions />,
-          type: 'default',
-        },
-      ],
+      title: 'Security reports',
+      paragraph: 'Report a suspected vulnerability to the Openstead security team.',
+      links: [{ label: 'Email security', link: 'mailto:security@openstead.tech', icon: <ShieldAlert />, type: 'default' }],
     },
   ],
   banner: {
     title: 'Can’t find what you’re looking for?',
-    paragraph: (
-      <>
-        <p className="text-foreground-light">The Supabase Support Team is ready to help.</p>
-        <p className="text-foreground-lighter text-sm">
-          Response time for support tickets will vary depending on plan type and severity of the
-          issue.
-        </p>
-      </>
-    ),
+    paragraph: <p className="text-foreground-light">Contact Openstead and we’ll help direct your request.</p>,
     links: [
-      {
-        label: 'Contact enterprise sales',
-        link: 'https://forms.supabase.com/enterprise',
-        target: '_blank',
-        type: 'default',
-      },
-      {
-        label: 'Open support ticket',
-        link: 'https://supabase.com/dashboard/support/new',
-        target: '_blank',
-        icon: <ArrowUpRight />,
-        className: 'text-foreground-light! hover:text-foreground!',
-        type: 'text',
-      },
+      { label: 'Contact us', link: '/contact-us', icon: <Mail />, type: 'default' },
+      { label: 'Open support ticket', link: '/support/new', icon: <ArrowUpRight />, type: 'text' },
     ],
   },
 }

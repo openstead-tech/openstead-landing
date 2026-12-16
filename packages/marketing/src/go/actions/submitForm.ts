@@ -105,12 +105,12 @@ function buildCrmConfig(crm: GoFormCrmConfig): CRMConfig {
   const config: CRMConfig = {}
 
   if (crm.hubspot) {
-    const hubspotPortalId = process.env.HUBSPOT_PORTAL_ID
+    const hubspotPortalId = crm.hubspot.portalId ?? process.env.HUBSPOT_PORTAL_ID
     if (!hubspotPortalId) {
-      console.warn('[go/form] Skipping HubSpot: HUBSPOT_PORTAL_ID env var is not set')
-    } else {
-      config.hubspot = { portalId: hubspotPortalId, formGuid: crm.hubspot.formGuid }
+      throw new Error('HubSpot form configuration is unavailable.')
     }
+    if (!crm.hubspot.formGuid) throw new Error('HubSpot form configuration is unavailable.')
+    config.hubspot = { portalId: hubspotPortalId, formGuid: crm.hubspot.formGuid }
   }
 
   if (crm.customerio) {
@@ -200,7 +200,7 @@ export async function submitFormAction(
       pageUri: context.pageUri,
       elapsedMs: Date.now() - context.formMountedAt,
     })
-    return { success: true, errors: [] }
+    return { success: false, errors: ['Please wait a moment, then submit again.'] }
   }
 
   // Trusted CRM config — sourced from the server-side page registry, NOT the
@@ -272,13 +272,31 @@ export async function submitFormAction(
     let hubspotFields: Record<string, string> | undefined
     let consent: string | undefined
     if (activeCrm.hubspot) {
+      if (activeCrm.hubspot.consentField && payloadValues[activeCrm.hubspot.consentField] !== 'true') {
+        return { success: false, errors: ['Please agree to the privacy notice before submitting.'] }
+      }
       const fieldMap = activeCrm.hubspot.fieldMap ?? {}
       const excludeFields = new Set(activeCrm.hubspot.excludeFields ?? [])
       hubspotFields = {}
-      for (const [formField, value] of Object.entries(payloadValues)) {
-        if (excludeFields.has(formField)) continue
-        const hsField = fieldMap[formField] ?? formField
-        hubspotFields[hsField] = value
+      if (activeCrm.hubspot.aggregateMessage) {
+        const detailLines: string[] = []
+        for (const [formField, value] of Object.entries(payloadValues)) {
+          if (excludeFields.has(formField) || formField === activeCrm.hubspot.consentField || !value) continue
+          if (formField in fieldMap || formField === 'email') {
+            hubspotFields[fieldMap[formField] ?? formField] = value
+          } else {
+            detailLines.push(`${formField.replaceAll('_', ' ')}: ${value}`)
+          }
+        }
+        const message = detailLines.join('\n')
+        if (message.length > 60_000) return { success: false, errors: ['Application details are too long.'] }
+        hubspotFields.message = message
+      } else {
+        for (const [formField, value] of Object.entries(payloadValues)) {
+          if (excludeFields.has(formField)) continue
+          const hsField = fieldMap[formField] ?? formField
+          hubspotFields[hsField] = value
+        }
       }
       consent = activeCrm.hubspot.consent
       debug('HubSpot payload', { hubspotFields, consent, context })

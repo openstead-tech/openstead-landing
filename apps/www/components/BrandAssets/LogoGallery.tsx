@@ -118,22 +118,8 @@ const GROUPS: {
     id: 'icon',
     title: 'Icon',
     description:
-      'The green symbol without lettering. Use it in small spaces, such as avatars, app icons, or a row of partner logos.',
+      'The Openstead mark for use in small spaces, such as avatars, app icons, or a row of partner logos.',
     imageClassName: 'h-24 w-auto',
-  },
-  {
-    id: 'logo',
-    title: 'Wordmark',
-    description:
-      'The symbol and the Supabase lettering together. Use it by default when there is space for the name.',
-    imageClassName: 'h-12 w-auto',
-  },
-  {
-    id: 'one-color',
-    title: 'One-color wordmark',
-    description:
-      'The wordmark in black or white. Use it when you can print only one color, or on top of a photo.',
-    imageClassName: 'h-12 w-auto',
   },
 ]
 
@@ -145,13 +131,13 @@ const CANVAS_CAPTIONS: Record<Canvas, string> = {
 // the green is the color in the logo files. the grays come from the design system tokens in packages/ui/build/css
 const COLORS: BrandColor[] = [
   {
-    name: 'Supabase green',
+    name: 'Openstead black',
     token: 'brand-default',
     value: 'hsl(var(--brand-default))',
-    hex: '#3ECF8E',
-    rgb: 'rgb(62 207 142)',
-    hsl: 'hsl(153.1 60.2% 52.7%)',
-    oklch: 'oklch(76.2% 0.154 159.4)',
+    hex: '#0D0D0D',
+    rgb: 'rgb(13 13 13)',
+    hsl: 'hsl(0 0% 5%)',
+    oklch: 'oklch(16% 0 0)',
   },
   {
     name: 'Dark gray',
@@ -170,22 +156,6 @@ const COLORS: BrandColor[] = [
     rgb: 'rgb(248 248 248)',
     hsl: 'hsl(0 0% 97.3%)',
     oklch: 'oklch(97.9% 0 0)',
-  },
-]
-
-const CONNECT_BUTTON_URL =
-  'https://obuldanrptloktxcffvn.supabase.co/storage/v1/object/public/supabase-brand-assets/connect-supabase'
-
-const CONNECT_BUTTONS: { canvas: Canvas; svg: string; alt: string }[] = [
-  {
-    canvas: 'light',
-    svg: `${CONNECT_BUTTON_URL}/connect-supabase-dark.svg`,
-    alt: 'Dark Connect Supabase button',
-  },
-  {
-    canvas: 'dark',
-    svg: `${CONNECT_BUTTON_URL}/connect-supabase-light.svg`,
-    alt: 'Light Connect Supabase button',
   },
 ]
 
@@ -218,8 +188,8 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
               key={`${asset.id}:${canvas}`}
               caption={CANVAS_CAPTIONS[canvas]}
               snippet={{
-                src: `https://supabase.com${asset.svg}`,
-                alt: 'Supabase',
+                src: `https://openstead.tech${asset.svg}`,
+                alt: 'Openstead',
                 width: Math.round((SNIPPET_HEIGHT * asset.pngWidth) / asset.pngHeight),
                 height: SNIPPET_HEIGHT,
               }}
@@ -227,7 +197,6 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
               getCopyText={() => fetchText(asset.svg)}
               downloads={[
                 { href: asset.svg, label: '.svg' },
-                { href: asset.png, label: '.png' },
               ]}
               className={cn(
                 'items-center justify-center p-10',
@@ -239,7 +208,7 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
                 alt={
                   canvas === 'dark' && asset.canvas === 'any'
                     ? ''
-                    : `Supabase ${asset.name.toLowerCase()}`
+                    : asset.name
                 }
                 width={asset.pngWidth}
                 height={asset.pngHeight}
@@ -252,44 +221,9 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
     })}
     <AssetSection
       title="Colors"
-      description="Supabase green is the main color of the logo symbol. Use the grays for backgrounds behind the logo. The files already have the logo colors, so do not repaint the logo. Each value is valid CSS."
+      description="Use the supplied Openstead mark without repainting it. These values are provided for reference."
     >
       <ColorPalette colors={COLORS} />
-    </AssetSection>
-    <AssetSection
-      title="Integrations"
-      description={
-        <>
-          Use the Connect Supabase button to start the OAuth 2.0 flow in your{' '}
-          <a
-            href="/docs/guides/platform/oauth-apps/build-a-supabase-integration"
-            className="text-foreground underline"
-          >
-            Supabase integration
-          </a>
-          . Do not use the button as a logo.
-        </>
-      }
-    >
-      {CONNECT_BUTTONS.map((button) => (
-        <Pane
-          key={button.canvas}
-          caption={CANVAS_CAPTIONS[button.canvas]}
-          snippet={{ src: button.svg, alt: 'Connect Supabase', width: 156, height: 31 }}
-          assetName={button.alt}
-          getCopyText={() => fetchText(button.svg)}
-          downloads={[
-            { href: button.svg, label: '.svg' },
-            { href: `${CONNECT_BUTTON_URL}/connect-supabase.zip`, label: '.zip' },
-          ]}
-          className={cn(
-            'items-center justify-center p-10',
-            button.canvas === 'dark' ? 'bg-pane-dark' : 'bg-white'
-          )}
-        >
-          <Image src={button.svg} alt={button.alt} width={156} height={31} />
-        </Pane>
-      ))}
     </AssetSection>
   </div>
 )

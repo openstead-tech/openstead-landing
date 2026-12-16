@@ -5,7 +5,7 @@ import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { NuqsAdapter } from 'nuqs/adapters/next/pages'
 import { useState } from 'react'
 
-import { REGION_CODES } from './Regions.constants'
+import { REGION_CODES, REGION_COUNT } from './Regions.constants'
 import { RegionsList } from './RegionsList'
 
 const RegionsMap = dynamic(() => import('./RegionsMap').then((mod) => mod.RegionsMap), {
@@ -27,13 +27,13 @@ const RegionsExplorerContent = () => {
     <div className="flex flex-col gap-8 lg:gap-12">
       {/* Matches the map's viewBox ratio, so the map fills the container instead of letterboxing */}
       <div className="relative aspect-800/349 w-full overflow-hidden rounded-lg border bg-alternative">
-        <RegionsMap
+        {REGION_COUNT > 0 ? <RegionsMap
           selectedRegionCode={selectedRegionCode}
           hoveredRegionCode={hoveredRegionCode}
           onRegionHover={setHoveredRegionCode}
           onRegionSelect={handleRegionSelect}
           onRegionClear={() => setSelectedRegionCode(null)}
-        />
+        /> : <div className="absolute inset-0 flex items-center justify-center text-sm text-foreground-light">Public region availability is being prepared.</div>}
       </div>
       <RegionsList
         selectedRegionCode={selectedRegionCode}

@@ -11,9 +11,10 @@ export type LegalDocVersion = {
 
 interface Props {
   versions: LegalDocVersion[]
+  alwaysShowSelect?: boolean
 }
 
-const LegalDocVersions = ({ versions }: Props) => {
+const LegalDocVersions = ({ versions, alwaysShowSelect = false }: Props) => {
   const router = useRouter()
   const latest = versions[0]
   const [activeId, setActiveId] = useState<string>(latest.id)
@@ -45,7 +46,7 @@ const LegalDocVersions = ({ versions }: Props) => {
 
   return (
     <>
-      {versions.length > 1 ? (
+      {versions.length > 1 || alwaysShowSelect ? (
         <div className="not-prose mb-8 flex items-center gap-3">
           <label htmlFor="legal-doc-version" className="text-foreground-lighter text-sm sr-only">
             Version

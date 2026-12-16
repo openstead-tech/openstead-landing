@@ -1,4 +1,3 @@
-import { VectorLogo } from '~/components/BrandAssets/VectorLogo'
 import { LogoGallery } from '~/components/BrandAssets/LogoGallery'
 import Layout from '~/components/Layouts/Default'
 import SectionContainer from '~/components/Layouts/SectionContainer'
@@ -6,22 +5,20 @@ import { CircleCheckFilled, CrossfadeIcon } from '~/components/CrossfadeIcon'
 import Container from 'components/Container'
 import CTABanner from 'components/CTABanner/index'
 import { NextSeo } from 'next-seo'
-import type { InferGetStaticPropsType } from 'next'
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import Image from 'next/image'
 import { useState } from 'react'
 import { Copy } from 'lucide-react'
 import { Button, copyToClipboard } from 'ui'
 
-const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const Index = () => {
   const [isPromptCopied, setIsPromptCopied] = useState(false)
-  const meta_title = 'Brand Guidelines: Logos and Icons | Supabase'
+  const meta_title = 'Brand Guidelines: Logos and Icons | Openstead'
   const meta_description =
-    'Official Supabase logos and colors, as SVG and PNG files for light and dark backgrounds'
+    'Official Openstead brand assets and usage guidelines.'
 
   const handlePromptCopy = () => {
     copyToClipboard(
-      'Read https://supabase.com/brand.md and use the official Supabase logo file that fits the background where the logo will appear. Do not change the logo.',
+      'Use the official Openstead mark from https://openstead.tech/brand. Keep its proportions and colors unchanged.',
       () => {
         setIsPromptCopied(true)
         setTimeout(() => setIsPromptCopied(false), 2000)
@@ -37,10 +34,10 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: 'https://supabase.com/brand',
+          url: 'https://openstead.tech/brand',
           images: [
             {
-              url: `https://supabase.com/images/og/supabase-og.png`,
+              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
             },
           ],
         }}
@@ -49,13 +46,12 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
         <Container>
           <section className="relative isolate overflow-clip">
             <SectionContainer className="flex flex-col items-center gap-4 pt-0 text-center sm:pt-0 md:pt-0">
-              <VectorLogo guideText={guideText} className="pb-12" />
+              <Image src="/brand-assets/openstead-mark.svg" alt="Openstead mark" width={120} height={120} className="mb-12" />
               <h1 className="m-0 text-5xl tracking-tight text-foreground sm:text-6xl">
                 Brand Guidelines
               </h1>
               <p className="m-0 max-w-xl text-balance text-sm text-foreground-lighter">
-                Official Supabase logos and colors, as SVG and PNG files for light and dark
-                backgrounds{' '}
+                Official Openstead brand assets for light backgrounds{' '}
                 <a
                   href="#icon"
                   className="hit-area-2 text-xs text-foreground-light underline underline-offset-4 transition-colors hover:text-foreground"
@@ -66,8 +62,8 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-2">
                 <Button asChild size="small">
-                  <a href="/brand-assets.zip" download>
-                    Download logo kit
+                  <a href="/brand-assets/openstead-mark.svg" download>
+                    Download mark
                   </a>
                 </Button>
                 <Button
@@ -112,17 +108,17 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
             <section className="flex max-w-2xl flex-col gap-2">
               <h2 className="m-0 text-3xl tracking-tight text-foreground">Name</h2>
               <p className="m-0 text-pretty text-base text-foreground-light">
-                Write Supabase as one word, with a capital S. Do not write SupaBase or Supa Base.
+                Write Openstead as one word, with a capital O.
               </p>
             </section>
             <section className="flex max-w-2xl flex-col gap-2">
               <h2 className="m-0 text-3xl tracking-tight text-foreground">Usage</h2>
               <p className="m-0 text-pretty text-base text-foreground-light">
-                Use the Supabase logos only to refer to Supabase. Do not change the files or the
+                Use the Openstead mark only to refer to Openstead. Do not change the files or the
                 logo colors.
               </p>
               <p className="m-0 text-pretty text-base text-foreground-light">
-                Supabase and the Supabase logo are trademarks of Supabase Inc.
+                Openstead and its mark belong to Openstead Inc.
               </p>
             </section>
           </div>
@@ -135,24 +131,6 @@ const Index = ({ guideText }: InferGetStaticPropsType<typeof getStaticProps>) =>
       </Layout>
     </>
   )
-}
-
-// the hero guides are made of the team names, from the docs humans.txt
-export const getStaticProps = async () => {
-  const humans = await readFile(
-    path.join(process.cwd(), '..', 'docs', 'public', 'humans.txt'),
-    'utf8'
-  )
-  const lines = humans.split('\n').map((line) => line.trim())
-  // the names sit between the team intro sentence and the first rule
-  const names = lines
-    .slice(
-      lines.indexOf('TEAM') + 1,
-      lines.findIndex((line) => line.startsWith('_'))
-    )
-    .filter(Boolean)
-    .slice(1)
-  return { props: { guideText: `${names.join(' + ')} + `.toUpperCase() } }
 }
 
 export default Index

@@ -131,7 +131,7 @@ export default function PartnersContent({ featuredPartners }: Props) {
           <SectionHeading
             eyebrow="Benefits"
             title={pageData.benefits.title}
-            description="Open to companies building real integrations on Postgres."
+            description={pageData.benefits.description}
           />
           <ul role="list" className="flex flex-col gap-3">
             {pageData.benefits.items.map((item, index) => (
@@ -178,7 +178,6 @@ export default function PartnersContent({ featuredPartners }: Props) {
       </div>
 
       {/* Featured partners */}
-      {featuredPartners.length > 0 && (
         <SectionContainer>
           <div className="flex flex-col items-center text-center gap-3">
             <span className="text-primary font-mono text-sm uppercase tracking-wide">Partners</span>
@@ -189,7 +188,7 @@ export default function PartnersContent({ featuredPartners }: Props) {
               {pageData.featuredPartners.description}
             </p>
           </div>
-          <div className="mt-12 flex flex-col gap-6 overflow-hidden mask-[linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]">
+          {featuredPartners.length > 0 && <div className="mt-12 flex flex-col gap-6 overflow-hidden mask-[linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]">
             {[
               {
                 partners: featuredPartners.slice(0, Math.ceil(featuredPartners.length / 2)),
@@ -228,16 +227,15 @@ export default function PartnersContent({ featuredPartners }: Props) {
                 ))}
               </div>
             ))}
-          </div>
+          </div>}
           <div className="mt-8 flex justify-center">
             <Button asChild size="small" iconRight={<ArrowRight />}>
               <Link href="/partners/catalog">Browse the Partner Catalog</Link>
             </Button>
           </div>
         </SectionContainer>
-      )}
 
-      {/* Ways you can integrate with Supabase */}
+      {/* Ways to work with Openstead */}
       <div className="bg-alternative border-y">
         <SectionContainer className="grid gap-4 xl:grid-cols-3 xl:gap-12 items-start">
           <SectionHeading eyebrow="Integration points" title={pageData.integrationOptions.title} />
@@ -258,7 +256,7 @@ export default function PartnersContent({ featuredPartners }: Props) {
                       {option.description}
                     </dd>
                     <span className="text-foreground-light text-sm inline-flex items-center gap-1 mt-1">
-                      Read the docs
+                      Apply to integrate
                       <ArrowRight
                         size={14}
                         className="shrink-0 transition-transform group-hover:translate-x-0.5"
@@ -272,8 +270,8 @@ export default function PartnersContent({ featuredPartners }: Props) {
                   key={option.title}
                   href={option.href}
                   className="group block"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={option.href.startsWith('#') ? undefined : '_blank'}
+                  rel={option.href.startsWith('#') ? undefined : 'noopener noreferrer'}
                 >
                   {panelContent}
                 </a>
@@ -282,8 +280,8 @@ export default function PartnersContent({ featuredPartners }: Props) {
                   key={option.title}
                   href={option.href}
                   className="group block"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={option.href.startsWith('#') ? undefined : '_blank'}
+                  rel={option.href.startsWith('#') ? undefined : 'noopener noreferrer'}
                 >
                   {panelContent}
                 </Link>
@@ -301,7 +299,6 @@ export default function PartnersContent({ featuredPartners }: Props) {
         </div>
       </SectionContainer>
 
-      {/* Inline partner intake form */}
       <BecomeAPartner />
     </DefaultLayout>
   )

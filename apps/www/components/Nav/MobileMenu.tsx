@@ -128,7 +128,7 @@ const SubMenu = ({ menuItem }: { menuItem: Menu['primaryNav'][number] }) => {
         <div className="flex flex-col gap-1 leading-3!">
           <span>Features</span>
           <span className="text-foreground-lighter text-xs leading-4">
-            Explore everything you can do with Supabase.
+            Explore everything you can do with Openstead.
           </span>
         </div>
         <ChevronRight

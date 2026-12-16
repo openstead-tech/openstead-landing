@@ -1,229 +1,78 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Database,
-  FileText,
-  Globe,
-  Key,
-  Plug,
-  Puzzle,
-  Webhook,
-} from 'lucide-react'
-
+import { ArrowRight, ArrowUpRight, Database, FileText, Globe, Key, Plug, Puzzle, Webhook } from 'lucide-react'
 import { PARTNER_TYPES } from '@/components/Partners/PartnerIntakeForm.fields'
 
 export const PARTNER_FORM_ANCHOR = '#become-a-partner'
 
 const partnersPageData = {
-  metaTitle: 'Partner with Supabase',
-  metaDescription:
-    'Reach 9 million developers. Ship integrations and offer services that help businesses build on Supabase.',
+  metaTitle: 'Partner with Openstead',
+  metaDescription: 'Explore ways to build with Openstead.',
   heroSection: {
     title: 'Partners',
-    h1: <>Build with Supabase. Reach 9 million developers.</>,
-    subheader: <>Ship integrations and offer services that help businesses build on Supabase.</>,
-    cta: {
-      label: 'Apply as a Partner',
-      link: PARTNER_FORM_ANCHOR,
-    },
-    secondaryCta: {
-      label: 'Partner Catalog',
-      link: '/partners/catalog',
-      icon: <ArrowRight strokeWidth={1.5} />,
-    },
+    h1: <>Build with Openstead. Reach developers building their next product.</>,
+    subheader: <>Ship integrations and offer services that help businesses build on Openstead.</>,
+    cta: { label: 'Apply as a Partner', link: PARTNER_FORM_ANCHOR },
+    secondaryCta: { label: 'Partner Catalog', link: '/partners/catalog', icon: <ArrowRight strokeWidth={1.5} /> },
   },
   reasonsSection: {
     eyebrow: 'Why partner',
-    title: 'Three reasons to partner with Supabase',
-    description:
-      'A growing developer audience, the deep extensibility of Postgres, and a partner program our customers trust.',
+    title: 'Three reasons to partner with Openstead',
+    description: 'A growing developer audience, the extensibility of Postgres, and a partner program built around useful integrations.',
   },
   reasons: [
-    {
-      title: 'Distribution',
-      description:
-        '9 million developers and growing. Your product, in front of the ones already shipping.',
-    },
-    {
-      title: 'Technical fit',
-      description:
-        'Every Supabase project is real Postgres. Standard interfaces, no proprietary glue, no rewrite every six months.',
-    },
-    {
-      title: 'Trust',
-      description:
-        'We list partners we use and partners that actually ship. The catalog is curated, which is why developers read it.',
-    },
+    { title: 'Distribution', description: 'Your product, in front of developers already building and shipping on Openstead.' },
+    { title: 'Technical fit', description: 'Openstead projects use Postgres and standard interfaces, giving your integration a familiar foundation.' },
+    { title: 'Trust', description: 'We want the catalog to feature integrations that actually work and service providers customers can rely on.' },
   ],
   waysToPartner: {
     title: 'Ways to partner',
     tiers: [
-      {
-        title: 'Integration Partner',
-        description: (
-          <>
-            You've built something that works with Supabase: a tool, extension, connector, or
-            service. We list it, co-market it, and put it in front of developers who are actively
-            composing their stack.
-          </>
-        ),
-        cta: {
-          label: 'Apply as Integration Partner',
-          link: `?partner_type=${encodeURIComponent(PARTNER_TYPES.technology)}${PARTNER_FORM_ANCHOR}`,
-        },
-        bestFor:
-          'developer tools, SaaS products, hosting, observability, auth, billing, and anything else developers add to a Postgres project.',
-      },
-      {
-        title: 'Solution Partner',
-        description: 'You build on Supabase on behalf of clients.',
-        cta: {
-          label: 'Apply as Solution Partner',
-          link: `?partner_type=${encodeURIComponent(PARTNER_TYPES.solutions)}${PARTNER_FORM_ANCHOR}`,
-        },
-        bestFor: 'agencies, consultancies, and service providers.',
-      },
+      { title: 'Integration Partner', description: 'You have built something that works with Openstead: a tool, extension, connector, or service. Apply to discuss a listing and how to introduce it to developers composing their stack.', bestFor: 'Developer tools, SaaS products, hosting, observability, auth, billing, and other products developers add to a Postgres project.', cta: { label: 'Apply as Integration Partner', link: `?partner_type=${encodeURIComponent(PARTNER_TYPES.technology)}${PARTNER_FORM_ANCHOR}` } },
+      { title: 'Solution Partner', description: 'You build on Openstead on behalf of clients.', bestFor: 'Agencies, consultancies, and service providers.', cta: { label: 'Apply as Solution Partner', link: `?partner_type=${encodeURIComponent(PARTNER_TYPES.solutions)}${PARTNER_FORM_ANCHOR}` } },
     ],
   },
   benefits: {
-    title: 'What your Supabase partnership gets you',
-    description: 'Distribution to developers already shipping on Postgres, and much more.',
+    title: 'What an Openstead partnership can offer',
+    description: 'Open to companies building real integrations on Postgres.',
     items: [
-      <>
-        <strong className="block text-foreground font-normal">
-          A listing in the Partner Catalog:
-        </strong>{' '}
-        Searchable by category, visible to developers actively evaluating tools
-      </>,
-      <>
-        <strong className="block text-foreground font-normal">Co-marketing:</strong> Supabase's
-        highest-traffic moments like Launch Weeks, with blog, social, and Discord reach
-      </>,
-      <>
-        <strong className="block text-foreground font-normal">
-          A direct line to the product team:
-        </strong>{' '}
-        Actual engineers who know the integration surface, not a support queue
-      </>,
-      <>
-        <strong className="block text-foreground font-normal">
-          Something your sales team can use:
-        </strong>{' '}
-        A Supabase-verified listing is a trust signal with developers who already know us
-      </>,
+      <><strong className="block text-foreground font-normal">A listing in the Partner Catalog:</strong> A searchable place for developers evaluating tools once listings open.</>,
+      <><strong className="block text-foreground font-normal">Co-marketing:</strong> Discuss opportunities across Openstead's blog, social channels, and community when an integration is ready.</>,
+      <><strong className="block text-foreground font-normal">A direct line to the product team:</strong> Work through technical requirements with the people building Openstead.</>,
+      <><strong className="block text-foreground font-normal">Something your sales team can use:</strong> A clear integration listing customers can review when evaluating your product.</>,
     ],
   },
   howToApply: {
     title: 'Ways to apply',
     steps: [
-      {
-        title: 'Apply',
-        description:
-          "This takes five minutes. Tell us what you build, who it's for, and how it connects to Supabase.",
-      },
-      {
-        title: 'Review',
-        description: 'This takes a week. It’s faster if the integration is already live.',
-      },
-      {
-        title: 'Launch',
-        description: 'We help with the listing, the integration, and the launch moment.',
-      },
+      { title: 'Apply', description: "Tell us what you build, who it's for, and how it connects to Openstead." },
+      { title: 'Review', description: 'We review each application and contact teams where there is a good fit.' },
+      { title: 'Launch', description: 'Work together on the listing, integration, and launch plan once approved.' },
     ],
-    cta: {
-      label: 'Apply to partner with Supabase',
-      link: PARTNER_FORM_ANCHOR,
-    },
+    cta: { label: 'Apply to partner with Openstead', link: PARTNER_FORM_ANCHOR },
   },
-  featuredPartners: {
-    title: 'In good company',
-    description: 'Companies building with Supabase, integrating with Supabase, or both.',
-    // Order to lead the logo wall with at launch.
-    leadSlugs: ['grafana', 'stripe', 'resend', 'doppler', 'aikido', 'vanta', 'cipherstash'],
-  },
+  featuredPartners: { title: 'In good company', description: 'The Openstead partner catalog is being prepared. Apply to be considered for the first listings.', leadSlugs: [] as string[] },
   integrationOptions: {
-    title: 'Ways you can integrate with Supabase',
+    title: 'Ways you can integrate with Openstead',
     options: [
-      {
-        title: 'OAuth App',
-        description: 'Control organizations and projects programmatically.',
-        href: 'https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration',
-        icon: <Key size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Management API',
-        description: 'Manage projects, branches, secrets, and deployments.',
-        href: 'https://supabase.com/docs/reference/api/introduction',
-        icon: <Globe size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Foreign Data Wrapper',
-        description: 'Expose your data as Postgres tables developers can query with SQL.',
-        href: 'https://supabase.com/docs/guides/database/extensions/wrappers/overview',
-        icon: <Database size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Postgres extension',
-        description: 'Add types, functions, or operators to every Supabase project.',
-        href: 'https://supabase.com/docs/guides/database/extensions',
-        icon: <Puzzle size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Log drains',
-        description: 'Receive project logs from Pro, Team, and Enterprise projects.',
-        href: 'https://supabase.com/docs/guides/observability/log-drains',
-        icon: <FileText size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Auth provider',
-        description: 'Act as a third-party identity provider over OIDC or SAML.',
-        href: 'https://supabase.com/docs/guides/auth/enterprise-sso',
-        icon: <Plug size={18} strokeWidth={1.5} />,
-      },
-      {
-        title: 'Postgres connection',
-        description: 'Anything that speaks Postgres works as-is.',
-        href: 'https://supabase.com/docs/guides/database/connecting-to-postgres',
-        icon: <Webhook size={18} strokeWidth={1.5} />,
-      },
+      { title: 'OAuth App', description: 'Explore an authorized connection to Openstead accounts and projects.', href: PARTNER_FORM_ANCHOR, icon: <Key size={18} strokeWidth={1.5} /> },
+      { title: 'Management API', description: 'Discuss programmatic project management and deployments.', href: PARTNER_FORM_ANCHOR, icon: <Globe size={18} strokeWidth={1.5} /> },
+      { title: 'Foreign Data Wrapper', description: 'Explore exposing external data as Postgres tables.', href: PARTNER_FORM_ANCHOR, icon: <Database size={18} strokeWidth={1.5} /> },
+      { title: 'Postgres extension', description: 'Discuss extensions for Openstead Postgres projects.', href: PARTNER_FORM_ANCHOR, icon: <Puzzle size={18} strokeWidth={1.5} /> },
+      { title: 'Log drains', description: 'Explore sending project logs to external tools.', href: PARTNER_FORM_ANCHOR, icon: <FileText size={18} strokeWidth={1.5} /> },
+      { title: 'Auth provider', description: 'Discuss connecting an external identity provider.', href: PARTNER_FORM_ANCHOR, icon: <Plug size={18} strokeWidth={1.5} /> },
+      { title: 'Postgres connection', description: 'Connect tools that speak Postgres to a Postgres database.', href: PARTNER_FORM_ANCHOR, icon: <Webhook size={18} strokeWidth={1.5} /> },
     ],
   },
   faq: {
     title: 'Frequently asked questions',
     items: [
-      {
-        question: 'Is there a fee to be listed?',
-        answer: 'No. The partner catalog is free.',
-      },
-      {
-        question: 'Can I apply before my integration is built?',
-        answer:
-          "Yes, though your application moves faster if the integration is already live. Tell us what you're building and where you are, and we’ll go from there.",
-      },
-      {
-        question: 'How long is review?',
-        answer: 'Usually a week. We get back to you either way.',
-      },
-      {
-        question: 'What’s the difference between an Integration Partner and a Solution Partner?',
-        answer:
-          'Integration partners build technical products that connect to Supabase. Solution partners are agencies or consultancies that build on Supabase for clients.',
-      },
-      {
-        question: 'Do I need to be a Supabase customer?',
-        answer:
-          'No, but your integration should work with Supabase projects. Most partners build on a free plan to start.',
-      },
+      { question: 'Is there a fee to be listed?', answer: 'No. The partner catalog is free.' },
+      { question: 'Can I get in touch before my integration is ready?', answer: 'Yes. Tell us what you are building and where you are in the process.' },
+      { question: 'How long is review?', answer: 'We review applications individually and will contact you if there is a good fit. We do not promise a fixed review time.' },
+      { question: 'What’s the difference between an Integration Partner and a Solution Partner?', answer: 'Integration partners build products that connect with Openstead. Solution partners are agencies or consultancies that build for clients.' },
+      { question: 'Do I need to be an Openstead customer?', answer: 'No. Tell us how your product or service would help Openstead customers.' },
     ],
   },
-  finalCta: {
-    title: 'Partner with Supabase.',
-    cta: {
-      label: 'Become a partner',
-      link: PARTNER_FORM_ANCHOR,
-    },
-    icon: <ArrowUpRight strokeWidth={1.5} />,
-  },
+  finalCta: { title: 'Partner with Openstead.', cta: { label: 'Contact us', link: '/contact-us' }, icon: <ArrowUpRight strokeWidth={1.5} /> },
 }
 
 export type PARTNER_TIER = {
@@ -232,11 +81,7 @@ export type PARTNER_TIER = {
   bestFor: string
   whatYouGet?: string
   timeToLaunch?: string
-  cta?: {
-    label: string
-    link: string
-    icon?: React.ReactNode
-  }
+  cta?: { label: string; link: string; icon?: React.ReactNode }
 }
 
 export default partnersPageData

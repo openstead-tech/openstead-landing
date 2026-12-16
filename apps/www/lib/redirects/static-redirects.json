@@ -662,7 +662,7 @@
   {
     "permanent": true,
     "source": "/oss",
-    "destination": "/open-source"
+    "destination": "https://github.com/openstead-tech"
   },
   {
     "permanent": true,
@@ -1072,7 +1072,7 @@
   {
     "permanent": true,
     "source": "/support/new",
-    "destination": "https://supabase.com/dashboard/support/new"
+    "destination": "https://openstead-studio.onrender.com/support/new"
   },
   {
     "permanent": true,

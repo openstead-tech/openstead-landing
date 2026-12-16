@@ -7,7 +7,6 @@ import { NextSeo } from 'next-seo'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useEffect, useRef } from 'react'
-import { questions } from 'shared-data'
 import Typed from 'typed.js'
 import { Button, ButtonProps, cn } from 'ui'
 import { CommandMenuTrigger } from 'ui-patterns/CommandMenu'
@@ -18,7 +17,11 @@ const Index = () => {
 
   useEffect(() => {
     const typed = new Typed(typerRef.current, {
-      strings: questions,
+      strings: [
+        'How do I get help with my project?',
+        'How do I manage my Openstead account?',
+        'Where can I find the Knowledge Base?',
+      ],
       typeSpeed: 50,
       backDelay: 4000,
       showCursor: false,
@@ -38,10 +41,10 @@ const Index = () => {
         openGraph={{
           title: data.meta_title,
           description: data.meta_description,
-          url: `https://supabase.com/${router.pathname}`,
+          url: `https://openstead.tech${router.pathname}`,
           images: [
             {
-              url: `https://supabase.com/images/og/supabase-og.png`,
+              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
             },
           ],
         }}
@@ -109,12 +112,13 @@ const Index = () => {
               <div className="flex gap-2">
                 {card.links.map((link) => (
                   <Button
+                    key={link.link}
                     size="small"
                     variant={(link.type as ButtonProps['variant']) ?? 'default'}
                     iconRight={link.icon}
                     asChild
                   >
-                    <Link href={link.link} as={link.link} target={link.target}>
+                    <Link href={link.link} as={link.link}>
                       {link.label}
                     </Link>
                   </Button>
@@ -132,6 +136,7 @@ const Index = () => {
                 <div className="flex gap-2">
                   {data.banner.links.map((link) => (
                     <Button
+                      key={link.link}
                       size="tiny"
                       variant={(link.type as ButtonProps['variant']) ?? 'default'}
                       iconRight={link.icon}
@@ -140,8 +145,6 @@ const Index = () => {
                       <Link
                         href={link.link}
                         as={link.link}
-                        target={link.target}
-                        className={cn(link.className)}
                       >
                         {link.label}
                       </Link>

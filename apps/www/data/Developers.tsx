@@ -2,7 +2,6 @@ import { Calendar, Pencil, ScrollText, Store } from 'lucide-react'
 import {
   IconBriefcase2,
   IconDocumentation,
-  IconGitHubSolid,
   IconIntegrations,
   IconLifeBuoy2,
   IconPartners,
@@ -70,12 +69,6 @@ export const data = {
     {
       label: 'Resources',
       links: [
-        {
-          text: 'Open Source',
-          description: 'We support existing open source tools and communities wherever possible.',
-          url: '/open-source',
-          icon: IconGitHubSolid,
-        },
         {
           text: 'Become a Partner',
           url: '/partners',

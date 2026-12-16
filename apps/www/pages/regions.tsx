@@ -2,7 +2,7 @@ import CTABanner from '~/components/CTABanner'
 import DefaultLayout from '~/components/Layouts/Default'
 import SectionContainer from '~/components/Layouts/SectionContainer'
 import SectionHeading from '~/components/Layouts/SectionHeading'
-import { DOCUMENTS, REGION_COUNT, RESIDENCY_ROWS } from '~/components/Regions/Regions.constants'
+import { DOCUMENTS, RESIDENCY_ROWS } from '~/components/Regions/Regions.constants'
 import { RegionsExplorer } from '~/components/Regions/RegionsExplorer'
 import ProductHeaderCentered from '~/components/Sections/ProductHeaderCentered'
 import { ArrowUpRight, FileText } from 'lucide-react'
@@ -20,8 +20,8 @@ const RESIDENCY_BADGE_VARIANTS = {
 
 const RegionsPage = () => {
   const router = useRouter()
-  const meta_title = 'Regions | Supabase'
-  const meta_description = `Host your project in any of ${REGION_COUNT} AWS regions. Postgres, Auth, and Storage objects stay in the region you choose.`
+  const meta_title = 'Regions | Openstead'
+  const meta_description = 'Explore the current Openstead project location.'
 
   return (
     <>
@@ -31,10 +31,10 @@ const RegionsPage = () => {
         openGraph={{
           title: meta_title,
           description: meta_description,
-          url: `https://supabase.com${router.pathname}`,
+          url: `https://openstead.tech${router.pathname}`,
           images: [
             {
-              url: 'https://supabase.com/images/og/supabase-og.png',
+              url: 'https://openstead.tech/brand-assets/openstead-mark.svg',
             },
           ],
         }}
@@ -45,13 +45,13 @@ const RegionsPage = () => {
             title="Available Regions"
             h1={
               <>
-                {REGION_COUNT} regions.
-                <br /> Pick the one you need.
+                Project regions.
+                <br /> See where projects run.
               </>
             }
-            subheader="Your Postgres database, Auth service, and Storage objects stay in the region you choose."
-            cta={{ label: 'Start your project', link: 'https://supabase.com/dashboard/sign-up' }}
-            secondaryCta={{ label: 'Read the DPA', link: '/legal/dpa' }}
+            subheader="Check your project in Openstead Studio for its assigned location."
+            cta={{ label: 'Open Studio', link: 'https://openstead-studio.onrender.com/' }}
+            secondaryCta={{ label: 'Security', link: '/security' }}
           />
         </SectionContainer>
 
@@ -62,10 +62,11 @@ const RegionsPage = () => {
         <SectionContainer className="pt-0! flex flex-col gap-8 lg:gap-12">
           <div className="flex flex-col gap-8">
             <SectionHeading
-              title="What stays in your region"
-              description="How region choice affects your data residency."
+              title="Project location"
+              description="Location details are shown with each project in Openstead Studio."
             />
             <div className="border-t border-muted">
+              {RESIDENCY_ROWS.length === 0 && <p className="py-4 text-sm text-foreground-light">We will publish verified location and residency details here as they become available.</p>}
               {RESIDENCY_ROWS.map((row) => (
                 <div
                   key={row.component}
@@ -86,18 +87,15 @@ const RegionsPage = () => {
             </div>
           </div>
 
-          <Admonition type="caution" title="If you need the EU">
-            <p>Choose a specific region: Frankfurt, Ireland, or Paris.</p>
-            <p>
-              London or Zurich both have GDPR-adequacy regimes, but neither is an EU member state.
-            </p>
+          <Admonition type="caution" title="Need another location?">
+            <p>Contact support before relying on a particular data residency requirement.</p>
           </Admonition>
         </SectionContainer>
 
         <SectionContainer className="pt-0! flex flex-col gap-8 lg:gap-12">
           <SectionHeading
             title="Documents"
-            description="Additional information about Supabase regions."
+            description="Information about Openstead privacy and security."
           />
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
             {DOCUMENTS.map((doc) => {
@@ -126,13 +124,6 @@ const RegionsPage = () => {
               )
             })}
           </div>
-          <p className="text-sm text-foreground-light">
-            Need the database in your own cloud?{' '}
-            <Link href="/go/byoc-early-access" className="text-primary hover:underline">
-              Ask about early access to BYOC
-            </Link>
-            .
-          </p>
         </SectionContainer>
 
         <CTABanner />

@@ -216,6 +216,12 @@ export const hubspotFormConfigSchema = z.object({
    * HubSpot form GUID. The portal ID is read from HUBSPOT_PORTAL_ID env var.
    */
   formGuid: uuidLikeIdSchema,
+  /** Public HubSpot portal ID. Overrides the default portal environment variable. */
+  portalId: z.string().regex(/^\d+$/).optional(),
+  /** Put non-identity fields into the form's Message property. */
+  aggregateMessage: z.boolean().optional(),
+  /** Name of a required consent checkbox in the submitted form. */
+  consentField: z.string().optional(),
   /**
    * Map each form field `name` to a HubSpot field name.
    * If omitted, the form field name is used as-is.
