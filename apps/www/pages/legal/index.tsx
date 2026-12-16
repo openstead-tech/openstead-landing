@@ -53,10 +53,8 @@ export default function LegalHubPage() {
                       <a href={`mailto:${link.email}?subject=${encodeURIComponent(`Openstead ${link.label}`)}`} className="text-foreground-light transition-colors hover:text-foreground hover:underline">
                         {link.label} · {link.email}
                       </a>
-                    ) : 'href' in link ? (
-                      <a href={link.href} className="text-foreground-light transition-colors hover:text-foreground hover:underline">{link.label}</a>
                     ) : (
-                      <span className="text-foreground-light">{link.label} <span className="text-foreground-muted text-sm ml-2">{link.status}</span></span>
+                      <a href={link.href} className="text-foreground-light transition-colors hover:text-foreground hover:underline">{link.label}</a>
                     )}
                   </div>
                 ))}
