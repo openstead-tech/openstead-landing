@@ -9,6 +9,7 @@ import utc from 'dayjs/plugin/utc.js'
 import matter from 'gray-matter'
 
 import { getGitHubStars } from './lib/githubStars.mjs'
+import { getCareerCount } from './lib/careerCount.mjs'
 import { getChangelogAppPrivateKey } from '../lib/changelog-app-key.mjs'
 
 /**
@@ -226,18 +227,6 @@ const getLatestBlogPosts = async () => {
 
 // GitHub Stars
 const stars = await getGitHubStars(path.join(wwwRoot, '.generated/staticContent/_index.json'))
-
-// Careers Jobs count
-const getCareerCount = async () => {
-  try {
-    const job_res = await fetch('https://api.ashbyhq.com/posting-api/job-board/supabase')
-    const job_data = await job_res.json()
-    return job_data.jobs.length
-  } catch (error) {
-    console.warn('Error fetching career count:', error)
-    return 0
-  }
-}
 
 let careersCount = 0
 

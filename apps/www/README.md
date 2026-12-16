@@ -23,6 +23,10 @@ Production cache reuse requires the same commit and inputs, including
 `VERCEL_GIT_COMMIT_SHA`. `pnpm typecheck` and `pnpm dev` run `content:build:core`
 first in the same way.
 
+The careers menu count is generated from the Ashby board configured by
+`OPENSTEAD_ASHBY_JOB_BOARD`. If it is unset, the count is zero; configure it with
+Openstead's board slug to show the number of currently listed roles.
+
 Run `pnpm exec vitest run turbo-build.test.ts` to check cache invalidation and
 artifact restoration using real pnpm and Turbo with fixture generators and a
 stub compiler.

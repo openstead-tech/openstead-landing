@@ -9,7 +9,7 @@
     // after turbo starts, so inputs list them in "jit" mode: they're hashed once the content tasks
     // have run, and a cache hit can't restore output built from stale remote content.
 
-    // Fetches remote content (GitHub stars, open job count, the private changelog repo) and
+    // Fetches remote content (GitHub stars, configured Openstead jobs, the private changelog repo) and
     // writes .generated/, the RSS feeds, the changelog markdown and the .md content bundle. Not
     // cached: the inputs are remote.
     "content:build:core": {
@@ -22,6 +22,7 @@
         "CHANGELOG_SYNC_APP_INSTALLATION_ID",
         "CHANGELOG_SYNC_APP_PRIVATE_KEY",
         "GITHUB_TOKEN",
+        "OPENSTEAD_ASHBY_JOB_BOARD",
         // Makes missing changelog credentials an error instead of a warning.
         "VERCEL",
       ],
