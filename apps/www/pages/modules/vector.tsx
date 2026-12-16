@@ -17,7 +17,7 @@ const HighlightCards = dynamic(() => import('~/components/Sections/HighlightCard
 const FeaturesSection = dynamic(() => import('~/components/Sections/FeaturesSection'))
 const UseCasesSection = dynamic(() => import('~/components/Sections/UseCasesSection'))
 const CenteredTitleImage = dynamic(() => import('~/components/Sections/CenteredTitleImage'))
-const CustomerQuotesSection = dynamic(() => import('~/components/Sections/CustomerQuotesSection'))
+const VectorQuickstartSection = dynamic(() => import('~/components/Products/VectorAI/VectorQuickstartSection'))
 const TimedTabsSection = dynamic(() => import('~/components/Sections/TimedTabsSection'))
 const ProductsCta = dynamic(() => import('~/components/Sections/ProductsCta'))
 const EnterpriseCta = dynamic(() => import('~/components/Sections/EnterpriseCta'))
@@ -79,7 +79,7 @@ function VectorPage() {
           <UseCasesSection {...pageData.useCasesSection} />
           <FeaturesSection {...pageData.featuresSection} />
         </div>
-        <CustomerQuotesSection {...pageData.quotesSection} />
+        <VectorQuickstartSection />
         <div className="bg-linear-to-t from-alternative to-transparent">
           <EnterpriseCta />
         </div>
