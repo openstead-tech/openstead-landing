@@ -18,7 +18,7 @@ const HIGHLIGHTS: Highlight[] = [
   {
     title: 'Branching',
     features: [
-      'Branch your Supabase project',
+      'Branch your Openstead project',
       'Sync with your git branches',
       'Manage every Preview from the Dashboard',
       'Support for Vercel Previews',

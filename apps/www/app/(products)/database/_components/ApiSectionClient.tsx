@@ -101,7 +101,7 @@ export function ApiSectionClient({ examples }: { examples: ApiExample[] }) {
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
           We introspect your database and provide instant APIs. Focus on building your product,
-          while Supabase handles the CRUD.
+          while Openstead handles the data API.
         </p>
       </div>
 

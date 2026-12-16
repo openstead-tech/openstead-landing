@@ -17,8 +17,8 @@ export function Hero() {
             </p>
           </div>
           <p className="text-foreground-lighter text-sm lg:text-base">
-            Every Supabase project comes with a complete user management system. Including
-            Postgres&apos; Row Level Security for fine-grained access control.
+            Use Openstead Auth to manage sign-ups, sessions, and access to your data.
+            Postgres Row Level Security helps you control what each user can access.
           </p>
         </div>
         <div className="flex items-center gap-2">

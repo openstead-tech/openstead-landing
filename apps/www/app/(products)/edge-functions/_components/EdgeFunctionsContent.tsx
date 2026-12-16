@@ -46,7 +46,7 @@ export function EdgeFunctionsContent() {
       <section
         id="integrations"
         className="border-y border-border"
-        aria-label="Supabase integrations"
+        aria-label="Openstead integrations"
       >
         <IntegratesSection />
       </section>

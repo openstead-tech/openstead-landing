@@ -5,9 +5,9 @@ import { canonicalAlternates } from '@/lib/canonical'
 import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
-  title: 'Compute | Supabase',
+  title: 'Compute | Openstead',
   description:
-    'Run AI-agent sandboxes and production backends on one runtime, next to your database. Now in Private Alpha.',
+    'Explore compute for backend services. Availability and pricing will be announced as the product develops.',
   alternates: {
     ...canonicalAlternates('/compute'),
     ...mdAlternates('compute'),

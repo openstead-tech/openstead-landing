@@ -68,7 +68,7 @@ export function ObservabilitySection() {
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
           Monitor, debug, and optimize your Edge Functions with realtime logs, queryable log
-          explorer, and health dashboards — all built into the Supabase Dashboard.
+          explorer, and health dashboards — all built into the Openstead Studio.
         </p>
       </div>
 

@@ -580,7 +580,7 @@ export function FeaturesSection() {
           <span className="text-foreground">from your database</span>
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
-          Every Supabase project starts as a full Postgres database. Row Level Security, realtime
+          Every Openstead project starts with Postgres. Row Level Security, realtime
           subscriptions, and auto-generated APIs are built in and optional. Use what you need.
         </p>
       </div>

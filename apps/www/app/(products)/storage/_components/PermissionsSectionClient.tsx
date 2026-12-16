@@ -90,7 +90,7 @@ export function PermissionsSectionClient({ examples }: { examples: PermissionExa
         <h3 className="text-2xl md:text-4xl text-foreground-lighter max-w-xl">
           Integrates natively
           <br />
-          <span className="text-foreground">with Supabase Auth</span>
+          <span className="text-foreground">with Openstead Auth</span>
         </h3>
         <p className="text-foreground-lighter text-sm lg:text-base">
           Storage authorization is built around Postgres so that you can use any combination of SQL,

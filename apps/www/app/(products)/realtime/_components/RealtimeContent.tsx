@@ -22,7 +22,7 @@ export function RealtimeContent({ apiSlot }: { apiSlot: React.ReactNode }) {
       <section
         id="built-with-supabase"
         className="border-t border-border"
-        aria-label="Built with Supabase"
+        aria-label="Built with Openstead"
       >
         <BuiltWithSupabaseSection />
       </section>

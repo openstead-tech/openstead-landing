@@ -5,7 +5,7 @@ import { canonicalAlternates } from '@/lib/canonical'
 import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
-  title: 'Edge Functions | Supabase',
+  title: 'Edge Functions | Openstead',
   description:
     'Use serverless computing to run your code closest to your users, with fast deploys and low latency.',
   alternates: {

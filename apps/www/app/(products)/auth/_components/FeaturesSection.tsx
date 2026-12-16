@@ -54,7 +54,7 @@ const FEATURES = [
   {
     title: 'Own your data',
     description:
-      'User data stored in your Supabase database. No third-party privacy concerns. Host in 17+ locations.',
+      'Keep user data in your project database and control access with Postgres policies.',
     visual: DataOwnershipSkeleton,
   },
 ]
@@ -172,7 +172,7 @@ function IntegratedSkeleton() {
   return (
     <div
       role="img"
-      aria-label="Preview of Supabase Auth UI components — magic link sign-in, profile, organization setup, email verification, sign-up, password reset, account chooser, session tokens, and two-factor authentication"
+      aria-label="Preview of authentication UI components — magic link sign-in, profile, organization setup, email verification, sign-up, password reset, account chooser, session tokens, and two-factor authentication"
       className="relative flex h-full w-full items-center justify-center overflow-hidden pointer-events-none select-none"
       style={{
         maskImage:

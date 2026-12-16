@@ -7,7 +7,7 @@ import { canonicalAlternates } from '@/lib/canonical'
 import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
-  title: 'Auth | Supabase',
+  title: 'Auth | Openstead',
   description:
     'Use authentication to add user sign ups and logins to your app. Secure your data with Row Level Security. Works with all major OAuth providers.',
   alternates: {

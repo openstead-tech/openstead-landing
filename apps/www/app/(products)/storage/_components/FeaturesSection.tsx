@@ -6,7 +6,7 @@ import { cn } from 'ui'
 const FEATURES = [
   {
     title: 'Interoperable',
-    description: 'Integrates with the rest of Supabase — Auth and Postgres work together.',
+    description: 'Works alongside authentication and Postgres in your Openstead project.',
     visual: InteroperableSkeleton,
   },
   {

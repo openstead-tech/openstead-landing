@@ -89,7 +89,7 @@ const USE_CASES = [
   {
     icon: 'Zap' as const,
     label: 'Zero configuration',
-    paragraph: 'Pre-populated environment variables required to access your Supabase project',
+    paragraph: 'Pre-populated environment variables required to access your Openstead project',
     lang: 'javascript' as const,
     code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
 
@@ -144,7 +144,7 @@ execute function "supabase_functions"."http_request"(
   },
   {
     icon: 'Shield' as const,
-    label: 'Works with Supabase Auth',
+    label: 'Works with Openstead Auth',
     paragraph: 'Verify users and enforce permissions directly inside your Edge Functions',
     lang: 'javascript' as const,
     code: `import { createClient } from 'jsr:@supabase/supabase-js@2'
@@ -168,7 +168,7 @@ Deno.serve(async (req: Request) => {
   },
   {
     icon: 'HardDrive' as const,
-    label: 'Works with Supabase Storage',
+    label: 'Works with Openstead Storage',
     paragraph: 'Upload, transform, and serve files with built-in caching from your Edge Functions',
     lang: 'javascript' as const,
     code: `import { createClient } from 'jsr:@supabase/supabase-js@2'

@@ -5,13 +5,41 @@
       <link>https://supabase.com</link>
       <description>Latest news from Supabase</description>
       <language>en</language>
-      <lastBuildDate>Thu, 12 Nov 2026 00:00:00 -0700</lastBuildDate>
+      <lastBuildDate>Fri, 11 Dec 2026 00:00:00 -0700</lastBuildDate>
       <atom:link href="https://supabase.com/rss.xml" rel="self" type="application/rss+xml"/>
       <item>
+  <guid>https://supabase.com/customers/beteam</guid>
+  <title>How BeTeam, a free sports prediction app, scaled 28x during the World Cup on Supabase</title>
+  <link>https://supabase.com/customers/beteam</link>
+  <description>BeTeam is a free social prediction game for sports fans. One founder runs the whole backend on a single Supabase project, which grew from 146 to 4,143 players in five weeks during the 2026 World Cup.</description>
+  <pubDate>Fri, 11 Dec 2026 00:00:00 -0700</pubDate>
+</item>
+<item>
+  <guid>https://supabase.com/customers/medo</guid>
+  <title>How MeDo gives every app its own backend with Supabase</title>
+  <link>https://supabase.com/customers/medo</link>
+  <description>MeDo is an AI app builder that turns plain-language descriptions into working web and mobile apps. Its agent creates a bespoke Supabase backend for each app on request, so every builder&apos;s app gets a backend database of its own.</description>
+  <pubDate>Fri, 11 Dec 2026 00:00:00 -0700</pubDate>
+</item>
+<item>
+  <guid>https://supabase.com/customers/tzp-group</guid>
+  <title>How TZP Group replaced its CRM in 30 days with Supabase and Claude</title>
+  <link>https://supabase.com/customers/tzp-group</link>
+  <description>Two private equity partners without formal technical training conceived and built a custom CRM in 30 days, then extended it into an operating platform supporting daily workflows, investment processes, portfolio management and fundraising.</description>
+  <pubDate>Mon, 30 Nov 2026 00:00:00 -0700</pubDate>
+</item>
+<item>
   <guid>https://supabase.com/customers/assignar</guid>
   <title>How Assignar achieved 80x faster development velocity by modernizing with Supabase</title>
   <link>https://supabase.com/customers/assignar</link>
   <description>Assignar builds software for subcontractors and the general contractor firms who hire them. After 11 years on a single-tenant AWS stack, its founders rebuilt its product on Supabase and built the new platform, Assignar Pay, helping them deliver more features and value to their customers.</description>
+  <pubDate>Thu, 12 Nov 2026 00:00:00 -0700</pubDate>
+</item>
+<item>
+  <guid>https://supabase.com/customers/loot-donkey</guid>
+  <title>How a two-person studio built an online multiplayer game on Supabase with no backend experience</title>
+  <link>https://supabase.com/customers/loot-donkey</link>
+  <description>Loot Donkey is a two-person indie studio that makes Fool King, an asynchronous PvP auto-battler on Steam. It runs the game&apos;s whole multiplayer backend on Supabase.</description>
   <pubDate>Thu, 12 Nov 2026 00:00:00 -0700</pubDate>
 </item>
 <item>

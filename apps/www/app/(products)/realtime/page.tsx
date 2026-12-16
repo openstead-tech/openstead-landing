@@ -6,7 +6,7 @@ import { canonicalAlternates } from '@/lib/canonical'
 import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
-  title: 'Realtime | Supabase',
+  title: 'Realtime | Openstead',
   description:
     'Use Realtime to sync client state globally over WebSockets. Listen to database changes, store user presence, and broadcast messages in real time.',
   alternates: {
