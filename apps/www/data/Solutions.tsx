@@ -24,6 +24,7 @@ export enum Solutions {
   postgresDevs = 'postgres-developers',
   firebase = 'firebase',
   neon = 'neon',
+  supabase = 'supabase',
   startups = 'startups',
   agencies = 'agencies',
   enterprise = 'enterprise',
@@ -197,6 +198,14 @@ export const appTypeSolutions = {
 export const migrationSolutions = {
   label: 'Solutions',
   solutions: [
+    {
+     id: Solutions.supabase,
+     text: 'Migrate from Supabase',
+     name: 'Supabase',
+     description: '',
+     url: '/solutions/switch-from-supabase',
+     icon: Database,
+   },
     {
       id: Solutions.firebase,
       text: 'Switch from Firebase',

@@ -26,10 +26,8 @@ const Firebase: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://supabase.com/solutions/switch-from-firebase`,
+          url: `https://openstead.tech/solutions/switch-from-firebase`,
         }}
-        noindex={true}
-        nofollow={true}
       />
       <Layout className="overflow-visible">
         <SolutionsStickyNav activeItem={Solutions.firebase} type="migration" />
@@ -70,6 +68,7 @@ const Firebase: NextPage = () => {
           heading={content.resultsSection.heading}
           subheading={content.resultsSection.subheading}
           highlights={content.resultsSection.highlights}
+          showGrowthChart={false}
         />
         <FeatureGrid id={content.featureGrid.id} features={content.featureGrid.features} />
         <Security

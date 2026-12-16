@@ -23,7 +23,6 @@ import { Image } from 'ui-patterns/Image'
 
 import { MobbinLogo } from '@/components/BrandLogo'
 import RealtimeLogs from '@/components/Products/Functions/RealtimeLogs'
-import { companyStats } from '@/data/company-stats'
 import MainProducts from '@/data/MainProducts'
 
 const AuthVisual = dynamic(() => import('components/Products/AuthVisual'))
@@ -32,12 +31,12 @@ const RealtimeVisual = dynamic(() => import('components/Products/RealtimeVisual'
 
 const data = {
   metadata: {
-    metaTitle: 'Switch from Firebase to Supabase',
-    metaDescription: 'The open-source Firebase alternative that scales with your business.',
+    metaTitle: 'Switch from Firebase to Openstead',
+    metaDescription: 'Plan a move from Firestore data to a Postgres project.',
   },
   heroSection: {
     id: 'hero',
-    title: 'Moving from Firebase to Supabase',
+    title: 'Moving from Firebase to Openstead',
     sectionContainerClassName: cn(
       '[&_h1]:text-xl [&_h1]:md:text-2xl! [&_h1]:lg:text-4xl! [&_h1]:2xl:text-5xl!',
       '[&_.image-container]:flex [&_.image-container]:items-center'
@@ -45,24 +44,23 @@ const data = {
     h1: 'The Postgres backend that scales with your business.',
     subheader: [
       <>
-        Supabase gives you everything Firebase can&apos;t: a real SQL database, row-level security,
-        built-in auth, edge functions, and predictable pricing—all on an open-source foundation.
+        Openstead provides Postgres. Plan your schema, data, and application migration,
+        Studio tools and familiar SQL workflows—all on an open-source foundation.
       </>,
       <>
-        Whether you&apos;re building mobile apps, SaaS tools, or AI-native products, Supabase helps
-        you move fast without hitting Firebase&apos;s scaling and complexity ceilings.
+        Firebase Auth, Storage, and app integrations need separate migration plans before you switch traffic.
       </>,
     ],
     ctas: [
       {
-        label: 'Compare Firebase and Supabase',
-        href: 'https://supabase.com/alternatives/supabase-vs-firebase',
+        label: 'Plan your Firebase migration',
+        href: '/solutions/switch-from-firebase',
         type: 'default' as any,
         icon: <ArrowUpRight className="w-4 h-4 text-current" />,
       },
       {
-        label: 'Start your migration',
-        href: 'https://supabase.com/kb/guides/migrate-from-firestore-data',
+        label: 'Discuss your migration',
+        href: '/contact/sales',
         type: 'primary' as any,
         icon: <ArrowUpRight className="w-4 h-4 text-current" />,
       },
@@ -74,7 +72,7 @@ const data = {
           dark: '/images/solutions/firebase/firebase-hero-dark.svg',
           light: '/images/solutions/firebase/firebase-hero-light.svg',
         }}
-        alt="Firebase to Supabase illustration"
+        alt="Firebase to Openstead illustration"
         width={1000}
         height={1000}
         className="max-w-[500px] max-h-[400px] m-auto"
@@ -84,28 +82,19 @@ const data = {
   quote: {
     id: 'quote',
     className: '[&_q]:md:max-w-2xl',
-    text: 'Migrating to Supabase meant that we could instantly fix our Auth problems and save money. Just being on Supabase alone gives us confidence we can deliver on whatever users need in the future.',
-    author: 'Jian Jie Liau',
-    role: 'Co-Founder & CTO, Mobbin',
-    avatar: (
-      <Image
-        draggable={false}
-        src="/images/blog/avatars/jian-mobbin.jpg"
-        alt="Jian Jie Liau"
-        className="object-cover"
-        width={32}
-        height={32}
-      />
-    ),
-    link: '/customers/mobbin',
-    logo: <MobbinLogo className="w-full" />,
+    text: 'Inventory your database, test a transfer, and verify the application against the new project before switching traffic.',
+    author: 'Openstead Inc.',
+    role: 'Migration guide',
+    logo: undefined,
+    avatar: undefined,
+    link: '/contact/sales',
   },
   why: {
     id: 'why-supabase',
     label: '',
     heading: (
       <>
-        Why companies moved <span className="text-foreground">to Supabase from Firebase</span>
+        What to review <span className="text-foreground">when moving from Firebase</span>
       </>
     ),
     subheading:
@@ -116,14 +105,14 @@ const data = {
         icon: Timer,
         heading: 'Build fast and with confidence',
         subheading:
-          'Supabase helps you go from prototype to production with built-in auth, real-time data, and observability. No setup or backend boilerplate required.',
+          'Create a Postgres project and manage its schema and data in Studio.',
       },
       {
         id: 'platform',
         icon: CubeIcon,
         heading: 'Everything your application stack needs',
         subheading:
-          'Supabase includes auth, storage, edge functions, realtime, and vector search—fully integrated and ready to use. Avoid stitching together multiple Firebase products or paying for separate services.',
+          'Start with Postgres and use Studio to inspect your schema and data. Plan any Auth or Storage migration separately.',
       },
       {
         id: 'scalability',
@@ -131,14 +120,14 @@ const data = {
         iconNoStroke: true,
         heading: 'Scalable, dependable, Postgres-native',
         subheading:
-          'Supabase runs on standard Postgres with full SQL support, ACID transactions, PITR, high availability, and native support for complex queries and joins. Ideal for apps that outgrow NoSQL constraints.',
+          'Openstead runs on standard Postgres with full SQL support, ACID transactions, PITR, high availability, and native support for complex queries and joins. Ideal for apps that outgrow NoSQL constraints.',
       },
       {
         id: 'migration',
         icon: ArrowRight,
         heading: 'Migrate from Firebase with ease',
         subheading:
-          'Supabase offers open-source tools for migrating Firebase Auth, Firestore data, and Cloud Storage. Move incrementally or all at once—no need to rewrite your entire app.',
+          'Export your source data, map it to Postgres, test imports, and plan authentication and file migration separately.',
       },
     ],
   },
@@ -146,12 +135,12 @@ const data = {
     id: 'postgres-platform',
     title: (
       <>
-        Supabase is an open-source Firebase alternative{' '}
+        Openstead is an open-source Firebase alternative{' '}
         <span className="text-foreground">built for scale</span>
       </>
     ),
     subheading:
-      'Supabase includes everything you liked in Firebase, and all the things you wish Firebase had.',
+      'Plan your data model and migrate your application in stages.',
     features: [
       {
         id: 'database',
@@ -365,7 +354,7 @@ const data = {
     className: '[&_h2]:max-w-sm!',
     title: (
       <>
-        Developers can build <span className="text-foreground">faster</span> with Supabase
+        Developers can build <span className="text-foreground">faster</span> with Openstead
       </>
     ),
     subheading: 'Features that help developers move quickly and focus.',
@@ -375,7 +364,7 @@ const data = {
         title: 'AI Assistant',
         icon: 'M11.8949 2.39344C12.5051 1.78324 13.4944 1.78324 14.1046 2.39344L22.9106 11.1994C23.5208 11.8096 23.5208 12.7989 22.9106 13.4091L14.1046 22.2151C13.4944 22.8253 12.5051 22.8253 11.8949 22.2151L3.08892 13.4091C2.47872 12.7989 2.47872 11.8096 3.08892 11.1994L11.8949 2.39344Z M16.5408 12.3043C16.5408 14.2597 14.9556 15.8449 13.0002 15.8449C11.0448 15.8449 9.45961 14.2597 9.45961 12.3043C9.45961 10.3489 11.0448 8.76371 13.0002 8.76371C14.9556 8.76371 16.5408 10.3489 16.5408 12.3043Z',
         subheading:
-          'A single panel that persists across the Supabase Dashboard and maintains context across AI prompts.',
+          'A single panel that persists across the Openstead Dashboard and maintains context across AI prompts.',
         image: (
           <div className="w-full ml-4 md:ml-6 2xl:ml-8 max-w-[430px] rounded-tl-lg border-t border-l bg-default text-foreground">
             <div className="flex items-center gap-3 p-2 lg:p-4 border-b">
@@ -417,7 +406,7 @@ const data = {
         title: 'MCP Server',
         icon: 'M19 5L22 2M2 22L5 19M7.5 13.5L10 11M10.5 16.5L13 14M6.3 20.3C6.52297 20.5237 6.78791 20.7013 7.07963 20.8224C7.37136 20.9435 7.68413 21.0059 8 21.0059C8.31587 21.0059 8.62864 20.9435 8.92036 20.8224C9.21209 20.7013 9.47703 20.5237 9.7 20.3L12 18L6 12L3.7 14.3C3.47626 14.523 3.29873 14.7879 3.17759 15.0796C3.05646 15.3714 2.99411 15.6841 2.99411 16C2.99411 16.3159 3.05646 16.6286 3.17759 16.9204C3.29873 17.2121 3.47626 17.477 3.7 17.7L6.3 20.3ZM12 6L18 12L20.3 9.7C20.5237 9.47703 20.7013 9.21209 20.8224 8.92036C20.9435 8.62864 21.0059 8.31587 21.0059 8C21.0059 7.68413 20.9435 7.37136 20.8224 7.07963C20.7013 6.78791 20.5237 6.52297 20.3 6.3L17.7 3.7C17.477 3.47626 17.2121 3.29873 16.9204 3.17759C16.6286 3.05646 16.3159 2.99411 16 2.99411C15.6841 2.99411 15.3714 3.05646 15.0796 3.17759C14.7879 3.29873 14.523 3.47626 14.3 3.7L12 6Z',
         subheading:
-          'Connect your favorite AI tools such as Cursor or Claude directly with Supabase.',
+          'Connect your favorite AI tools such as Cursor or Claude directly with Openstead.',
         image: (
           <Image
             draggable={false}
@@ -437,7 +426,7 @@ const data = {
         title: 'Auto-generated APIs',
         icon: 'M4.13477 12.8129C4.13477 14.1481 4.43245 15.4138 4.96506 16.5471M12.925 4.02271C11.5644 4.02271 10.276 4.33184 9.12614 4.88371M21.7152 12.8129C21.7152 11.4644 21.4115 10.1867 20.8688 9.0447M12.925 21.6032C14.2829 21.6032 15.5689 21.2952 16.717 20.7454M16.717 20.7454C17.2587 21.5257 18.1612 22.0366 19.1831 22.0366C20.84 22.0366 22.1831 20.6935 22.1831 19.0366C22.1831 17.3798 20.84 16.0366 19.1831 16.0366C17.5263 16.0366 16.1831 17.3798 16.1831 19.0366C16.1831 19.6716 16.3804 20.2605 16.717 20.7454ZM4.96506 16.5471C4.16552 17.086 3.63965 17.9999 3.63965 19.0366C3.63965 20.6935 4.98279 22.0366 6.63965 22.0366C8.2965 22.0366 9.63965 20.6935 9.63965 19.0366C9.63965 17.3798 8.2965 16.0366 6.63965 16.0366C6.01951 16.0366 5.44333 16.2248 4.96506 16.5471ZM9.12614 4.88371C8.58687 4.08666 7.67444 3.56274 6.63965 3.56274C4.98279 3.56274 3.63965 4.90589 3.63965 6.56274C3.63965 8.2196 4.98279 9.56274 6.63965 9.56274C8.2965 9.56274 9.63965 8.2196 9.63965 6.56274C9.63965 5.94069 9.45032 5.36285 9.12614 4.88371ZM20.8688 9.0447C21.6621 8.50486 22.1831 7.59464 22.1831 6.56274C22.1831 4.90589 20.84 3.56274 19.1831 3.56274C17.5263 3.56274 16.1831 4.90589 16.1831 6.56274C16.1831 8.2196 17.5263 9.56274 19.1831 9.56274C19.8081 9.56274 20.3884 9.37165 20.8688 9.0447Z',
         subheading:
-          "Learn SQL when you're ready. In the meantime, Supabase generates automatic APIs to make coding a lot easier.",
+          "Use Postgres clients and Studio tools to work with your data.",
         image: (
           <Image
             draggable={false}
@@ -457,7 +446,7 @@ const data = {
         title: 'Foreign Data Wrappers',
         icon: 'M10.2805 18.2121C11.2419 18.6711 12.3325 18.8932 13.4711 18.8084C15.2257 18.6776 16.7596 17.843 17.8169 16.6015M8.21496 8.36469C9.27117 7.14237 10.7928 6.322 12.5311 6.19248C13.7196 6.10392 14.8558 6.34979 15.8474 6.85054M17.8169 16.6015L20.5242 19.3223C22.1857 17.5141 23.1562 15.1497 23.1562 12.5005C23.1562 6.89135 18.6091 2.34424 13 2.34424C10.9595 2.34424 9.16199 2.87659 7.57035 3.91232C8.35717 3.56865 9.22613 3.37801 10.1396 3.37801C12.6236 3.37801 14.7783 4.78762 15.8474 6.85054M17.8169 16.6015V16.6015C16.277 15.059 16.3448 12.5527 16.5387 10.3817C16.5557 10.191 16.5644 9.99794 16.5644 9.80282C16.5644 8.73844 16.3056 7.73451 15.8474 6.85054M13 22.6567C7.39086 22.6567 2.84375 18.1096 2.84375 12.5005C2.84375 9.84123 3.8026 7.48969 5.4753 5.67921L8.21496 8.42354V8.42354C9.76942 9.98064 9.69844 12.5133 9.51947 14.7062C9.50526 14.8803 9.49802 15.0564 9.49802 15.2341C9.49802 18.7705 12.3648 21.6373 15.9012 21.6373C16.8116 21.6373 17.6776 21.4473 18.4618 21.1048C16.8609 22.1588 15.06 22.6567 13 22.6567Z',
         subheading:
-          'Connect Supabase to BigQuery, Snowflake, ClickHouse, S3, Stripe, Firebase, and external APIs for seamless integrations.',
+          'Review external integrations and rebuild the ones your application needs.',
         image: (
           <Image
             draggable={false}
@@ -546,15 +535,15 @@ const data = {
       </>
     ),
     subheading:
-      "Supabase ensures optimal database performance at any scale, so you can focus on innovating and growing without worrying about infrastructure limitations — whether you're handling high-traffic applications, complex queries, or massive data volumes.",
+      "Build on Postgres and inspect your schema, data, and project settings in Studio.",
     highlights: [
       {
-        heading: companyStats.databasesManaged.label,
-        subheading: companyStats.databasesManaged.text,
+        heading: 'Postgres',
+        subheading: 'Use standard SQL tools',
       },
       {
-        heading: companyStats.databasesLaunchedDaily.label,
-        subheading: companyStats.databasesLaunchedDaily.text,
+        heading: 'Studio',
+        subheading: 'Inspect your project in one place',
       },
     ],
   },
@@ -634,17 +623,17 @@ const data = {
   securitySection: {
     id: 'security',
     label: 'Security',
-    heading: 'Trusted for medical records, missions to the moon, and everything in between',
+    heading: 'Review access before migration',
     subheading:
-      "Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
+      "Review roles, keys, and network settings before switching your application.",
     features: [
       {
         icon: ShieldCheck,
-        heading: 'SOC 2 Type II certified',
+        heading: 'Project access controls',
       },
       {
         icon: HeartPulse,
-        heading: 'HIPAA compliance',
+        heading: 'Project permissions',
       },
       {
         icon: ShieldAlert,
@@ -688,14 +677,14 @@ const data = {
     id: 'get-started',
     title: (
       <>
-        Migrate your Firebase database to Supabase to{' '}
+        Plan your Firebase migration to Openstead and{' '}
         <span className="text-foreground">get the most out of Postgres</span> while gaining access
         to all the features you need to build a project.
       </>
     ),
     primaryCta: {
-      label: 'Open migration guide',
-      url: 'https://supabase.com/kb/guides/migrate-from-firestore-data',
+      label: 'Discuss migration',
+      url: '/contact/sales',
       target: '_blank',
       icon: <ArrowUpRight className="w-4 h-4 text-current" />,
     },
