@@ -2,31 +2,11 @@ import React from 'react'
 import { cn } from 'ui'
 
 const logos = [
-  {
-    image: `/images/logos/publicity/github.svg`,
-    alt: 'github',
-    name: 'github',
-  },
-  {
-    image: `/images/logos/publicity/mozilla.svg`,
-    alt: 'mozilla',
-    name: 'mozilla',
-  },
-  {
-    image: `/images/logos/publicity/1password.svg`,
-    alt: '1password',
-    name: '1password',
-  },
-  {
-    image: `/images/logos/publicity/pwc.svg`,
-    alt: 'pwc',
-    name: 'pwc',
-  },
-  {
-    image: `/images/logos/publicity/langchain.svg`,
-    alt: 'langchain',
-    name: 'langchain',
-  },
+  { image: '/brand-assets/openstead-mark.svg', alt: 'Openstead Postgres', name: 'Postgres' },
+  { image: '/brand-assets/openstead-mark.svg', alt: 'Openstead Studio', name: 'Studio' },
+  { image: '/brand-assets/openstead-mark.svg', alt: 'Openstead Auth', name: 'Auth' },
+  { image: '/brand-assets/openstead-mark.svg', alt: 'Openstead Storage', name: 'Storage' },
+  { image: '/brand-assets/openstead-mark.svg', alt: 'Openstead projects', name: 'Projects' },
 ]
 
 interface Props {
@@ -43,7 +23,7 @@ const EnterpriseLogos: React.FC<Props> = ({ className }) => {
       suppressHydrationWarning
     >
       {logos.map((logo) => (
-        <div key={`ent-logo-${logo.name}`} className="h-12 lg:h-12 w-max">
+        <div key={`ent-logo-${logo.name}`} className="h-12 lg:h-12 w-max flex items-center gap-2">
           <img
             src={logo.image}
             alt={logo.alt}
@@ -56,6 +36,7 @@ const EnterpriseLogos: React.FC<Props> = ({ className }) => {
             "
             draggable={false}
           />
+          <span className="text-foreground-lighter text-sm">{logo.name}</span>
         </div>
       ))}
     </div>

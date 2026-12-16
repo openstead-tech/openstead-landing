@@ -14,7 +14,7 @@ const UseCases: FC<Props> = (props) => {
         <div className="flex flex-col gap-2 md:max-w-md">
           <h2 className="h1 m-0!">Request a demo</h2>
           <p className="md:text-lg text-foreground-lighter">
-            We can take your requirements and show you how Supabase can help you achieve your goals.
+            We can take your requirements and show you how Openstead can help you achieve your goals.
           </p>
         </div>
         <EnterpriseFormQuotes
@@ -23,39 +23,39 @@ const UseCases: FC<Props> = (props) => {
             {
               label: (
                 <CustomerLogo
-                  title="Goodtape"
-                  logo="/images/customers/logos/on-light/good-tape.png"
+                  title="Postgres"
+                  logo="/brand-assets/openstead-mark.svg"
                 />
               ),
               panel: (
                 <CustomerQuote
-                  quote="My biggest regret is not having gone with Supabase from the beginning."
-                  author="Jakob Steinn, Co-founder & Tech Lead, Good Tape"
+                  quote="Start with a Postgres project and build on SQL."
+                  author="Openstead Inc."
                 />
               ),
             },
             {
               label: (
-                <CustomerLogo title="Xendit" logo="/images/customers/logos/on-light/xendit.png" />
+                <CustomerLogo title="Studio" logo="/brand-assets/openstead-mark.svg" />
               ),
               panel: (
                 <CustomerQuote
-                  quote="The full solution was built and in production in less than one week."
-                  author="Developer, Xendit"
+                  quote="Use Studio to inspect your schema and project data."
+                  author="Openstead Inc."
                 />
               ),
             },
             {
               label: (
                 <CustomerLogo
-                  title="Chatbase"
-                  logo="/images/customers/logos/on-light/chatbase.png"
+                  title="Projects"
+                  logo="/brand-assets/openstead-mark.svg"
                 />
               ),
               panel: (
                 <CustomerQuote
-                  quote="Supabase is great because it has everything. I don’t need a different solution for authentication, a different solution for database, or a different solution for storage."
-                  author="Yasser Elsaid, Founder, Chatbase"
+                  quote="Keep project data and access settings in one dashboard."
+                  author="Openstead Inc."
                   className="max-w-none"
                 />
               ),
@@ -70,36 +70,36 @@ const UseCases: FC<Props> = (props) => {
           {
             label: (
               <CustomerLogo
-                title="Goodtape"
-                logo="/images/customers/logos/on-light/good-tape.png"
+                title="Postgres"
+                logo="/brand-assets/openstead-mark.svg"
               />
             ),
             panel: (
               <CustomerQuote
-                quote="My biggest regret is not having gone with Supabase from the beginning."
-                author="Jakob Steinn Co-founder & Tech Lead"
-              />
-            ),
-          },
-          {
-            label: (
-              <CustomerLogo title="Xendit" logo="/images/customers/logos/on-light/xendit.png" />
-            ),
-            panel: (
-              <CustomerQuote
-                quote="The full solution was built and in production in less than one week."
-                author="Xendit developer"
+                quote="Start with a Postgres project and build on SQL."
+                author="Openstead Inc."
               />
             ),
           },
           {
             label: (
-              <CustomerLogo title="Chatbase" logo="/images/customers/logos/on-light/chatbase.png" />
+              <CustomerLogo title="Studio" logo="/brand-assets/openstead-mark.svg" />
             ),
             panel: (
               <CustomerQuote
-                quote="Supabase is great because it has everything. I don’t need a different solution for authentication, a different solution for database, or a different solution for storage."
-                author="Yasser Elsaid, Founder, Chatbase"
+                quote="Use Studio to inspect your schema and project data."
+                author="Openstead Inc."
+              />
+            ),
+          },
+          {
+            label: (
+              <CustomerLogo title="Projects" logo="/brand-assets/openstead-mark.svg" />
+            ),
+            panel: (
+              <CustomerQuote
+                quote="Keep project data and access settings in one dashboard."
+                author="Openstead Inc."
                 className="max-w-none"
               />
             ),

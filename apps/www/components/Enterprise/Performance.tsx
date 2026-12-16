@@ -7,6 +7,7 @@ interface Props {
   heading: ReactNode
   subheading: ReactNode
   highlights: Highlight[]
+  showGrowthChart?: boolean
 }
 
 type Highlight = {
@@ -29,7 +30,7 @@ const Performance: FC<Props> = (props) => {
           ))}
         </div>
       </div>
-      <UsersGrowthChart />
+      {props.showGrowthChart !== false && <UsersGrowthChart />}
     </SectionContainer>
   )
 }

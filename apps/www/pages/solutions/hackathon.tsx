@@ -27,7 +27,7 @@ const Hackathon: NextPage = () => {
         openGraph={{
           title: data.metadata.metaTitle,
           description: data.metadata.metaDescription,
-          url: `https://supabase.com/solutions/hackathon`,
+          url: `https://openstead.tech/solutions/hackathon`,
         }}
       />
       <Layout className="overflow-visible">

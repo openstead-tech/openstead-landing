@@ -36,7 +36,6 @@ import type { DXSectionProps } from '@/components/Solutions/DeveloperExperienceS
 import type { MPCSectionProps } from '@/components/Solutions/MPCSection'
 import type { PlatformSectionProps } from '@/components/Solutions/PlatformSection'
 import { TwoColumnsSectionProps } from '@/components/Solutions/TwoColumnsSection'
-import { companyStats } from '@/data/company-stats'
 import { useSendTelemetryEvent } from '@/lib/telemetry'
 
 const AuthVisual = dynamic(() => import('components/Products/AuthVisual'))
@@ -109,14 +108,14 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'The Production Backend for AI-Built Applications | Supabase',
+      metaTitle: 'The Production Backend for AI-Built Applications | Openstead',
       metaDescription:
-        "Supabase powers every major AI builder. Your prototypes deserve enterprise infrastructure that passes security reviews, scales with success, and doesn't blow up budgets.",
+        "Use Openstead for the data layer behind your AI-built app. Your prototypes deserve enterprise infrastructure that passes security reviews, scales with success, and doesn't blow up budgets.",
     },
     heroSection: {
       id: 'hero',
       title:
-        'Supabase powers every major AI builder. Your prototypes deserve enterprise infrastructure.',
+        'Use Openstead for the data layer behind your AI-built app. Your prototypes deserve enterprise infrastructure.',
       h1: (
         <>
           <span className="block text-foreground">
@@ -145,7 +144,7 @@ const data: () => {
         },
         {
           label: 'Request a Demo',
-          href: 'https://supabase.com/contact/sales',
+          href: '/contact/sales',
           type: 'default' as any,
           onClick: () =>
             sendTelemetryEvent({
@@ -156,43 +155,20 @@ const data: () => {
       ],
     },
     quote: {
-      text: 'We saved over a million dollars eliminating Meta Workplace. Another million replacing our vendor websites. Now our non-technical teams build production apps themselves. Supabase and Lovable made this possible.',
-      author: 'Seth',
-      role: 'Chief Innovation Officer',
-      logo: (
-        <svg
-          className="w-24"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-          id="Logo"
-          viewBox="0 0 277.397 144"
-        >
-          <path d="M20.991 69.484q1.05 9.443 7.345 14.693a23 23 0 0 0 15.22 5.248 25.05 25.05 0 0 0 13.207-3.238 36.6 36.6 0 0 0 9.358-8.133l15.043 11.371a42.6 42.6 0 0 1-16.442 12.943 48.5 48.5 0 0 1-19.067 3.849 50.4 50.4 0 0 1-17.844-3.149 42.8 42.8 0 0 1-14.518-8.922 42.3 42.3 0 0 1-9.708-13.9A44.4 44.4 0 0 1 0 62.136a44.4 44.4 0 0 1 3.585-18.105 42.3 42.3 0 0 1 9.708-13.907A42.8 42.8 0 0 1 27.811 21.2a50.4 50.4 0 0 1 17.844-3.149 40.8 40.8 0 0 1 16 3.061 34.3 34.3 0 0 1 12.425 8.837 40.9 40.9 0 0 1 8.045 14.257 60.5 60.5 0 0 1 2.888 19.5v5.773Zm43.031-15.745q-.176-9.447-5.773-14.693T42.681 33.8q-9.447 0-14.956 5.423t-6.734 14.516ZM186.786 20.155h19.943v12.593h.35a26.24 26.24 0 0 1 12.244-11.282 40.5 40.5 0 0 1 16.617-3.411 42.3 42.3 0 0 1 17.317 3.411 38.8 38.8 0 0 1 13.12 9.358 40.1 40.1 0 0 1 8.223 13.993 52.4 52.4 0 0 1 2.8 17.319 49.6 49.6 0 0 1-2.974 17.317 43 43 0 0 1-8.309 13.993 38.3 38.3 0 0 1-12.857 9.361 39.4 39.4 0 0 1-16.442 3.41 40.8 40.8 0 0 1-10.408-1.225 35.7 35.7 0 0 1-8.134-3.149 32 32 0 0 1-5.948-4.11 29.8 29.8 0 0 1-4.024-4.287h-.524V144h-20.994Zm69.62 41.981a27.3 27.3 0 0 0-1.661-9.445 23.8 23.8 0 0 0-4.9-8.049 24.815 24.815 0 0 0-36.209 0 23.7 23.7 0 0 0-4.9 8.049 27.68 27.68 0 0 0 0 18.89 23.6 23.6 0 0 0 4.9 8.047 24.81 24.81 0 0 0 36.209 0 23.7 23.7 0 0 0 4.9-8.047 27.3 27.3 0 0 0 1.661-9.445"></path>
-          <path d="m144.25 62.13 32.023 41.984h-25.536l-19.279-25.263-19.233 25.263H86.688L166.086 0h25.538zM112.238 20.154h-25.54l25.839 33.92 12.756-16.765zM19.4 119.838a.61.61 0 0 1 .612-.612h9.2a6.97 6.97 0 0 1 7.017 6.919 7.1 7.1 0 0 1-4.763 6.5l4.408 8.174a.609.609 0 0 1-.547.933h-3.38a.55.55 0 0 1-.515-.289l-4.279-8.528h-3.572v8.206a.633.633 0 0 1-.612.611h-2.96a.61.61 0 0 1-.612-.611Zm9.46 9.654a3.277 3.277 0 0 0 3.185-3.283 3.2 3.2 0 0 0-3.185-3.121h-5.247v6.4ZM49.834 119.838a.61.61 0 0 1 .612-.612h13.1a.61.61 0 0 1 .61.612v2.638a.61.61 0 0 1-.61.612h-9.528v5.277h7.948a.633.633 0 0 1 .61.612v2.671a.61.61 0 0 1-.61.611h-7.948v5.632h9.525a.61.61 0 0 1 .61.611v2.639a.61.61 0 0 1-.61.611h-13.1a.61.61 0 0 1-.612-.611ZM72.9 140.916l10.01-21.657a.575.575 0 0 1 .546-.355h.322a.55.55 0 0 1 .547.355l9.911 21.657a.567.567 0 0 1-.547.836h-2.8a.925.925 0 0 1-.934-.643l-1.578-3.476h-9.619l-1.576 3.476a.97.97 0 0 1-.932.643h-2.8a.568.568 0 0 1-.55-.836m13.9-6.855-3.218-7.08h-.1l-3.153 7.08ZM103.6 119.838a.61.61 0 0 1 .61-.612h2.962a.633.633 0 0 1 .61.612v18.053h8.206a.61.61 0 0 1 .612.611v2.639a.61.61 0 0 1-.612.611h-11.779a.61.61 0 0 1-.61-.611ZM130.594 123.088h-4.923a.61.61 0 0 1-.612-.612v-2.638a.61.61 0 0 1 .612-.612h14.061a.61.61 0 0 1 .612.612v2.638a.61.61 0 0 1-.612.612h-4.923v18.053a.633.633 0 0 1-.612.611H131.2a.63.63 0 0 1-.61-.611ZM158.072 130.908l-7.337-10.748a.6.6 0 0 1 .513-.934h3.282a.64.64 0 0 1 .517.29l5.148 7.4 5.148-7.4a.64.64 0 0 1 .515-.29h3.314a.6.6 0 0 1 .517.934l-7.434 10.715v10.266a.633.633 0 0 1-.612.611h-2.96a.61.61 0 0 1-.611-.611ZM276.541 3.21a6.25 6.25 0 0 0-2.365-2.351 6.66 6.66 0 0 0-6.541 0 6.24 6.24 0 0 0-2.37 2.351 6.54 6.54 0 0 0-.023 6.427 6.33 6.33 0 0 0 2.347 2.376 6.6 6.6 0 0 0 6.647-.008 6.3 6.3 0 0 0 2.337-2.386 6.53 6.53 0 0 0-.032-6.409m-.367 3.226a5.25 5.25 0 0 1-.7 2.653 5.16 5.16 0 0 1-1.92 1.918 5.35 5.35 0 0 1-5.286.013 5.15 5.15 0 0 1-1.925-1.92 5.33 5.33 0 0 1 0-5.308 5.1 5.1 0 0 1 1.929-1.909 5.4 5.4 0 0 1 5.29.008 5.1 5.1 0 0 1 1.92 1.905 5.2 5.2 0 0 1 .692 2.64"></path>
-          <path d="M273.341 6.217a2 2 0 0 0 .314-1.157 1.82 1.82 0 0 0-.68-1.513 3.06 3.06 0 0 0-1.932-.535h-2.625V9.79h1.455V7.309h1.161l1.325 2.481h1.563v-.065l-1.529-2.77a2.1 2.1 0 0 0 .948-.738M271.9 5.91a1.24 1.24 0 0 1-.85.267h-1.175V4.143h1.17a1.22 1.22 0 0 1 .872.275 1 1 0 0 1 .284.754.94.94 0 0 1-.301.738"></path>
-        </svg>
-      ),
-      link: '/customers/exprealty',
-      avatar: (
-        <Image
-          draggable={false}
-          src="/images/blog/avatars/seth-siegler.jpg"
-          alt="Seth Siegler"
-          className="object-cover"
-          width={32}
-          height={32}
-        />
-      ),
+      text: 'Give a prototype a real Postgres project, then inspect its data and access settings in Studio.',
+      author: 'Openstead Inc.',
+      role: 'Product guide',
+      link: '/support',
     },
     aiBuilderEcosystem: {
       id: 'ai-builder-ecosystem',
       heading: (
         <>
-          Your AI Tools <span className="text-foreground">Already Choose Supabase</span>
+          Build with your tools and <span className="text-foreground">Openstead</span>
         </>
       ),
       subheading:
-        'Every major AI builder integrates with Supabase by default. One backend, infinite possibilities:',
+        'Use your preferred builder for the interface, then connect your app to a Postgres project:',
       builders: [
         {
           name: 'Lovable & Bolt',
@@ -217,26 +193,26 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why Enterprises Choose Supabase for{' '}
+          Why Enterprises Choose Openstead for{' '}
           <span className="text-foreground">AI Development</span>
         </>
       ),
       subheading:
-        'You want to validate your ideas quickly without having to build a complete backend infrastructure from scratch. At the same time, you want to be able to use the Postgres database you’re familiar with and connect to resources in your organization. Supabase is the complete Postgres developer platform of choice for innovations teams everywhere.',
+        'You want to validate your ideas quickly without having to build a complete backend infrastructure from scratch. At the same time, you want to be able to use the Postgres database you’re familiar with and connect to resources in your organization. Openstead is the complete Postgres developer platform of choice for innovations teams everywhere.',
       features: [
         {
           id: 'easy-to-use',
           icon: Timer,
           heading: 'Launch ideas faster',
           subheading:
-            'Empower your citizen developers to build functional prototypes in days, not months. Supabase provides a complete backend with auto-generated APIs, removing the dependency on internal engineering resources.',
+            'Empower your citizen developers to build functional prototypes in days, not months. Openstead provides a complete backend with auto-generated APIs, removing the dependency on internal engineering resources.',
         },
         {
           id: 'development-platform',
           icon: CubeIcon,
           heading: 'Integrate with your enterprise stack',
           subheading:
-            'Build on a platform designed for enterprise security and integration. Supabase is "just Postgres," offering SOC 2 and HIPAA compliance, while partner integrations ensure new projects connect seamlessly to your existing systems.',
+            'Build on a platform designed for enterprise security and integration. Openstead is "just Postgres," offering project access controls, while partner integrations ensure new projects connect seamlessly to your existing systems.',
         },
         {
           id: 'scalable-and-dependable',
@@ -263,7 +239,7 @@ const data: () => {
           ),
           heading: 'Scale with confidence',
           subheading:
-            'Go from prototype to production on a single platform. Applications built on Supabase are ready to handle enterprise-level workloads, with features like read replicas and high-availability architecture ensuring performance and reliability as you scale.',
+            'Go from prototype to production on a single platform. Applications built on Openstead are ready to handle enterprise-level workloads, with features like Postgres and a project dashboard ensuring performance and reliability as you scale.',
         },
       ],
     },
@@ -304,11 +280,11 @@ const data: () => {
       id: 'postgres-platform',
       title: (
         <>
-          Supabase helps you <span className="text-foreground">build</span>
+          Openstead helps you <span className="text-foreground">build</span>
         </>
       ),
       subheading:
-        'Supabase includes everything you need to create the perfect app for your brand, business, or just for fun.',
+        'Openstead includes everything you need to create the perfect app for your brand, business, or just for fun.',
       features: [
         {
           id: 'database',
@@ -416,12 +392,12 @@ const data: () => {
         },
         {
           id: 'realtime',
-          title: 'Realtime',
+          title: 'Postgres data',
           icon: MainProducts[PRODUCT_SHORTNAMES.REALTIME].icon,
           subheading: (
             <>
-              Postgres replication enables{' '}
-              <span className="text-foreground">live sync functionality</span> for collaborative
+              Postgres supports{' '}
+              <span className="text-foreground">application data workflows</span> for collaborative
               applications.
             </>
           ),
@@ -462,12 +438,11 @@ const data: () => {
         },
         {
           id: 'edge-functions',
-          title: 'Edge Functions',
+          title: 'Project workflows',
           icon: MainProducts[PRODUCT_SHORTNAMES.FUNCTIONS].icon,
           subheading: (
             <>
-              Serverless functions <span className="text-foreground">powered by Deno</span>,
-              deployed globally for low-latency execution.
+              Use Studio to <span className="text-foreground">review your project</span> as you build.
             </>
           ),
           className: 'border-l-0! sm:border-l! lg:border-l-0!',
@@ -543,7 +518,7 @@ const data: () => {
             <>
               Your AI editor understands your entire database schema.{' '}
               <span className="text-foreground">
-                Claude and Cursor can manage migrations, write Edge Functions, and implement RLS
+                Use your preferred AI editor to plan schema changes and review SQL
                 policies
               </span>
               —no context switching.
@@ -571,7 +546,7 @@ const data: () => {
             <>
               AI builders need endpoints immediately.{' '}
               <span className="text-foreground">
-                Every table gets REST and GraphQL APIs automatically
+                Work with your Postgres tables through SQL and Studio
               </span>
               . Your prompts become production APIs.
             </>
@@ -651,15 +626,15 @@ const data: () => {
         </>
       ),
       subheading:
-        "Supabase ensures optimal database performance at any scale, so you can focus on innovating and growing without worrying about infrastructure limitations — whether you're handling high-traffic applications, complex queries, or massive data volumes.",
+        "Build on Postgres and inspect your schema, data, and project settings in Studio.",
       highlights: [
         {
-          heading: companyStats.databasesManaged.label,
-          subheading: companyStats.databasesManaged.text,
+          heading: 'Postgres',
+          subheading: 'Query your data with SQL',
         },
         {
-          heading: companyStats.databasesLaunchedDaily.label,
-          subheading: companyStats.databasesLaunchedDaily.text,
+          heading: 'Studio',
+          subheading: 'Manage your project in one place',
         },
       ],
     },
@@ -684,7 +659,7 @@ const data: () => {
           description: (
             <>
               Scale compute and storage independently, including support for{' '}
-              <span className="text-foreground">read replicas</span>.
+              <span className="text-foreground">project settings</span>.
             </>
           ),
           icon: 'M14.2847 11.1404V7.8447C14.2847 5.36078 12.2711 3.34717 9.7872 3.34717H7.84476C5.36084 3.34717 3.34723 5.36078 3.34723 7.8447V9.78714C3.34723 12.2711 5.36084 14.2847 7.84476 14.2847H11.1253M8.63752 8.65306L18.4524 18.468M19.1282 14.068V16.5986C19.1282 17.8405 18.1214 18.8474 16.8794 18.8474H14.2847M15.6573 22.0972H17.5997C20.0836 22.0972 22.0972 20.0836 22.0972 17.5996V15.6572C22.0972 13.1733 20.0836 11.1597 17.5997 11.1597H15.6573C13.1733 11.1597 11.1597 13.1733 11.1597 15.6572V17.5996C11.1597 20.0836 13.1733 22.0972 15.6573 22.0972Z',
@@ -694,8 +669,8 @@ const data: () => {
           title: 'Multi-region Options',
           description: (
             <>
-              Deploy in your chosen region with optional read replicas in other regions for{' '}
-              <span className="text-foreground">global availability</span>.
+              Deploy in your chosen region with project settings for your deployment for{' '}
+              <span className="text-foreground">project visibility</span>.
             </>
           ),
           icon: 'M8.48462 3.05339C6.79298 3.58819 5.33457 4.64831 4.30037 6.0436C3.4029 7.25444 2.82613 8.71636 2.69516 10.306H6.77142C6.83771 8.01994 7.22916 5.93809 7.84745 4.36313C8.03485 3.88578 8.24723 3.44433 8.48462 3.05339ZM10.9999 1.27832C7.79633 1.27832 4.95467 2.82842 3.18457 5.21656C1.98658 6.83284 1.2778 8.83471 1.2778 11.0001C1.2778 13.1781 1.99476 15.1906 3.20527 16.8117C4.97675 19.1842 7.80877 20.7225 10.9999 20.7225C14.191 20.7225 17.023 19.1841 18.7944 16.8117C20.005 15.1906 20.722 13.1781 20.722 11.0001C20.722 8.83471 20.0132 6.83284 18.8152 5.21656L18.7944 5.18864C17.0229 2.81635 14.1909 1.27832 10.9999 1.27832ZM10.9999 2.66721C10.768 2.66721 10.4732 2.78413 10.1294 3.15462C9.78466 3.52602 9.44227 4.10142 9.14028 4.87067C8.596 6.2571 8.22699 8.16013 8.16092 10.306H13.8389C13.7728 8.16013 13.4038 6.2571 12.8595 4.87067C12.5575 4.10142 12.2151 3.52602 11.8704 3.15462C11.5265 2.78413 11.2318 2.66721 10.9999 2.66721ZM15.2284 10.306C15.1621 8.01994 14.7706 5.93809 14.1523 4.36313C13.9649 3.88578 13.7525 3.44433 13.5152 3.05339C15.1971 3.58512 16.6485 4.63618 17.6816 6.01966L17.6994 6.0436C18.5969 7.25443 19.1737 8.71636 19.3046 10.306H15.2284ZM13.8389 11.6949H8.16092C8.22699 13.8407 8.596 15.7437 9.14028 17.1301C9.44227 17.8994 9.78466 18.4748 10.1294 18.8462C10.4732 19.2167 10.768 19.3336 10.9999 19.3336C11.2318 19.3336 11.5265 19.2167 11.8704 18.8462C12.2151 18.4748 12.5575 17.8994 12.8595 17.1301C13.4038 15.7437 13.7728 13.8407 13.8389 11.6949ZM13.5152 18.9473C13.7526 18.5564 13.965 18.115 14.1523 17.6377C14.7706 16.0627 15.1621 13.9809 15.2284 11.6949H19.3046C19.1727 13.2947 18.5892 14.7653 17.6816 15.9807C16.6485 17.3643 15.1971 18.4155 13.5152 18.9473ZM8.48458 18.9474C8.24721 18.5564 8.03484 18.115 7.84745 17.6377C7.22916 16.0627 6.83771 13.9809 6.77142 11.6949H2.6952C2.82712 13.2947 3.41061 14.7653 4.31815 15.9808C5.35126 17.3644 6.80264 18.4156 8.48458 18.9474Z',
@@ -749,7 +724,7 @@ const data: () => {
         {
           title: 'Prototype Today',
           type: 'Self-Serve',
-          description: 'Start free with any AI builder + Supabase',
+          description: 'Start free with any AI builder + Openstead',
           cta: {
             label: 'Create Your First App in 5 Minutes',
             href: DASHBOARD_SIGN_UP_URL,
@@ -780,15 +755,15 @@ const data: () => {
       label: 'Security',
       heading: 'Trusted for medical records, missions to the moon, and everything in between',
       subheading:
-        "Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
+        "Keep your data secure with project access controls. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
       features: [
         {
           icon: ShieldCheck,
-          heading: 'SOC 2 Type II certified',
+          heading: 'Access controls',
         },
         {
           icon: HeartPulse,
-          heading: 'HIPAA compliance',
+          heading: 'Project permissions',
         },
         {
           icon: ShieldAlert,
@@ -840,7 +815,7 @@ const data: () => {
       features: [
         {
           icon: Globe2,
-          heading: 'Global Support, 24/7',
+          heading: 'Project support',
           subheading:
             'Our team has 100% global coverage. No matter where you are, we’re always available to resolve issues and keep your operations running smoothly.',
         },
@@ -854,7 +829,7 @@ const data: () => {
           icon: ArrowLeftRight,
           heading: 'Migration & Success Support',
           subheading:
-            'Our team ensures a smooth transition to Supabase while guiding you with best practices for scaling. We’re dedicated to your long-term success, every step of the way.',
+            'Our team ensures a smooth transition to Openstead while guiding you with best practices for scaling. We’re dedicated to your long-term success, every step of the way.',
         },
       ],
     },
@@ -868,13 +843,13 @@ const data: () => {
         </>
       ),
       description:
-        'Supabase integrates with a vibrant partner ecosystem, allowing your innovation teams to assemble a best-in-class solution.',
+        'Openstead integrates with a vibrant partner ecosystem, allowing your innovation teams to assemble a best-in-class solution.',
       features: [
         {
           icon: Sparkles,
           heading: 'Turn prototypes into products with AI builders',
           subheading:
-            'Turn visual prototypes into secure, production ready applications, by connecting front-end tools like Lovable and Bolt to a real Supabase, open-source Postgres backend.',
+            'Turn visual prototypes into secure, production ready applications, by connecting front-end tools like Lovable and Bolt to a real Openstead, open-source Postgres backend.',
         },
         {
           icon: Lightbulb,
@@ -886,7 +861,7 @@ const data: () => {
           icon: ArrowLeftRight,
           heading: 'Connect securely to your existing enterprise data',
           subheading:
-            "Ensure prototypes don't live in siloes. Foreign Data Wrappers link Supabase to your data sources, allowing teams to build securely with live data, ensuring integration down the line.",
+            "Ensure prototypes don't live in siloes. Foreign Data Wrappers link Openstead to your data sources, allowing teams to build securely with live data, ensuring integration down the line.",
         },
       ],
     },
@@ -900,11 +875,11 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>{' '}
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>{' '}
           <Sparkles size={24} className="inline text-foreground" />
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -913,155 +888,43 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          description:
-            '## Overview of implementing Supabase Auth SSR\n1. Install @supabase/supabase-js and...',
-          code: `1. Install @supabase/supabase-js and @supabase/ssr packages.
-2. Set up environment variables.
-3. Write two utility functions with \u0060createClient\u0060 functions to create a browser client and a server client.
-4. Hook up middleware to refresh auth tokens
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'edge-functions',
-          title: 'Writing Supabase Edge Functions',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `1. Try to use Web APIs and Deno’s core APIs instead of external dependencies (eg: use fetch instead of Axios, use WebSockets API instead of node-ws)
-2. If you are reusing utility methods between Edge Functions, add them to 'supabase/functions/_shared' and import using a relative path. Do NOT have cross dependencies between Edge Functions.
-3. Do NOT use bare specifiers when importing dependecnies. If you need to use an external dependency, make sure it's prefixed with either 'npm:' or 'jsr:'. For example, '@supabase/supabase-js' should be written as 'npm:@supabase/supabase-js'.
-4. For external imports, always define a version. For example, 'npm:@express' should be written as 'npm:express@4.18.2'.
-5. For external dependencies, importing via 'npm:' and 'jsr:' is preferred. Minimize the use of imports from @'deno.land/x' , 'esm.sh' and @'unpkg.com' . If you have a package from one of those CDNs, you can replace the CDN hostname with 'npm:' specifier.
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/edge-functions',
-        },
-        {
-          id: 'declarative-db-schema',
-          title: 'Declarative Database Schema',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `Mandatory Instructions for Supabase Declarative Schema Management
-## 1. **Exclusive Use of Declarative Schema**
--**All database schema modifications must be defined within '.sql' files located in the 'supabase/schemas/' directory.`,
-          language: 'markdown',
-          docsUrl:
-            'https://supabase.com/docs/guides/ai-tools/ai-prompts/declarative-database-schema',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate a policy with the constraints given by the user. You should first retrieve schema information to write policies for, usually the 'public' schema.
-The output should use the following instructions:
-
-- The generated SQL must be valid SQL.`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
-      ],
+        { id: 'plan-schema', title: 'Plan a Postgres schema', code: 'Design a small Postgres schema for my app. Include keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'review-sql', title: 'Review a SQL query', code: 'Review this SQL query for correctness and explain its performance tradeoffs.', language: 'markdown' },
+        { id: 'plan-access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug-database', title: 'Debug a database error', code: 'Explain this Postgres error, its likely cause, and a safe way to test a fix.', language: 'markdown' },
+      ]
     },
     mcp: {
       id: 'mcp',
       heading: (
         <div className="text-foreground-lighter">
-          Supabase MCP server works seamlessly with{' '}
+          Openstead MCP server works seamlessly with{' '}
           <span className="text-foreground">your favorite AI code editor</span>
         </div>
       ),
       ctaLabel: 'Connect your AI tools',
-      documentationLink: '/docs/guides/getting-started/mcp',
+      documentationLink: 'https://github.com/opensteadhq/studio-mcp/tree/main/openstead',
       frameworks: editors,
       apiExamples: [
         {
           lang: 'json',
-          title: 'macOS',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "cmd",
-    "args": [
-      "/c",
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows (WSL)',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "wsl",
-    "args": [
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Linux',
+          title: 'Cursor',
           code: `{
   "mcpServers": {
-    "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--read-only",
-        "--project-ref=<project-ref>"
-      ],
-      "env": {
-        "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-      }
+    "openstead": {
+      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
 }`,
         },
-      ],
+        {
+          lang: 'bash',
+          title: 'Codex',
+          code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
+codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+        },
+      ]
     },
   }
 }

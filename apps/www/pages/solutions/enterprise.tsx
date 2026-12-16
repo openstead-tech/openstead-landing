@@ -25,7 +25,7 @@ const Enterprise: NextPage = () => (
       openGraph={{
         title: content.metadata.metaTitle,
         description: content.metadata.metaDescription,
-        url: `https://supabase.com/enterprise`,
+        url: `https://openstead.tech/solutions/enterprise`,
         images: [
           {
             url: `/images/enterprise/enterprise-og.png`,
@@ -43,7 +43,7 @@ const Enterprise: NextPage = () => (
         footerPosition="left"
       />
       <EnterpriseUseCases {...content['use-cases']} />
-      <EnterprisePerformance {...content.performance} />
+      <EnterprisePerformance {...content.performance} showGrowthChart={false} />
       <EnterpriseSecurity {...content.security} />
       <EnterpriseSupport {...content.support} />
       <EnterpriseQuote {...content.quote} />

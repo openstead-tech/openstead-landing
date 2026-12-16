@@ -27,7 +27,7 @@ const Agencies: NextPage = () => (
       openGraph={{
         title: content.metadata.metaTitle,
         description: content.metadata.metaDescription,
-        url: 'https://supabase.com/solutions/agencies',
+        url: 'https://openstead.tech/solutions/agencies',
       }}
     />
     <Layout className="overflow-visible">
@@ -41,7 +41,7 @@ const Agencies: NextPage = () => (
       <FeaturesSection {...content.why} />
       <PlatformSection {...content.platform} />
       <DXSection {...content.developerExperience} />
-      <ResultsSection {...content.resultsSection} />
+      <ResultsSection {...content.resultsSection} showGrowthChart={false} />
       <SecuritySection {...content.securitySection} />
       <FeaturesSection {...content.partnerships} />
       <PlatformStarterSection {...content.platformStarterSection} />

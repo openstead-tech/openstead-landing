@@ -10,7 +10,7 @@ import getContent from 'data/solutions/startups'
 
 import { Solutions } from 'data/Solutions'
 
-const WhySupabase = dynamic(() => import('components/Solutions/FeaturesSection'))
+const WhyOpenstead = dynamic(() => import('components/Solutions/FeaturesSection'))
 const PlatformSection = dynamic(() => import('components/Solutions/PlatformSection'))
 const PlatformStarterSection = dynamic(() => import('components/Solutions/TwoColumnsSection'))
 const DXSection = dynamic(() => import('components/Solutions/DeveloperExperienceSection'))
@@ -31,7 +31,7 @@ const BeginnersPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://supabase.com/solutions/startups`,
+          url: `https://openstead.tech/solutions/startups`,
         }}
       />
       <Layout className="overflow-visible">
@@ -41,7 +41,7 @@ const BeginnersPage: NextPage = () => {
           className="[&_h1]:2xl:text-5xl! bg-default border-0 lg:pb-8 [&_.ph-footer]:mt-0 [&_.ph-footer]:lg:mt-16 [&_.ph-footer]:xl:mt-32"
           sectionContainerClassName="lg:gap-4"
         />
-        <WhySupabase {...content.why} />
+        <WhyOpenstead {...content.why} />
         <PlatformSection {...content.platform} />
         <DXSection
           id={content.developerExperience.id}
@@ -55,6 +55,7 @@ const BeginnersPage: NextPage = () => {
           heading={content.resultsSection.heading}
           subheading={content.resultsSection.subheading}
           highlights={content.resultsSection.highlights}
+          showGrowthChart={false}
         />
         <FeatureGrid id={content.featureGrid.id} features={content.featureGrid.features} />
         <Security
@@ -69,15 +70,15 @@ const BeginnersPage: NextPage = () => {
           id="quote"
           className="pb-8! md:pb-12! [&_q]:max-w-2xl"
           quote={{
-            text: 'Supabase enabled us to focus on building the best email infrastructure for developers — without worrying about backend complexity. Their authentication, database, and support have been game-changers for our rapid growth.',
-            author: 'Zeno Rocha',
-            role: 'CEO at Resend',
-            link: '/customers/resend',
+            text: 'Create a Postgres project in Openstead Studio and keep your schema, data, and access settings together.',
+            author: 'Openstead Inc.',
+            role: 'Product guide',
+            link: '/support',
             logo: (
               <Image
                 draggable={false}
-                src="/images/blog/avatars/zeno-rocha.png"
-                alt="Zeno Rocha, CEO at Resend"
+                src="/brand-assets/openstead-mark.svg"
+                alt="Openstead mark"
                 className="w-10 h-10 rounded-full overflow-hidden object-cover"
                 width={28}
                 height={28}

@@ -21,7 +21,6 @@ import dynamic from 'next/dynamic'
 import { PRODUCT_SHORTNAMES } from 'shared-data/products'
 import { Image } from 'ui-patterns/Image'
 
-import { companyStats } from '../company-stats'
 import MainProducts from '../MainProducts'
 import {
   FrameworkLink,
@@ -63,12 +62,12 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Supabase is for Startups',
+      metaTitle: 'Openstead is for Startups',
       metaDescription: 'Build fast. Scale easily. Trust your stack.',
     },
     heroSection: {
       id: 'hero',
-      title: 'Supabase is for Startups',
+      title: 'Openstead is for Startups',
       h1: (
         <>
           <span className="block text-foreground">Build fast. Scale easily.</span>
@@ -77,7 +76,7 @@ const data: () => {
       ),
       subheader: [
         <>
-          The Postgres development platform. Supabase is the powerful, scalable backend that lets
+          The Postgres development platform. Openstead is the powerful, scalable backend that lets
           you focus on building a great, differentiated product instead of being stuck building
           infrastructure.
         </>,
@@ -85,7 +84,7 @@ const data: () => {
       image: undefined,
       ctas: [
         {
-          label: 'Get started with Supabase',
+          label: 'Get started with Openstead',
           href: DASHBOARD_SIGN_UP_URL,
           type: 'primary' as any,
           onClick: () =>
@@ -101,11 +100,11 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why <span className="text-foreground">startups</span> choose Supabase
+          Why <span className="text-foreground">startups</span> choose Openstead
         </>
       ),
       subheading:
-        'Speed wins. Supabase helps you move faster by providing a full-featured, scalable backend based on Postgres.',
+        'Speed wins. Openstead helps you move faster by providing a full-featured, scalable backend based on Postgres.',
       features: [
         {
           id: 'build-in-a-weekend',
@@ -119,7 +118,7 @@ const data: () => {
           icon: CubeIcon,
           heading: 'A complete development platform',
           subheading:
-            'All-in-one suite with auth, storage, edge functions, real-time, and vector search. Use one or all.',
+            'Start with Postgres and use Studio to inspect your schema, data, and project settings.',
         },
         {
           id: 'scalable',
@@ -144,7 +143,7 @@ const data: () => {
               />
             </svg>
           ),
-          heading: 'Scale to millions',
+          heading: 'Grow beyond a prototype',
           subheading:
             'Fair pricing, a complete, powerful Postgres database, and global infrastructure deployment.',
         },
@@ -198,11 +197,11 @@ const data: () => {
       id: 'postgres-platform',
       title: (
         <>
-          Supabase helps you <span className="text-foreground">build</span>
+          Openstead helps you <span className="text-foreground">build</span>
         </>
       ),
       subheading:
-        'Supabase includes everything you need to create the perfect app for your brand, business, or just for fun.',
+        'Openstead includes everything you need to create the perfect app for your brand, business, or just for fun.',
       features: [
         {
           id: 'database',
@@ -320,12 +319,11 @@ const data: () => {
         },
         {
           id: 'edge-functions',
-          title: 'Edge Functions',
+          title: 'Project workflows',
           icon: MainProducts[PRODUCT_SHORTNAMES.FUNCTIONS].icon,
           subheading: (
             <>
-              Serverless functions <span className="text-foreground">powered by Deno</span>,
-              deployed globally for low-latency execution.
+              Use Studio to <span className="text-foreground">review your project</span> as you build.
             </>
           ),
           className: 'border-l-0! sm:border-l! lg:border-l-0!',
@@ -358,12 +356,12 @@ const data: () => {
         },
         {
           id: 'realtime',
-          title: 'Realtime',
+          title: 'Postgres data',
           icon: MainProducts[PRODUCT_SHORTNAMES.REALTIME].icon,
           subheading: (
             <>
-              Postgres replication enables{' '}
-              <span className="text-foreground">live sync functionality</span> for collaborative
+              Postgres supports{' '}
+              <span className="text-foreground">application data workflows</span> for collaborative
               applications.
             </>
           ),
@@ -379,7 +377,7 @@ const data: () => {
       className: '[&_h2]:max-w-sm!',
       title: (
         <>
-          Developers can <span className="text-foreground">build faster</span> with Supabase
+          Developers can <span className="text-foreground">build faster</span> with Openstead
         </>
       ),
       subheading: 'Features that help developers move quickly and focus.',
@@ -390,7 +388,7 @@ const data: () => {
           icon: 'M11.8949 2.39344C12.5051 1.78324 13.4944 1.78324 14.1046 2.39344L22.9106 11.1994C23.5208 11.8096 23.5208 12.7989 22.9106 13.4091L14.1046 22.2151C13.4944 22.8253 12.5051 22.8253 11.8949 22.2151L3.08892 13.4091C2.47872 12.7989 2.47872 11.8096 3.08892 11.1994L11.8949 2.39344Z M16.5408 12.3043C16.5408 14.2597 14.9556 15.8449 13.0002 15.8449C11.0448 15.8449 9.45961 14.2597 9.45961 12.3043C9.45961 10.3489 11.0448 8.76371 13.0002 8.76371C14.9556 8.76371 16.5408 10.3489 16.5408 12.3043Z',
           subheading: (
             <>
-              A single panel that persists across the Supabase Dashboard and maintains{' '}
+              A single panel that persists across the Openstead Dashboard and maintains{' '}
               <span className="text-foreground">context across AI prompts</span>.
             </>
           ),
@@ -437,7 +435,7 @@ const data: () => {
           subheading: (
             <>
               Connect your <span className="text-foreground">favorite AI tools</span> such as Cursor
-              or Claude directly with Supabase.
+              or Claude directly with Openstead.
             </>
           ),
           image: (
@@ -461,7 +459,7 @@ const data: () => {
           subheading: (
             <>
               <span className="text-foreground">Learn SQL when you're ready.</span> In the meantime,
-              Supabase generates automatic APIs to make coding a lot easier.
+              Openstead generates automatic APIs to make coding a lot easier.
             </>
           ),
           image: (
@@ -484,7 +482,7 @@ const data: () => {
           icon: 'M10.2805 18.2121C11.2419 18.6711 12.3325 18.8932 13.4711 18.8084C15.2257 18.6776 16.7596 17.843 17.8169 16.6015M8.21496 8.36469C9.27117 7.14237 10.7928 6.322 12.5311 6.19248C13.7196 6.10392 14.8558 6.34979 15.8474 6.85054M17.8169 16.6015L20.5242 19.3223C22.1857 17.5141 23.1562 15.1497 23.1562 12.5005C23.1562 6.89135 18.6091 2.34424 13 2.34424C10.9595 2.34424 9.16199 2.87659 7.57035 3.91232C8.35717 3.56865 9.22613 3.37801 10.1396 3.37801C12.6236 3.37801 14.7783 4.78762 15.8474 6.85054M17.8169 16.6015V16.6015C16.277 15.059 16.3448 12.5527 16.5387 10.3817C16.5557 10.191 16.5644 9.99794 16.5644 9.80282C16.5644 8.73844 16.3056 7.73451 15.8474 6.85054M13 22.6567C7.39086 22.6567 2.84375 18.1096 2.84375 12.5005C2.84375 9.84123 3.8026 7.48969 5.4753 5.67921L8.21496 8.42354V8.42354C9.76942 9.98064 9.69844 12.5133 9.51947 14.7062C9.50526 14.8803 9.49802 15.0564 9.49802 15.2341C9.49802 18.7705 12.3648 21.6373 15.9012 21.6373C16.8116 21.6373 17.6776 21.4473 18.4618 21.1048C16.8609 22.1588 15.06 22.6567 13 22.6567Z',
           subheading: (
             <>
-              Connect Supabase to{' '}
+              Connect Openstead to{' '}
               <span className="text-foreground">BigQuery, Snowflake, ClickHouse</span>, and external
               APIs for seamless integrations.
             </>
@@ -581,15 +579,15 @@ const data: () => {
         </>
       ),
       subheading:
-        "Supabase ensures optimal database performance at any scale, so you can focus on innovating and growing without worrying about infrastructure limitations — whether you're handling high-traffic applications, complex queries, or massive data volumes.",
+        "Build on Postgres and inspect your schema, data, and project settings in Studio.",
       highlights: [
         {
-          heading: companyStats.databasesManaged.label,
-          subheading: companyStats.databasesManaged.text,
+          heading: 'Postgres',
+          subheading: 'Query your data with SQL',
         },
         {
-          heading: companyStats.databasesLaunchedDaily.label,
-          subheading: companyStats.databasesLaunchedDaily.text,
+          heading: 'Studio',
+          subheading: 'Manage your project in one place',
         },
       ],
     },
@@ -614,7 +612,7 @@ const data: () => {
           description: (
             <>
               Scale compute and storage independently, including support for{' '}
-              <span className="text-foreground">read replicas</span>.
+              <span className="text-foreground">project settings</span>.
             </>
           ),
           icon: 'M14.2847 11.1404V7.8447C14.2847 5.36078 12.2711 3.34717 9.7872 3.34717H7.84476C5.36084 3.34717 3.34723 5.36078 3.34723 7.8447V9.78714C3.34723 12.2711 5.36084 14.2847 7.84476 14.2847H11.1253M8.63752 8.65306L18.4524 18.468M19.1282 14.068V16.5986C19.1282 17.8405 18.1214 18.8474 16.8794 18.8474H14.2847M15.6573 22.0972H17.5997C20.0836 22.0972 22.0972 20.0836 22.0972 17.5996V15.6572C22.0972 13.1733 20.0836 11.1597 17.5997 11.1597H15.6573C13.1733 11.1597 11.1597 13.1733 11.1597 15.6572V17.5996C11.1597 20.0836 13.1733 22.0972 15.6573 22.0972Z',
@@ -624,8 +622,8 @@ const data: () => {
           title: 'Multi-region Options',
           description: (
             <>
-              Deploy in your chosen region with optional read replicas in other regions for{' '}
-              <span className="text-foreground">global availability</span>.
+              Deploy in your chosen region with project settings for your deployment for{' '}
+              <span className="text-foreground">project visibility</span>.
             </>
           ),
           icon: 'M8.48462 3.05339C6.79298 3.58819 5.33457 4.64831 4.30037 6.0436C3.4029 7.25444 2.82613 8.71636 2.69516 10.306H6.77142C6.83771 8.01994 7.22916 5.93809 7.84745 4.36313C8.03485 3.88578 8.24723 3.44433 8.48462 3.05339ZM10.9999 1.27832C7.79633 1.27832 4.95467 2.82842 3.18457 5.21656C1.98658 6.83284 1.2778 8.83471 1.2778 11.0001C1.2778 13.1781 1.99476 15.1906 3.20527 16.8117C4.97675 19.1842 7.80877 20.7225 10.9999 20.7225C14.191 20.7225 17.023 19.1841 18.7944 16.8117C20.005 15.1906 20.722 13.1781 20.722 11.0001C20.722 8.83471 20.0132 6.83284 18.8152 5.21656L18.7944 5.18864C17.0229 2.81635 14.1909 1.27832 10.9999 1.27832ZM10.9999 2.66721C10.768 2.66721 10.4732 2.78413 10.1294 3.15462C9.78466 3.52602 9.44227 4.10142 9.14028 4.87067C8.596 6.2571 8.22699 8.16013 8.16092 10.306H13.8389C13.7728 8.16013 13.4038 6.2571 12.8595 4.87067C12.5575 4.10142 12.2151 3.52602 11.8704 3.15462C11.5265 2.78413 11.2318 2.66721 10.9999 2.66721ZM15.2284 10.306C15.1621 8.01994 14.7706 5.93809 14.1523 4.36313C13.9649 3.88578 13.7525 3.44433 13.5152 3.05339C15.1971 3.58512 16.6485 4.63618 17.6816 6.01966L17.6994 6.0436C18.5969 7.25443 19.1737 8.71636 19.3046 10.306H15.2284ZM13.8389 11.6949H8.16092C8.22699 13.8407 8.596 15.7437 9.14028 17.1301C9.44227 17.8994 9.78466 18.4748 10.1294 18.8462C10.4732 19.2167 10.768 19.3336 10.9999 19.3336C11.2318 19.3336 11.5265 19.2167 11.8704 18.8462C12.2151 18.4748 12.5575 17.8994 12.8595 17.1301C13.4038 15.7437 13.7728 13.8407 13.8389 11.6949ZM13.5152 18.9473C13.7526 18.5564 13.965 18.115 14.1523 17.6377C14.7706 16.0627 15.1621 13.9809 15.2284 11.6949H19.3046C19.1727 13.2947 18.5892 14.7653 17.6816 15.9807C16.6485 17.3643 15.1971 18.4155 13.5152 18.9473ZM8.48458 18.9474C8.24721 18.5564 8.03484 18.115 7.84745 17.6377C7.22916 16.0627 6.83771 13.9809 6.77142 11.6949H2.6952C2.82712 13.2947 3.41061 14.7653 4.31815 15.9808C5.35126 17.3644 6.80264 18.4156 8.48458 18.9474Z',
@@ -672,15 +670,15 @@ const data: () => {
       label: 'Security',
       heading: 'Trusted for medical records, missions to the moon, and everything in between',
       subheading:
-        "Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
+        "Keep your data secure with project access controls. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
       features: [
         {
           icon: ShieldCheck,
-          heading: 'SOC 2 Type II certified',
+          heading: 'Access controls',
         },
         {
           icon: HeartPulse,
-          heading: 'HIPAA compliance',
+          heading: 'Project permissions',
         },
         {
           icon: ShieldAlert,
@@ -730,11 +728,11 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>{' '}
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>{' '}
           <Sparkles size={24} className="inline text-foreground" />
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -743,155 +741,43 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          description:
-            '## Overview of implementing Supabase Auth SSR\n1. Install @supabase/supabase-js and...',
-          code: `1. Install @supabase/supabase-js and @supabase/ssr packages.
-2. Set up environment variables.
-3. Write two utility functions with \u0060createClient\u0060 functions to create a browser client and a server client. 
-4. Hook up middleware to refresh auth tokens
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'edge-functions',
-          title: 'Writing Supabase Edge Functions',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `1. Try to use Web APIs and Deno’s core APIs instead of external dependencies (eg: use fetch instead of Axios, use WebSockets API instead of node-ws)
-2. If you are reusing utility methods between Edge Functions, add them to 'supabase/functions/_shared' and import using a relative path. Do NOT have cross dependencies between Edge Functions.
-3. Do NOT use bare specifiers when importing dependecnies. If you need to use an external dependency, make sure it's prefixed with either 'npm:' or 'jsr:'. For example, '@supabase/supabase-js' should be written as 'npm:@supabase/supabase-js'.
-4. For external imports, always define a version. For example, 'npm:@express' should be written as 'npm:express@4.18.2'.
-5. For external dependencies, importing via 'npm:' and 'jsr:' is preferred. Minimize the use of imports from @'deno.land/x' , 'esm.sh' and @'unpkg.com' . If you have a package from one of those CDNs, you can replace the CDN hostname with 'npm:' specifier.
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/edge-functions',
-        },
-        {
-          id: 'declarative-db-schema',
-          title: 'Declarative Database Schema',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `Mandatory Instructions for Supabase Declarative Schema Management
-## 1. **Exclusive Use of Declarative Schema**
--**All database schema modifications must be defined within '.sql' files located in the 'supabase/schemas/' directory.`,
-          language: 'markdown',
-          docsUrl:
-            'https://supabase.com/docs/guides/ai-tools/ai-prompts/declarative-database-schema',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate a policy with the constraints given by the user. You should first retrieve schema information to write policies for, usually the 'public' schema.
-The output should use the following instructions:
-
-- The generated SQL must be valid SQL.`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
-      ],
+        { id: 'plan-schema', title: 'Plan a Postgres schema', code: 'Design a small Postgres schema for my app. Include keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'review-sql', title: 'Review a SQL query', code: 'Review this SQL query for correctness and explain its performance tradeoffs.', language: 'markdown' },
+        { id: 'plan-access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug-database', title: 'Debug a database error', code: 'Explain this Postgres error, its likely cause, and a safe way to test a fix.', language: 'markdown' },
+      ]
     },
     mcp: {
       id: 'mcp',
       heading: (
         <div className="text-foreground-lighter">
-          Supabase MCP server works seamlessly with{' '}
+          Openstead MCP server works seamlessly with{' '}
           <span className="text-foreground">your favorite AI code editor</span>
         </div>
       ),
       ctaLabel: 'Connect your AI tools',
-      documentationLink: '/docs/guides/getting-started/mcp',
+      documentationLink: 'https://github.com/opensteadhq/studio-mcp/tree/main/openstead',
       frameworks: editors,
       apiExamples: [
         {
           lang: 'json',
-          title: 'macOS',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "cmd",
-    "args": [
-      "/c",
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows (WSL)',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "wsl",
-    "args": [
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Linux',
+          title: 'Cursor',
           code: `{
   "mcpServers": {
-    "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--read-only",
-        "--project-ref=<project-ref>"
-      ],
-      "env": {
-        "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-      }
+    "openstead": {
+      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
 }`,
         },
-      ],
+        {
+          lang: 'bash',
+          title: 'Codex',
+          code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
+codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+        },
+      ]
     },
   }
 }

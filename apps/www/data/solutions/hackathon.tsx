@@ -44,12 +44,12 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Supabase for Hackathons',
+      metaTitle: 'Openstead for Hackathons',
       metaDescription: 'Build something amazing before lunch.',
     },
     heroSection: {
       id: 'hero',
-      title: 'Supabase for Hackathons',
+      title: 'Openstead for Hackathons',
       h1: (
         <>
           <span className="block text-foreground">Build something amazing before lunch.</span>
@@ -57,9 +57,8 @@ const data: () => {
       ),
       subheader: [
         <>
-          In just a few hours, you can turn your idea into a working app. Supabase gives you
-          everything you need: a database, authentication, storage, serverless functions, real-time
-          updates, and more.
+          In just a few hours, you can turn your idea into a working app. Openstead gives you
+          everything you need: a Postgres project and tools to inspect your data as you build.
         </>,
       ],
       image: undefined,
@@ -79,53 +78,42 @@ const data: () => {
     quote: {
       id: 'quote',
       className: '[&_q]:md:max-w-2xl',
-      text: 'We used Supabase at the hackathon because it let us go from idea to MVP in under two days. Then it took only a couple of months to turn that janky MVP into a production-ready application.',
-      author: 'Elijah Muraoka',
-      role: 'CEO and Co-Founder, Soshi',
-      avatar: (
-        <Image
-          draggable={false}
-          src="/images/blog/avatars/elijah-muraoka-soshi.jpg"
-          alt="Elijah Muraoka"
-          className="object-cover"
-          width={32}
-          height={32}
-        />
-      ),
-      link: '/customers/soshi',
-      logo: <SoshiLogo className="w-full" />,
+      text: 'Start with a Postgres project, explore the data in Studio, and keep building your hackathon idea.',
+      author: 'Openstead Inc.',
+      role: 'Product guide',
+      link: '/support',
     },
     why: {
       id: 'why-supabase',
       label: '',
       heading: (
         <>
-          <span className="text-foreground">Win</span> with Supabase
+          <span className="text-foreground">Win</span> with Openstead
         </>
       ),
       subheading:
-        'Supabase is the Postgres developer platform and Firebase alternative that developers everywhere love and trust. Build an instant backend for your application using everything you need to ship a winning app in seconds. Integrate with your favorite AI Builder tools and write code even faster.',
+        'Openstead is the Postgres developer platform and Firebase alternative that developers everywhere love and trust. Build an instant backend for your application using everything you need to ship a winning app in seconds. Integrate with your favorite AI Builder tools and write code even faster.',
       features: [
         {
           id: 'easy-to-use',
           icon: Timer,
           heading: 'Build in a weekend',
           subheading:
-            'Supabase spins up everything you need instantly so you can get to the fun part: building a winning app. Enjoy a fully managed Postgres database with REST and GraphQL APIs out of the box. Connect using your favorite frontend or server-side framework.',
+            'Openstead spins up everything you need instantly so you can get to the fun part: building a winning app. Enjoy a fully managed Postgres database with standard SQL access. Connect using your favorite frontend or server-side framework.',
         },
         {
           id: 'development-platform',
           icon: CubeIcon,
           heading: 'Everything you need to ship a winning app',
           subheading:
-            'Support login from any social or OAuth provider. Build server-side logic using Edge Functions. Build immersive, collaborative experiences using Realtime. Use Amazon S3-compatible Storage to maintain files, images, and videos.',
+            'Start with Postgres, review access in Studio, and connect your application with standard tools.',
         },
         {
           id: 'scalable-and-dependable',
           icon: Sparkles,
           heading: 'Speed and AI-powered innovation',
           subheading:
-            'Supabase is just Postgres, so it&apos;s easy to scale your Hackathon project into a real product. Connect to your favorite AI tools and use built-in Vectors to store embeddings in Postgres. Use Foreign Data Wrappers to connect to BigQuery, Snowflake, S3, Stripe, and more.',
+            'Openstead is just Postgres, so it&apos;s easy to scale your Hackathon project into a real product. Connect to your favorite AI tools and use built-in Vectors to store embeddings in Postgres. Use Foreign Data Wrappers to connect to BigQuery, Snowflake, S3, Stripe, and more.',
         },
       ],
     },
@@ -133,10 +121,10 @@ const data: () => {
       id: 'postgres-platform',
       title: (
         <>
-          Supabase helps you <span className="text-foreground">build</span>
+          Openstead helps you <span className="text-foreground">build</span>
         </>
       ),
-      subheading: 'Supabase includes everything you need to create the winning app.',
+      subheading: 'Openstead includes everything you need to create the winning app.',
       features: [
         {
           id: 'database',
@@ -244,12 +232,12 @@ const data: () => {
         },
         {
           id: 'realtime',
-          title: 'Realtime',
+          title: 'Postgres data',
           icon: MainProducts[PRODUCT_SHORTNAMES.REALTIME].icon,
           subheading: (
             <>
-              Postgres replication enables{' '}
-              <span className="text-foreground">live sync functionality</span> for collaborative
+              Postgres supports{' '}
+              <span className="text-foreground">application data workflows</span> for collaborative
               applications.
             </>
           ),
@@ -290,12 +278,11 @@ const data: () => {
         },
         {
           id: 'edge-functions',
-          title: 'Edge Functions',
+          title: 'Project workflows',
           icon: MainProducts[PRODUCT_SHORTNAMES.FUNCTIONS].icon,
           subheading: (
             <>
-              Serverless functions <span className="text-foreground">powered by Deno</span>,
-              deployed globally for low-latency execution.
+              Use Studio to <span className="text-foreground">review your project</span> as you build.
             </>
           ),
           className: 'border-l-0! sm:border-l! lg:border-l-0!',
@@ -358,7 +345,7 @@ const data: () => {
       className: '[&_h2]:max-w-sm!',
       title: (
         <>
-          <span className="text-foreground">Build faster</span> with Supabase
+          <span className="text-foreground">Build faster</span> with Openstead
         </>
       ),
       subheading: 'Features that help developers move quickly and focus.',
@@ -369,7 +356,7 @@ const data: () => {
           icon: 'M11.8949 2.39344C12.5051 1.78324 13.4944 1.78324 14.1046 2.39344L22.9106 11.1994C23.5208 11.8096 23.5208 12.7989 22.9106 13.4091L14.1046 22.2151C13.4944 22.8253 12.5051 22.8253 11.8949 22.2151L3.08892 13.4091C2.47872 12.7989 2.47872 11.8096 3.08892 11.1994L11.8949 2.39344Z M16.5408 12.3043C16.5408 14.2597 14.9556 15.8449 13.0002 15.8449C11.0448 15.8449 9.45961 14.2597 9.45961 12.3043C9.45961 10.3489 11.0448 8.76371 13.0002 8.76371C14.9556 8.76371 16.5408 10.3489 16.5408 12.3043Z',
           subheading: (
             <>
-              A single panel that persists across the Supabase Dashboard and maintains{' '}
+              A single panel that persists across the Openstead Dashboard and maintains{' '}
               <span className="text-foreground">context across AI prompts</span>.
             </>
           ),
@@ -416,7 +403,7 @@ const data: () => {
           subheading: (
             <>
               Connect your <span className="text-foreground">favorite AI tools</span> such as Cursor
-              or Claude directly with Supabase.
+              or Claude directly with Openstead.
             </>
           ),
           image: (
@@ -440,7 +427,7 @@ const data: () => {
           subheading: (
             <>
               <span className="text-foreground">Learn SQL when you're ready.</span> In the meantime,
-              Supabase generates automatic APIs to make coding a lot easier.
+              Openstead generates automatic APIs to make coding a lot easier.
             </>
           ),
           image: (
@@ -463,7 +450,7 @@ const data: () => {
           icon: 'M10.2805 18.2121C11.2419 18.6711 12.3325 18.8932 13.4711 18.8084C15.2257 18.6776 16.7596 17.843 17.8169 16.6015M8.21496 8.36469C9.27117 7.14237 10.7928 6.322 12.5311 6.19248C13.7196 6.10392 14.8558 6.34979 15.8474 6.85054M17.8169 16.6015L20.5242 19.3223C22.1857 17.5141 23.1562 15.1497 23.1562 12.5005C23.1562 6.89135 18.6091 2.34424 13 2.34424C10.9595 2.34424 9.16199 2.87659 7.57035 3.91232C8.35717 3.56865 9.22613 3.37801 10.1396 3.37801C12.6236 3.37801 14.7783 4.78762 15.8474 6.85054M17.8169 16.6015V16.6015C16.277 15.059 16.3448 12.5527 16.5387 10.3817C16.5557 10.191 16.5644 9.99794 16.5644 9.80282C16.5644 8.73844 16.3056 7.73451 15.8474 6.85054M13 22.6567C7.39086 22.6567 2.84375 18.1096 2.84375 12.5005C2.84375 9.84123 3.8026 7.48969 5.4753 5.67921L8.21496 8.42354V8.42354C9.76942 9.98064 9.69844 12.5133 9.51947 14.7062C9.50526 14.8803 9.49802 15.0564 9.49802 15.2341C9.49802 18.7705 12.3648 21.6373 15.9012 21.6373C16.8116 21.6373 17.6776 21.4473 18.4618 21.1048C16.8609 22.1588 15.06 22.6567 13 22.6567Z',
           subheading: (
             <>
-              Connect Supabase to{' '}
+              Connect Openstead to{' '}
               <span className="text-foreground">BigQuery, Snowflake, ClickHouse</span>, and external
               APIs for seamless integrations.
             </>
@@ -560,11 +547,11 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>{' '}
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>{' '}
           <Sparkles size={24} className="inline text-foreground" />
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -573,155 +560,43 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          description:
-            '## Overview of implementing Supabase Auth SSR\n1. Install @supabase/supabase-js and...',
-          code: `1. Install @supabase/supabase-js and @supabase/ssr packages.
-2. Set up environment variables.
-3. Write two utility functions with \u0060createClient\u0060 functions to create a browser client and a server client. 
-4. Hook up middleware to refresh auth tokens
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'edge-functions',
-          title: 'Writing Supabase Edge Functions',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `1. Try to use Web APIs and Deno’s core APIs instead of external dependencies (eg: use fetch instead of Axios, use WebSockets API instead of node-ws)
-2. If you are reusing utility methods between Edge Functions, add them to 'supabase/functions/_shared' and import using a relative path. Do NOT have cross dependencies between Edge Functions.
-3. Do NOT use bare specifiers when importing dependecnies. If you need to use an external dependency, make sure it's prefixed with either 'npm:' or 'jsr:'. For example, '@supabase/supabase-js' should be written as 'npm:@supabase/supabase-js'.
-4. For external imports, always define a version. For example, 'npm:@express' should be written as 'npm:express@4.18.2'.
-5. For external dependencies, importing via 'npm:' and 'jsr:' is preferred. Minimize the use of imports from @'deno.land/x' , 'esm.sh' and @'unpkg.com' . If you have a package from one of those CDNs, you can replace the CDN hostname with 'npm:' specifier.
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/edge-functions',
-        },
-        {
-          id: 'declarative-db-schema',
-          title: 'Declarative Database Schema',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `Mandatory Instructions for Supabase Declarative Schema Management
-## 1. **Exclusive Use of Declarative Schema**
--**All database schema modifications must be defined within '.sql' files located in the 'supabase/schemas/' directory.`,
-          language: 'markdown',
-          docsUrl:
-            'https://supabase.com/docs/guides/ai-tools/ai-prompts/declarative-database-schema',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate a policy with the constraints given by the user. You should first retrieve schema information to write policies for, usually the 'public' schema.
-The output should use the following instructions:
-
-- The generated SQL must be valid SQL.`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
-      ],
+        { id: 'plan-schema', title: 'Plan a Postgres schema', code: 'Design a small Postgres schema for my app. Include keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'review-sql', title: 'Review a SQL query', code: 'Review this SQL query for correctness and explain its performance tradeoffs.', language: 'markdown' },
+        { id: 'plan-access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug-database', title: 'Debug a database error', code: 'Explain this Postgres error, its likely cause, and a safe way to test a fix.', language: 'markdown' },
+      ]
     },
     mcp: {
       id: 'mcp',
       heading: (
         <div className="text-foreground-lighter">
-          Supabase MCP server works seamlessly with{' '}
+          Openstead MCP server works seamlessly with{' '}
           <span className="text-foreground">your favorite AI code editor</span>
         </div>
       ),
       ctaLabel: 'Connect your AI tools',
-      documentationLink: '/docs/guides/getting-started/mcp',
+      documentationLink: 'https://github.com/opensteadhq/studio-mcp/tree/main/openstead',
       frameworks: editors,
       apiExamples: [
         {
           lang: 'json',
-          title: 'macOS',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "cmd",
-    "args": [
-      "/c",
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows (WSL)',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "wsl",
-    "args": [
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Linux',
+          title: 'Cursor',
           code: `{
   "mcpServers": {
-    "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--read-only",
-        "--project-ref=<project-ref>"
-      ],
-      "env": {
-        "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-      }
+    "openstead": {
+      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
 }`,
         },
-      ],
+        {
+          lang: 'bash',
+          title: 'Codex',
+          code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
+codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+        },
+      ]
     },
   }
 }
