@@ -39,6 +39,11 @@ const IntegrationsImage = () => {
         <div className="w-full aspect-2/1 md:aspect-3/1">
           <ResolvedImage />
         </div>
+        <div className="bg-alternative absolute inset-x-0 bottom-0 flex h-[14%] items-center justify-center">
+          <span className="text-foreground-light font-mono text-xs font-semibold tracking-widest sm:text-sm md:text-base">
+            OPENSTEAD VECTOR
+          </span>
+        </div>
       </m.div>
     </LazyMotion>
   )
