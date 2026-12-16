@@ -22,12 +22,6 @@ const LaunchWeekPrizeSection = dynamic(
 )
 const CTABanner = dynamic(() => import('~/components/CTABanner'))
 
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_MISC_USE_URL ?? 'http://localhost:54321',
-  // ANON KEY
-  process.env.NEXT_PUBLIC_MISC_USE_ANON_KEY!
-)
-
 export default function TicketHome() {
   const { query } = useRouter()
 
@@ -55,7 +49,7 @@ export default function TicketHome() {
   const [ticketState, setTicketState] = useState<TicketState>('ticket')
 
   useEffect(() => {
-    if (!supabase) {
+    if (!supabase && process.env.NEXT_PUBLIC_MISC_USE_URL && process.env.NEXT_PUBLIC_MISC_USE_ANON_KEY) {
       setSupabase(
         createClient(
           process.env.NEXT_PUBLIC_MISC_USE_URL!,

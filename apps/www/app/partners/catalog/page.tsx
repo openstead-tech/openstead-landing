@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 
 import IntegrationsContent from './IntegrationsContent'
 import { canonicalAlternates } from '@/lib/canonical'
@@ -21,10 +22,12 @@ export const metadata: Metadata = {
 
 export default function IntegrationPartnersPage() {
   return (
-    <IntegrationsContent
-      initialPartners={[]}
-      metaTitle={META_TITLE}
-      metaDescription={META_DESCRIPTION}
-    />
+    <Suspense fallback={null}>
+      <IntegrationsContent
+        initialPartners={[]}
+        metaTitle={META_TITLE}
+        metaDescription={META_DESCRIPTION}
+      />
+    </Suspense>
   )
 }

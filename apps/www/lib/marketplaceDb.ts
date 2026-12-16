@@ -439,6 +439,7 @@ export async function listPartners(): Promise<Partner[]> {
   if (isUseMarketplaceDb) {
     return getPartnersFromMarketplace()
   } else {
+    if (!supabase) return []
     const { data } = await supabase
       .from('partners')
       .select('*')
@@ -459,6 +460,7 @@ export async function listPartnerSlugs(): Promise<string[]> {
   if (isUseMarketplaceDb) {
     return getPartnerSlugsFromMarketplace()
   } else {
+    if (!supabase) return []
     const { data } = await supabase
       .from('partners')
       .select('slug')
@@ -477,6 +479,7 @@ export async function searchPartners(search: string): Promise<Partner[] | null> 
   if (isUseMarketplaceDb) {
     return searchPartnersFromMarketplace(search)
   } else {
+    if (!supabase) return []
     const searchTerm = search.trim()
     let query = supabase
       .from('partners')
@@ -509,6 +512,7 @@ export async function getPartner(slug: string): Promise<Partner | null> {
   if (isUseMarketplaceDb) {
     return getPartnerFromMarketplace(slug)
   } else {
+    if (!supabase) return null
     const { data } = await supabase
       .from('partners')
       .select('*')

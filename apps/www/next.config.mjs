@@ -57,6 +57,9 @@ const nextConfig = {
   experimental: {
     // needed to make the octokit packages work in /changelog
     esmExternals: 'loose',
+    // Keep the large MDX/Webpack compilation below Render's Node heap limit.
+    webpackMemoryOptimizations: true,
+    webpackBuildWorker: true,
   },
   /**
    * Exclude huge directories from being traced into serverless functions

@@ -13,13 +13,12 @@ import {
   DropdownMenuTrigger,
 } from 'ui'
 
-import { TwoOptionToggle } from '../../../studio/components/ui/TwoOptionToggle'
+import { TwoOptionToggle } from './TwoOptionToggle'
 
 // Separate Supabase client for survey project
-const externalSupabase = createClient(
-  process.env.NEXT_PUBLIC_SURVEY_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SURVEY_SUPABASE_ANON_KEY!
-)
+const surveyUrl = process.env.NEXT_PUBLIC_SURVEY_SUPABASE_URL
+const surveyKey = process.env.NEXT_PUBLIC_SURVEY_SUPABASE_ANON_KEY
+const externalSupabase = surveyUrl && surveyKey ? createClient(surveyUrl, surveyKey) : null
 
 // Sentinel for “no filter”
 const NO_FILTER = 'unset'
@@ -121,6 +120,7 @@ function useSurveyData(
         let data, fetchError
 
         const functionParamsData = functionParams(activeFilters)
+        if (!externalSupabase) throw new Error('Survey results are unavailable.')
         const { data: functionData, error: functionError } = await externalSupabase.rpc(
           functionName,
           functionParamsData
