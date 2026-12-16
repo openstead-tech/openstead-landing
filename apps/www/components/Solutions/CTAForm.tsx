@@ -7,7 +7,7 @@ import SectionContainer from '@/components/Layouts/SectionContainer'
 
 interface Props {}
 
-const UseCases: FC<Props> = () => {
+const UseCases: FC<Props & { variant?: 'ai-builders' }> = ({ variant }) => {
   return (
     <SectionContainer
       id="talk-to-partnerships-team"
@@ -16,18 +16,19 @@ const UseCases: FC<Props> = () => {
       <div className="md:h-full w-full flex flex-col justify-between gap-4 lg:gap-8">
         <div className="flex flex-col gap-2 md:max-w-md">
           <h2 className="h1 m-0!">
-            Talk to our
-            <br className="hidden md:block" /> Partnerships team
+            {variant === 'ai-builders' ? 'Build with Openstead' : <>Talk to our<br className="hidden md:block" /> Partnerships team</>}
           </h2>
           <p className="md:text-lg text-foreground-lighter">
-            Explore custom pricing and infrastructure options.
+            {variant === 'ai-builders'
+              ? 'Tell us what you are building and what your application needs from its backend.'
+              : 'Explore custom pricing and infrastructure options.'}
           </p>
         </div>
-        <PlatformConnectCallout className="hidden md:flex" />
-        <OAuthConnectCallout className="hidden md:flex" />
+        {variant !== 'ai-builders' && <PlatformConnectCallout className="hidden md:flex" />}
+        {variant !== 'ai-builders' && <OAuthConnectCallout className="hidden md:flex" />}
       </div>
-      <PlatformConnectCallout className="md:hidden" />
-      <OAuthConnectCallout className="md:hidden" />
+      {variant !== 'ai-builders' && <PlatformConnectCallout className="md:hidden" />}
+      {variant !== 'ai-builders' && <OAuthConnectCallout className="md:hidden" />}
       <TalkToPartnershipTeamForm />
     </SectionContainer>
   )
