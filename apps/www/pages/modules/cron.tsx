@@ -10,15 +10,9 @@ import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { PRODUCT_MODULES_NAMES } from 'shared-data/products'
 
-const HighlightCards = dynamic(
-  () => import('~/components/Sections/HighlightCards')
-)
-const CronSQLSection = dynamic(
-  () => import('~/components/Modules/Cron/CronSQLSection')
-)
-const ImageParagraphSection = dynamic(
-  () => import('~/components/Sections/ImageParagraphSection')
-)
+const HighlightCards = dynamic(() => import('~/components/Sections/HighlightCards'))
+const CronSQLSection = dynamic(() => import('~/components/Modules/Cron/CronSQLSection'))
+const ImageParagraphSection = dynamic(() => import('~/components/Sections/ImageParagraphSection'))
 const CTABanner = dynamic(() => import('~/components/CTABanner'))
 
 function CronPage() {
@@ -33,6 +27,11 @@ function CronPage() {
           title: pageData.metaTitle,
           description: pageData.metaDescription,
           url: `https://openstead.tech/modules/cron`,
+          images: [
+            {
+              url: pageData.metaImage,
+            },
+          ],
         }}
       />
       <Head>
@@ -44,10 +43,7 @@ function CronPage() {
         />
       </Head>
       <DefaultLayout className="bg-alternative!" stickyNavbar={false}>
-        <ModulesNav
-          activePage={PRODUCT_MODULES_NAMES.CRON}
-          docsUrl={pageData.docsUrl}
-        />
+        <ModulesNav activePage={PRODUCT_MODULES_NAMES.CRON} docsUrl={pageData.docsUrl} />
         <ProductModulesHeader {...pageData.heroSection} />
         <SectionContainer>{pageData.videoSection.video}</SectionContainer>
         <HighlightCards {...(pageData.highlightsSection as any)} />

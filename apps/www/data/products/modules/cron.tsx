@@ -7,22 +7,22 @@ import BrowserFrame from '@/components/BrowserFrame'
 export default () => ({
   metaTitle: 'Openstead Cron | Schedule Recurring Cron Jobs in Postgres',
   metaDescription:
-    'Openstead Cron is a Postgres Module that uses the pg_cron database extension to manage recurring tasks. Manage jobs with Postgres tooling when the pg_cron extension is enabled.',
-  metaImage: '/brand-assets/openstead-mark-transparent.svg',
+    'Openstead Cron is a Postgres Module that uses the pg_cron database extension to manage recurring tasks. Manage your Cron Jobs using any Postgres tooling.',
+  metaImage: '/images/modules/cron/og.png',
   url: 'https://openstead-studio.onrender.com/organizations',
   docsUrl: 'https://github.com/citusdata/pg_cron',
   heroSection: {
     title: 'Openstead Cron',
-    h1: <>Schedule recurring jobs in Postgres</>,
+    h1: <>Schedule and Recurring Jobs in Postgres</>,
     subheader: (
       <>
-        When pg_cron is enabled on your project, schedule recurring SQL jobs
-        directly in Postgres.
+        Openstead Cron is a Postgres Module that uses the pg_cron database extension to manage
+        recurring Cron Jobs. Manage your Cron Jobs using any Postgres tooling.
       </>
     ),
     icon: PRODUCT_MODULES['cron'].icon[24],
     cta: {
-      label: 'Open Studio',
+      label: 'Schedule your first Job',
       link: 'https://openstead-studio.onrender.com/organizations',
     },
     secondaryCta: {
@@ -53,7 +53,7 @@ export default () => ({
       },
       {
         title: 'Cron Syntax and Natural Language',
-        paragraph: 'Use standard cron expressions to define when jobs run.',
+        paragraph: 'Use familiar cron syntax or natural language to define your job run interval.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -95,8 +95,7 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph:
-          'Track and debug scheduled Jobs with Postgres tables and available project logs.',
+        paragraph: "Track and debug scheduled Jobs with Supabase's observability tools.",
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -123,8 +122,7 @@ export default () => ({
       },
       {
         title: 'Extensible Toolkit',
-        paragraph:
-          'Works with Database Functions, Edge Functions, and HTTP Webhooks.',
+        paragraph: 'Works with Database Functions, Edge Functions, and HTTP Webhooks.',
         svg: (
           <svg
             width="24"
@@ -174,14 +172,11 @@ export default () => ({
         hasFrameButtons={false}
       >
         <div className="video-container border-none! rounded-none!">
-          <div className="flex h-full w-full items-center bg-background px-6 py-8 text-left">
-            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-sm text-foreground-light">
-              <code>{`CREATE EXTENSION IF NOT EXISTS pg_cron;
-
-SELECT cron.schedule('daily-cleanup', '0 2 * * *',
-  $$DELETE FROM events WHERE created_at < now() - interval '30 days'$$);`}</code>
-            </pre>
-          </div>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/miRQPbIJOuQ"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
         </div>
       </BrowserFrame>
     ),
@@ -191,9 +186,9 @@ SELECT cron.schedule('daily-cleanup', '0 2 * * *',
     label: 'SQL',
     heading: <>SQL-Based Approach</>,
     subheading:
-      'Create and manage jobs using SQL. Track changes to your recurring Jobs using Postgres migrations stored in source control.',
+      'Create and manage Jobs using simple SQL commands for ease of use. Track changes to your recurring Jobs using Postgres migrations stored in source control.',
     cta: {
-      label: 'Open Studio',
+      label: 'Start scheduling',
       url: 'https://openstead-studio.onrender.com/organizations',
     },
     reverse: true,
@@ -201,9 +196,9 @@ SELECT cron.schedule('daily-cleanup', '0 2 * * *',
   section2: {
     id: 'UI-Scheduling-Interface',
     label: 'UI',
-    heading: <>Schedule with Postgres</>,
+    heading: <>Intuitive Scheduling Interface</>,
     subheading:
-      'Use SQL to define and inspect schedules when pg_cron is enabled on your project.',
+      'Supabase Cron provides a clean and simple interface, including cron syntax and natural language options, to create Jobs with ease.',
     image: (
       <Image
         src={{
@@ -219,7 +214,7 @@ SELECT cron.schedule('daily-cleanup', '0 2 * * *',
       />
     ),
     cta: {
-      label: 'Open Studio',
+      label: 'Start scheduling',
       url: 'https://openstead-studio.onrender.com/organizations',
     },
     className: 'md:py-0!',
@@ -229,7 +224,7 @@ SELECT cron.schedule('daily-cleanup', '0 2 * * *',
     label: 'Cron Logs',
     heading: <>Job Observability</>,
     subheading:
-      'Inspect job runs and errors through the pg_cron tables available in your database.',
+      'Track and investigate recurring Jobs and their historical runs in the Cron UI and Cron logs.',
     image: (
       <Image
         src={{
@@ -252,7 +247,7 @@ SELECT cron.schedule('daily-cleanup', '0 2 * * *',
     label: 'Extensible',
     heading: <>Designed to Just Work</>,
     subheading:
-      'Openstead Cron is integrated with Postgres and HTTP endpoints. Create jobs that run SQL or call external endpoints through supported extensions.',
+      'Supabase Cron is integrated with the entire Supabase suite of tools. Create Jobs to call Database Functions, Supabase Edge Functions, and even remote webhooks.',
     image: (
       <Image
         src={{

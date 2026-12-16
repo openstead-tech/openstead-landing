@@ -7,43 +7,20 @@ import { useBreakpoint } from 'common'
 import { NextSeo } from 'next-seo'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
-import {
-  PRODUCT_MODULES_NAMES,
-  PRODUCT_MODULES_SHORTNAMES,
-} from 'shared-data/products'
+import { PRODUCT_MODULES_NAMES, PRODUCT_MODULES_SHORTNAMES } from 'shared-data/products'
 
 import { breadcrumbs } from '@/lib/breadcrumbs'
-import {
-  breadcrumbListSchema,
-  serializeJsonLd,
-  softwareApplicationSchema,
-} from '@/lib/json-ld'
+import { breadcrumbListSchema, serializeJsonLd, softwareApplicationSchema } from '@/lib/json-ld'
 
-const ProductModulesHeader = dynamic(
-  () => import('~/components/Sections/ProductModulesHeader')
-)
-const HighlightCards = dynamic(
-  () => import('~/components/Sections/HighlightCards')
-)
-const FeaturesSection = dynamic(
-  () => import('~/components/Sections/FeaturesSection')
-)
-const UseCasesSection = dynamic(
-  () => import('~/components/Sections/UseCasesSection')
-)
-const CenteredTitleImage = dynamic(
-  () => import('~/components/Sections/CenteredTitleImage')
-)
-const CustomerQuotesSection = dynamic(
-  () => import('~/components/Sections/CustomerQuotesSection')
-)
-const TimedTabsSection = dynamic(
-  () => import('~/components/Sections/TimedTabsSection')
-)
+const ProductModulesHeader = dynamic(() => import('~/components/Sections/ProductModulesHeader'))
+const HighlightCards = dynamic(() => import('~/components/Sections/HighlightCards'))
+const FeaturesSection = dynamic(() => import('~/components/Sections/FeaturesSection'))
+const UseCasesSection = dynamic(() => import('~/components/Sections/UseCasesSection'))
+const CenteredTitleImage = dynamic(() => import('~/components/Sections/CenteredTitleImage'))
+const CustomerQuotesSection = dynamic(() => import('~/components/Sections/CustomerQuotesSection'))
+const TimedTabsSection = dynamic(() => import('~/components/Sections/TimedTabsSection'))
 const ProductsCta = dynamic(() => import('~/components/Sections/ProductsCta'))
-const EnterpriseCta = dynamic(
-  () => import('~/components/Sections/EnterpriseCta')
-)
+const EnterpriseCta = dynamic(() => import('~/components/Sections/EnterpriseCta'))
 
 // When updating page content, also update content/md/modules/vector.md
 
@@ -64,6 +41,11 @@ function VectorPage() {
           title: meta_title,
           description: meta_description,
           url: `https://openstead.tech/modules/vector`,
+          images: [
+            {
+              url: meta_image,
+            },
+          ],
         }}
       />
       <Head>
@@ -88,10 +70,7 @@ function VectorPage() {
         />
       </Head>
       <DefaultLayout className="bg-alternative!" stickyNavbar={false}>
-        <ModulesNav
-          activePage={PRODUCT_MODULES_NAMES.VECTOR}
-          docsUrl={pageData.docsUrl}
-        />
+        <ModulesNav activePage={PRODUCT_MODULES_NAMES.VECTOR} docsUrl={pageData.docsUrl} />
         <ProductModulesHeader {...pageData.heroSection} />
         <HighlightCards {...(pageData.highlightsSection as any)} />
         <CenteredTitleImage {...pageData.integrations} />

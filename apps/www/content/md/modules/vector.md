@@ -2,7 +2,7 @@
 
 > Store, index, and query vector embeddings in Postgres with pgvector.
 
-Openstead Vector uses pgvector so you can store vector embeddings alongside your transactional data in the same Postgres database. Powered by the pgvector extension, you can run similarity search using SQL.
+Openstead Vector is an AI toolkit that lets you store vector embeddings alongside your transactional data in the same Postgres database. Powered by the pgvector extension, it eliminates the need for a separate vector database while providing production-grade similarity search.
 
 ## Key Features
 
@@ -11,11 +11,11 @@ Openstead Vector uses pgvector so you can store vector embeddings alongside your
 - **Multiple index types**: IVFFlat and HNSW indexes for fast approximate nearest neighbor search
 - **Distance metrics**: cosine distance, L2 (Euclidean) distance, max inner product
 - **Metadata filtering**: filter similarity queries by any column or JSONB metadata
-- **Postgres clients**: query vectors from any SQL client
+- **Python client (vecs)**: dedicated Python library for managing collections, upserting vectors, and querying
 - **LLM integrations**: works with OpenAI, Hugging Face, Amazon SageMaker, LangChain, and more
-- **Model integrations**: generate embeddings with a model of your choice
-- **Postgres compatible**: query vectors with standard SQL tools
-- **Access control**: use Postgres permissions and Row Level Security
+- **Edge Functions**: generate embeddings using open source models directly in Edge Functions
+- **Self-hostable**: run the full stack on your own infrastructure
+- **SOC2 Type 2 compliant**: enterprise-grade security
 
 ## Common Use Cases
 
@@ -37,12 +37,13 @@ Openstead Vector uses pgvector so you can store vector embeddings alongside your
 ## Technical Details
 
 - Extension: pgvector (open source)
-- Dimensions and index limits: see pgvector documentation
+- Max dimensions: 2,000 (HNSW), 16,000+ (flat)
 - Index types: HNSW (recommended), IVFFlat
-- Scaling: follows your Postgres project configuration
-- Backups: depends on your Postgres project plan
+- Scaling: same compute scaling as your Supabase database (Micro to 16XL)
+- Backups: automatic daily + PITR available
 
 ## Links
 
-- Documentation: https://github.com/pgvector/pgvector
-- Projects: https://openstead-studio.onrender.com/organizations
+- Documentation: https://supabase.com/docs/guides/ai
+- Python client: https://supabase.com/docs/guides/ai/vecs-python-client
+- Dashboard: https://supabase.com/dashboard

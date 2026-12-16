@@ -4,11 +4,10 @@ import { Image } from 'ui-patterns/Image'
 import BrowserFrame from '@/components/BrowserFrame'
 
 export default () => ({
-  metaTitle:
-    'Openstead Queues | Durable Message Queues with Durable Processing',
+  metaTitle: 'Openstead Queues | Durable Message Queues with Guaranteed Delivery',
   metaDescription:
-    'Postgres module that uses the pgmq database extension to manage Message Queues with durable processing.',
-  metaImage: '/brand-assets/openstead-mark-transparent.svg',
+    'Postgres module that uses the pgmq database extension to manage Message Queues with guaranteed delivery.',
+  metaImage: '/images/modules/queues/og.png',
   url: 'https://openstead-studio.onrender.com/organizations',
   docsUrl: 'https://github.com/pgmq/pgmq',
   heroSection: {
@@ -16,13 +15,13 @@ export default () => ({
     h1: <>Create and Manage Message Queues using Postgres</>,
     subheader: (
       <>
-        When pgmq is enabled on your project, create queues and process messages
-        using Postgres SQL.
+        Openstead Queues is a Postgres module that uses the pgmq database extension to manage Message
+        Queues with guaranteed delivery. Manage your Queues using any Postgres tooling.
       </>
     ),
     icon: PRODUCT_MODULES.queues.icon[24],
     cta: {
-      label: 'Open Studio',
+      label: 'Create your first Queue',
       link: 'https://openstead-studio.onrender.com/organizations',
     },
     secondaryCta: {
@@ -63,8 +62,7 @@ export default () => ({
       },
       {
         title: 'Exactly Once Message Delivery',
-        paragraph:
-          'Openstead Queues delivers a message to one consumer within a visibility window.',
+        paragraph: 'Supabase Queues delivers a message exactly once within a visibility window.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -86,8 +84,7 @@ export default () => ({
       },
       {
         title: 'Message Archival',
-        paragraph:
-          'Messages in Queues can be archived instead of deleted for future reference.',
+        paragraph: 'Messages in Queues can be archived instead of deleted for future reference.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -108,7 +105,7 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph: 'Inspect queue depth and messages through pgmq tables.',
+        paragraph: "Track and manage messages in your Queues with Supabase's observability tools.",
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -163,15 +160,11 @@ export default () => ({
         hasFrameButtons={false}
       >
         <div className="video-container border-none! rounded-none!">
-          <div className="flex h-full w-full items-center bg-background px-6 py-8 text-left">
-            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-sm text-foreground-light">
-              <code>{`CREATE EXTENSION IF NOT EXISTS pgmq;
-
-SELECT pgmq.create('subscribers');
-SELECT pgmq.send('subscribers', '{"email":"hello@example.com"}');
-SELECT * FROM pgmq.read('subscribers', 30, 1);`}</code>
-            </pre>
-          </div>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/UEwfaElBnZk"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
         </div>
       </BrowserFrame>
     ),
@@ -180,10 +173,9 @@ SELECT * FROM pgmq.read('subscribers', 30, 1);`}</code>
     id: 'sql',
     label: 'SQL',
     heading: <>Manage via SQL</>,
-    subheading:
-      'Create Queues and manage messages using SQL with any Postgres client.',
+    subheading: 'Create Queues and manage messages using SQL with any Postgres client.',
     cta: {
-      label: 'Open Studio',
+      label: 'Start message queuing',
       url: 'https://openstead-studio.onrender.com/organizations',
     },
     image: (
@@ -206,9 +198,9 @@ SELECT * FROM pgmq.read('subscribers', 30, 1);`}</code>
     label: 'API',
     heading: <>Manage via API</>,
     subheading:
-      'Create queues, send messages, and read them through SQL when pgmq is enabled.',
+      'Create and manage messages either server-side or client-side via PostgREST using any Supabase client library.',
     cta: {
-      label: 'Open Studio',
+      label: 'Start message queuing',
       url: 'https://openstead-studio.onrender.com/organizations',
     },
     reverse: true,
@@ -231,19 +223,18 @@ SELECT * FROM pgmq.read('subscribers', 30, 1);`}</code>
   section3: {
     id: 'ui',
     label: 'UI',
-    heading: <>Inspect Messages</>,
+    heading: <>Manage and Monitor via Dashboard</>,
     subheading:
-      'Create Queues and manage messages with SQL and inspect processing through available database tools.',
+      'Create Queues and manage messages in the Dashboard as well as monitor your Queues and message processing in real-time.',
     cta: {
-      label: 'Open Studio',
+      label: 'Start message queuing',
       url: 'https://openstead-studio.onrender.com/organizations',
     },
     image: (
       <Image
         src={{
           dark: '/images/blog/launch-week-13/day-4-supabase-queues/message-detail.jpg',
-          light:
-            '/images/blog/launch-week-13/day-4-supabase-queues/message-detail-light.jpg',
+          light: '/images/blog/launch-week-13/day-4-supabase-queues/message-detail-light.jpg',
         }}
         alt="Queues via Dashboard UI"
         className="w-full max-w-[490px] aspect-[1/1.14] object-cover bg-cover"

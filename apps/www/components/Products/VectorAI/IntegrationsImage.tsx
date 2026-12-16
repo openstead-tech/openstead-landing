@@ -21,7 +21,7 @@ const IntegrationsImage = () => {
   const ResolvedImage = () => (
     <Image
       src={image}
-      alt="Diagram of machine learning tools that can work with Postgres vectors"
+      alt="Diagram of Machine Learning tools that integrate with Supabase Vector"
       layout="fill"
       objectFit="contain"
       quality={100}
@@ -38,9 +38,6 @@ const IntegrationsImage = () => {
       >
         <div className="w-full aspect-2/1 md:aspect-3/1">
           <ResolvedImage />
-          <div className="absolute inset-x-0 bottom-0 flex h-[16%] items-center justify-center bg-alternative text-sm font-mono tracking-[0.2em] text-foreground-light md:text-lg">
-            OPENSTEAD VECTOR
-          </div>
         </div>
       </m.div>
     </LazyMotion>

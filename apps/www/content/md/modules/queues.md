@@ -1,16 +1,17 @@
 # Openstead Queues
 
-> Durable message queues with visibility-based delivery, powered by Postgres and pgmq.
+> Durable message queues with guaranteed delivery, powered by Postgres and pgmq.
 
-Openstead Queues is a Postgres module that uses the pgmq extension to provide durable message queues with exactly-once delivery within a visibility window. Manage queues using SQL when the pgmq extension is enabled.
+Openstead Queues is a Postgres module that uses the pgmq extension to provide durable message queues with exactly-once delivery within a visibility window. Manage queues using SQL, the Supabase client libraries, or the Dashboard.
 
 ## Key Features
 
 - **Postgres native**: create and manage queues directly within your database
-- **Visibility timeout**: messages are hidden from other consumers during processing
+- **Exactly-once delivery**: messages are delivered exactly once within a configurable visibility window
 - **Message archival**: archive messages instead of deleting them for audit trails and future reference
-- **Real-time monitoring**: track and manage messages with available Postgres tables
-- **SQL management**: create queues and inspect messages with SQL when the extension is enabled
+- **Real-time monitoring**: track and manage messages with built-in observability tools
+- **Multiple access methods**: manage via SQL, PostgREST API (server-side or client-side), or Dashboard
+- **Dashboard management**: create queues, send messages, and monitor processing in real time
 - **100% open source**: built on pgmq, a trusted community-driven extension
 
 ## Common Use Cases
@@ -27,10 +28,10 @@ Openstead Queues is a Postgres module that uses the pgmq extension to provide du
 - Extension: pgmq (open source)
 - Delivery guarantee: exactly-once within visibility window
 - Message format: JSONB payload
-- Access methods: SQL
+- Access methods: SQL, PostgREST API, Supabase client libraries
 - Monitoring: queue depth, message status, processing metrics
 
 ## Links
 
-- Documentation: https://github.com/pgmq/pgmq
-- Projects: https://openstead-studio.onrender.com/organizations
+- Documentation: https://supabase.com/docs/guides/queues
+- Dashboard: https://supabase.com/dashboard/project/_/integrations/queues/overview
