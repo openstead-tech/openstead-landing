@@ -14,14 +14,13 @@ import { Admonition } from 'ui-patterns/Admonition'
 
 const RESIDENCY_BADGE_VARIANTS = {
   'In region': 'success',
-  'Your choice': 'default',
-  Global: 'warning',
+  Separate: 'default',
 } as const
 
 const RegionsPage = () => {
   const router = useRouter()
   const meta_title = 'Regions | Openstead'
-  const meta_description = 'Explore the current Openstead project location.'
+  const meta_description = 'Explore the current Openstead hosted project region in Helsinki, Finland.'
 
   return (
     <>
@@ -45,11 +44,11 @@ const RegionsPage = () => {
             title="Available Regions"
             h1={
               <>
-                Project regions.
-                <br /> See where projects run.
+              One region.
+              <br /> See where projects run.
               </>
             }
-            subheader="Check your project in Openstead Studio for its assigned location."
+            subheader="Hosted project runtimes currently run in Helsinki, Finland. Check your project in Openstead Studio for its assigned location."
             cta={{ label: 'Open Studio', link: 'https://openstead-studio.onrender.com/' }}
             secondaryCta={{ label: 'Security', link: '/security' }}
           />
@@ -62,11 +61,10 @@ const RegionsPage = () => {
         <SectionContainer className="pt-0! flex flex-col gap-8 lg:gap-12">
           <div className="flex flex-col gap-8">
             <SectionHeading
-              title="Project location"
-              description="Location details are shown with each project in Openstead Studio."
+              title="What stays in your region"
+              description="How the current hosted location applies to your project."
             />
             <div className="border-t border-muted">
-              {RESIDENCY_ROWS.length === 0 && <p className="py-4 text-sm text-foreground-light">We will publish verified location and residency details here as they become available.</p>}
               {RESIDENCY_ROWS.map((row) => (
                 <div
                   key={row.component}
@@ -88,7 +86,7 @@ const RegionsPage = () => {
           </div>
 
           <Admonition type="caution" title="Need another location?">
-            <p>Contact support before relying on a particular data residency requirement.</p>
+            <p>Helsinki is the only published hosted project region. Contact support before relying on a particular data residency requirement; dashboard and third-party processing may occur elsewhere.</p>
           </Admonition>
         </SectionContainer>
 
