@@ -1,3 +1,4 @@
+import { OpensteadForeignDataWrappers } from '@/components/Solutions/OpensteadForeignDataWrappers'
 import { CubeIcon } from '@heroicons/react/outline'
 import { useBreakpoint } from 'common'
 import { Check, Sparkles, Timer } from 'lucide-react'
@@ -367,18 +368,7 @@ const data: () => {
             </>
           ),
           image: (
-            <Image
-              draggable={false}
-              src={{
-                dark: '/images/solutions/neon/foreign-data-wrappers-dark.png',
-                light: '/images/solutions/neon/foreign-data-wrappers-light.png',
-              }}
-              alt="Foreign Data Wrappers"
-              containerClassName="md:mb-4"
-              width={100}
-              height={100}
-              quality={100}
-            />
+            <OpensteadForeignDataWrappers />
           ),
         },
         {
