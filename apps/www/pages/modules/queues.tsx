@@ -10,10 +10,18 @@ import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { PRODUCT_MODULES_NAMES } from 'shared-data/products'
 
-const HighlightCards = dynamic(() => import('~/components/Sections/HighlightCards'))
-const QueuesSQLSection = dynamic(() => import('~/components/Modules/Queues/QueuesSQLSection'))
-const QueuesAPISection = dynamic(() => import('~/components/Modules/Queues/QueuesAPISection'))
-const ImageParagraphSection = dynamic(() => import('~/components/Sections/ImageParagraphSection'))
+const HighlightCards = dynamic(
+  () => import('~/components/Sections/HighlightCards')
+)
+const QueuesSQLSection = dynamic(
+  () => import('~/components/Modules/Queues/QueuesSQLSection')
+)
+const QueuesAPISection = dynamic(
+  () => import('~/components/Modules/Queues/QueuesAPISection')
+)
+const ImageParagraphSection = dynamic(
+  () => import('~/components/Sections/ImageParagraphSection')
+)
 const CTABanner = dynamic(() => import('~/components/CTABanner'))
 
 function CronPage() {
@@ -28,11 +36,6 @@ function CronPage() {
           title: pageData.metaTitle,
           description: pageData.metaDescription,
           url: `https://openstead.tech/modules/queues`,
-          images: [
-            {
-              url: pageData.metaImage,
-            },
-          ],
         }}
       />
       <Head>
@@ -44,7 +47,10 @@ function CronPage() {
         />
       </Head>
       <DefaultLayout className="bg-alternative!" stickyNavbar={false}>
-        <ModulesNav activePage={PRODUCT_MODULES_NAMES.QUEUES} docsUrl={pageData.docsUrl} />
+        <ModulesNav
+          activePage={PRODUCT_MODULES_NAMES.QUEUES}
+          docsUrl={pageData.docsUrl}
+        />
         <ProductModulesHeader {...pageData.heroSection} />
         <SectionContainer>{pageData.videoSection.video}</SectionContainer>
         <HighlightCards {...pageData.highlightsSection} />

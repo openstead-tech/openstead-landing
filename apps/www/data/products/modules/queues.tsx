@@ -4,29 +4,30 @@ import { Image } from 'ui-patterns/Image'
 import BrowserFrame from '@/components/BrowserFrame'
 
 export default () => ({
-  metaTitle: 'Supabase Queues | Durable Message Queues with Guaranteed Delivery',
+  metaTitle:
+    'Openstead Queues | Durable Message Queues with Durable Processing',
   metaDescription:
-    'Postgres module that uses the pgmq database extension to manage Message Queues with guaranteed delivery.',
-  metaImage: '/images/modules/queues/og.png',
-  url: 'https://supabase.com/dashboard/project/_/integrations/queues/overview',
-  docsUrl: '/docs/guides/queues',
+    'Postgres module that uses the pgmq database extension to manage Message Queues with durable processing.',
+  metaImage: '/brand-assets/openstead-mark-transparent.svg',
+  url: 'https://openstead-studio.onrender.com/organizations',
+  docsUrl: 'https://github.com/pgmq/pgmq',
   heroSection: {
-    title: 'Supabase Queues',
+    title: 'Openstead Queues',
     h1: <>Create and Manage Message Queues using Postgres</>,
     subheader: (
       <>
-        Supabase Queues is a Postgres module that uses the pgmq database extension to manage Message
-        Queues with guaranteed delivery. Manage your Queues using any Postgres tooling.
+        When pgmq is enabled on your project, create queues and process messages
+        using Postgres SQL.
       </>
     ),
     icon: PRODUCT_MODULES.queues.icon[24],
     cta: {
-      label: 'Create your first Queue',
-      link: 'https://supabase.com/dashboard/project/_/integrations/queues/overview',
+      label: 'Open Studio',
+      link: 'https://openstead-studio.onrender.com/organizations',
     },
     secondaryCta: {
       label: 'Explore documentation',
-      link: '/docs/guides/queues',
+      link: 'https://github.com/pgmq/pgmq',
     },
     className: '[&_h1]:max-w-2xl',
   },
@@ -62,7 +63,8 @@ export default () => ({
       },
       {
         title: 'Exactly Once Message Delivery',
-        paragraph: 'Supabase Queues delivers a message exactly once within a visibility window.',
+        paragraph:
+          'Openstead Queues delivers a message to one consumer within a visibility window.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +86,8 @@ export default () => ({
       },
       {
         title: 'Message Archival',
-        paragraph: 'Messages in Queues can be archived instead of deleted for future reference.',
+        paragraph:
+          'Messages in Queues can be archived instead of deleted for future reference.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +108,7 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph: "Track and manage messages in your Queues with Supabase's observability tools.",
+        paragraph: 'Inspect queue depth and messages through pgmq tables.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -160,11 +163,15 @@ export default () => ({
         hasFrameButtons={false}
       >
         <div className="video-container border-none! rounded-none!">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/UEwfaElBnZk"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <div className="flex h-full w-full items-center bg-background px-6 py-8 text-left">
+            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-sm text-foreground-light">
+              <code>{`CREATE EXTENSION IF NOT EXISTS pgmq;
+
+SELECT pgmq.create('subscribers');
+SELECT pgmq.send('subscribers', '{"email":"hello@example.com"}');
+SELECT * FROM pgmq.read('subscribers', 30, 1);`}</code>
+            </pre>
+          </div>
         </div>
       </BrowserFrame>
     ),
@@ -173,10 +180,11 @@ export default () => ({
     id: 'sql',
     label: 'SQL',
     heading: <>Manage via SQL</>,
-    subheading: 'Create Queues and manage messages using SQL with any Postgres client.',
+    subheading:
+      'Create Queues and manage messages using SQL with any Postgres client.',
     cta: {
-      label: 'Start message queuing',
-      url: 'https://supabase.com/dashboard/project/_/integrations/queues/overview',
+      label: 'Open Studio',
+      url: 'https://openstead-studio.onrender.com/organizations',
     },
     image: (
       <Image
@@ -198,10 +206,10 @@ export default () => ({
     label: 'API',
     heading: <>Manage via API</>,
     subheading:
-      'Create and manage messages either server-side or client-side via PostgREST using any Supabase client library.',
+      'Create queues, send messages, and read them through SQL when pgmq is enabled.',
     cta: {
-      label: 'Start message queuing',
-      url: 'https://supabase.com/dashboard/project/_/integrations/queues/overview',
+      label: 'Open Studio',
+      url: 'https://openstead-studio.onrender.com/organizations',
     },
     reverse: true,
     image: (
@@ -223,18 +231,19 @@ export default () => ({
   section3: {
     id: 'ui',
     label: 'UI',
-    heading: <>Manage and Monitor via Dashboard</>,
+    heading: <>Inspect Messages</>,
     subheading:
-      'Create Queues and manage messages in the Dashboard as well as monitor your Queues and message processing in real-time.',
+      'Create Queues and manage messages with SQL and inspect processing through available database tools.',
     cta: {
-      label: 'Start message queuing',
-      url: 'https://supabase.com/dashboard/project/_/integrations/queues/overview',
+      label: 'Open Studio',
+      url: 'https://openstead-studio.onrender.com/organizations',
     },
     image: (
       <Image
         src={{
           dark: '/images/blog/launch-week-13/day-4-supabase-queues/message-detail.jpg',
-          light: '/images/blog/launch-week-13/day-4-supabase-queues/message-detail-light.jpg',
+          light:
+            '/images/blog/launch-week-13/day-4-supabase-queues/message-detail-light.jpg',
         }}
         alt="Queues via Dashboard UI"
         className="w-full max-w-[490px] aspect-[1/1.14] object-cover bg-cover"

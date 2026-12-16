@@ -5,29 +5,29 @@ import { Image } from 'ui-patterns/Image'
 import BrowserFrame from '@/components/BrowserFrame'
 
 export default () => ({
-  metaTitle: 'Supabase Cron | Schedule Recurring Cron Jobs in Postgres',
+  metaTitle: 'Openstead Cron | Schedule Recurring Cron Jobs in Postgres',
   metaDescription:
-    'Supabase Cron is a Postgres Module that uses the pg_cron database extension to manage recurring tasks. Manage your Cron Jobs using any Postgres tooling.',
-  metaImage: '/images/modules/cron/og.png',
-  url: 'https://supabase.com/dashboard/project/_/integrations/cron/overview',
-  docsUrl: '/docs/guides/cron',
+    'Openstead Cron is a Postgres Module that uses the pg_cron database extension to manage recurring tasks. Manage jobs with Postgres tooling when the pg_cron extension is enabled.',
+  metaImage: '/brand-assets/openstead-mark-transparent.svg',
+  url: 'https://openstead-studio.onrender.com/organizations',
+  docsUrl: 'https://github.com/citusdata/pg_cron',
   heroSection: {
-    title: 'Supabase Cron',
-    h1: <>Schedule and Recurring Jobs in Postgres</>,
+    title: 'Openstead Cron',
+    h1: <>Schedule recurring jobs in Postgres</>,
     subheader: (
       <>
-        Supabase Cron is a Postgres Module that uses the pg_cron database extension to manage
-        recurring Cron Jobs. Manage your Cron Jobs using any Postgres tooling.
+        When pg_cron is enabled on your project, schedule recurring SQL jobs
+        directly in Postgres.
       </>
     ),
     icon: PRODUCT_MODULES['cron'].icon[24],
     cta: {
-      label: 'Schedule your first Job',
-      link: 'https://supabase.com/dashboard/project/_/integrations/cron/overview',
+      label: 'Open Studio',
+      link: 'https://openstead-studio.onrender.com/organizations',
     },
     secondaryCta: {
       label: 'Explore documentation',
-      link: '/docs/guides/cron',
+      link: 'https://github.com/citusdata/pg_cron',
     },
   },
   highlightsSection: {
@@ -53,7 +53,7 @@ export default () => ({
       },
       {
         title: 'Cron Syntax and Natural Language',
-        paragraph: 'Use familiar cron syntax or natural language to define your job run interval.',
+        paragraph: 'Use standard cron expressions to define when jobs run.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,8 @@ export default () => ({
       },
       {
         title: 'Real-Time Monitoring',
-        paragraph: "Track and debug scheduled Jobs with Supabase's observability tools.",
+        paragraph:
+          'Track and debug scheduled Jobs with Postgres tables and available project logs.',
         svg: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -122,7 +123,8 @@ export default () => ({
       },
       {
         title: 'Extensible Toolkit',
-        paragraph: 'Works with Database Functions, Edge Functions, and HTTP Webhooks.',
+        paragraph:
+          'Works with Database Functions, Edge Functions, and HTTP Webhooks.',
         svg: (
           <svg
             width="24"
@@ -172,11 +174,14 @@ export default () => ({
         hasFrameButtons={false}
       >
         <div className="video-container border-none! rounded-none!">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/miRQPbIJOuQ"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <div className="flex h-full w-full items-center bg-background px-6 py-8 text-left">
+            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-sm text-foreground-light">
+              <code>{`CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+SELECT cron.schedule('daily-cleanup', '0 2 * * *',
+  $$DELETE FROM events WHERE created_at < now() - interval '30 days'$$);`}</code>
+            </pre>
+          </div>
         </div>
       </BrowserFrame>
     ),
@@ -186,19 +191,19 @@ export default () => ({
     label: 'SQL',
     heading: <>SQL-Based Approach</>,
     subheading:
-      'Create and manage Jobs using simple SQL commands for ease of use. Track changes to your recurring Jobs using Postgres migrations stored in source control.',
+      'Create and manage jobs using SQL. Track changes to your recurring Jobs using Postgres migrations stored in source control.',
     cta: {
-      label: 'Start scheduling',
-      url: 'https://supabase.com/dashboard/project/_/integrations/cron/overview',
+      label: 'Open Studio',
+      url: 'https://openstead-studio.onrender.com/organizations',
     },
     reverse: true,
   },
   section2: {
     id: 'UI-Scheduling-Interface',
     label: 'UI',
-    heading: <>Intuitive Scheduling Interface</>,
+    heading: <>Schedule with Postgres</>,
     subheading:
-      'Supabase Cron provides a clean and simple interface, including cron syntax and natural language options, to create Jobs with ease.',
+      'Use SQL to define and inspect schedules when pg_cron is enabled on your project.',
     image: (
       <Image
         src={{
@@ -214,8 +219,8 @@ export default () => ({
       />
     ),
     cta: {
-      label: 'Start scheduling',
-      url: 'https://supabase.com/dashboard/project/_/integrations/cron/overview',
+      label: 'Open Studio',
+      url: 'https://openstead-studio.onrender.com/organizations',
     },
     className: 'md:py-0!',
   },
@@ -224,7 +229,7 @@ export default () => ({
     label: 'Cron Logs',
     heading: <>Job Observability</>,
     subheading:
-      'Track and investigate recurring Jobs and their historical runs in the Cron UI and Cron logs.',
+      'Inspect job runs and errors through the pg_cron tables available in your database.',
     image: (
       <Image
         src={{
@@ -247,7 +252,7 @@ export default () => ({
     label: 'Extensible',
     heading: <>Designed to Just Work</>,
     subheading:
-      'Supabase Cron is integrated with the entire Supabase suite of tools. Create Jobs to call Database Functions, Supabase Edge Functions, and even remote webhooks.',
+      'Openstead Cron is integrated with Postgres and HTTP endpoints. Create jobs that run SQL or call external endpoints through supported extensions.',
     image: (
       <Image
         src={{

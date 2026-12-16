@@ -57,8 +57,8 @@ const CustomerQuotesSection = (props: Props) => {
           <div className="h-24 w-full flex items-center justify-center pb-3">
             <div className="relative w-full flex items-center justify-center h-10">
               <Image
-                src={logo}
-                alt={`Supabase + ${customer.customer}`}
+                src={customer.image || logo}
+                alt={customer.customer || 'Openstead module'}
                 layout="fill"
                 objectFit="contain"
                 objectPosition="center"
@@ -66,7 +66,7 @@ const CustomerQuotesSection = (props: Props) => {
             </div>
           </div>
           <div className="border-t pt-4">
-            <blockquote className="text-foreground-light text-base">{customer.quote}</blockquote>
+            <p className="text-foreground-light text-base">{customer.quote}</p>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ const CustomerQuotesSection = (props: Props) => {
           </p>
           {customer.url && (
             <div className="text-primary border-t mt-4 pt-4 cursor-pointer text-sm flex items-center justify-between">
-              <span>Read Customer Story</span>
+              <span>Read more</span>
               <ArrowUpRight />
             </div>
           )}
@@ -93,7 +93,9 @@ const CustomerQuotesSection = (props: Props) => {
         </div>
         <SectionContainer className="py-0!">
           <div className="col-span-12 text-center relative z-10">
-            <h3 className="text-3xl md:text-4xl heading-gradient">{props.title}</h3>
+            <h3 className="text-3xl md:text-4xl heading-gradient">
+              {props.title}
+            </h3>
           </div>
           <div
             ref={ref}
@@ -101,7 +103,11 @@ const CustomerQuotesSection = (props: Props) => {
           >
             {props.customers.map((customer, i: number) => (
               <Link
-                href={`${basePath}${customer.url}`}
+                href={
+                  customer.url?.startsWith('http')
+                    ? customer.url
+                    : `${basePath}${customer.url}`
+                }
                 key={customer.customer}
                 className="h-full flex"
                 target={customer.target ?? '_self'}

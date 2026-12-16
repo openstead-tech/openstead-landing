@@ -5,20 +5,10 @@ import { TextLink } from 'ui-patterns/TextLink'
 import CodeWindow from '@/components/CodeWindow'
 import SectionContainer from '@/components/Layouts/SectionContainer'
 
-const codeSnippet = `const queues = createClient(supabaseUrl, supabaseKey, {
-    db: { schema: "pgmq_public" },
-  }
-);
-
-const send = await queues.rpc("send", {
-  queue_name: "subscribers",
-  message: { "email": "hello@example.com" }
-});
-
-
-const message = await queues.rpc("pop", {
-  queue_name: "subscribers"
-});`
+const codeSnippet = `-- Requires pgmq to be enabled on your Postgres project
+SELECT pgmq.create('subscribers');
+SELECT pgmq.send('subscribers', '{"email":"hello@example.com"}');
+SELECT * FROM pgmq.read('subscribers', 30, 1);`
 
 interface Props {
   id: string
@@ -46,13 +36,18 @@ const QueuesAPISection: FC<Props> = (props) => {
         <h2 className="h2 m-0!">{props.heading}</h2>
         <p className="p text-foreground-lighter!">{props.subheading}</p>
         {props.cta && (
-          <TextLink hasChevron label={props.cta.label} url={props.cta.url} className="mt-2" />
+          <TextLink
+            hasChevron
+            label={props.cta.label}
+            url={props.cta.url}
+            className="mt-2"
+          />
         )}
       </div>
       <div className="w-full grow rounded-lg max-w-lg">
         <CodeWindow
           code={codeSnippet}
-          lang="js"
+          lang="sql"
           className="
               h-full xl:text-lg!
               [&_.synthax-highlighter]:pb-8!
