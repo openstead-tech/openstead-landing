@@ -14,10 +14,10 @@ function ProductsCta(props: Props) {
     <SectionContainer className="overflow-hidden">
       <div className="flex flex-col text-center gap-4 items-center justify-center">
         <h2 className="heading-gradient text-2xl sm:text-3xl xl:text-4xl">
-          Pick your SupaPower(s)
+          Pick your building blocks
         </h2>
         <p className="mx-auto text-foreground-lighter">
-          Supabase products are built to work both in isolation and seamlessly together
+          Openstead products are built to work both in isolation and seamlessly together
           <br className="hidden md:block" /> to ensure the most flexible and scalable developer
           experience.
         </p>
