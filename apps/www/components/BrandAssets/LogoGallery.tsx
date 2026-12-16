@@ -121,6 +121,18 @@ const GROUPS: {
       'The Openstead mark for use in small spaces, such as avatars, app icons, or a row of partner logos.',
     imageClassName: 'h-24 w-auto',
   },
+  {
+    id: 'logo',
+    title: 'Wordmark',
+    description: 'The Openstead icon and name together. Use this when there is room for the full name.',
+    imageClassName: 'h-12 w-auto',
+  },
+  {
+    id: 'one-color',
+    title: 'One-color wordmark',
+    description: 'Use the black or white wordmark when printing in one color or placing it over a photo.',
+    imageClassName: 'h-12 w-auto',
+  },
 ]
 
 const CANVAS_CAPTIONS: Record<Canvas, string> = {
@@ -128,12 +140,12 @@ const CANVAS_CAPTIONS: Record<Canvas, string> = {
   dark: 'Dark',
 }
 
-// the green is the color in the logo files. the grays come from the design system tokens in packages/ui/build/css
+// The brand color values match the supplied Openstead mark.
 const COLORS: BrandColor[] = [
   {
     name: 'Openstead black',
     token: 'brand-default',
-    value: 'hsl(var(--brand-default))',
+    value: '#0D0D0D',
     hex: '#0D0D0D',
     rgb: 'rgb(13 13 13)',
     hsl: 'hsl(0 0% 5%)',
@@ -142,7 +154,7 @@ const COLORS: BrandColor[] = [
   {
     name: 'Dark gray',
     token: 'gray-dark-200',
-    value: 'hsl(var(--colors-gray-dark-200))',
+    value: '#1C1C1C',
     hex: '#1C1C1C',
     rgb: 'rgb(28 28 28)',
     hsl: 'hsl(0 0% 11%)',
@@ -151,7 +163,7 @@ const COLORS: BrandColor[] = [
   {
     name: 'Light gray',
     token: 'gray-light-200',
-    value: 'hsl(var(--colors-gray-light-200))',
+    value: '#F8F8F8',
     hex: '#F8F8F8',
     rgb: 'rgb(248 248 248)',
     hsl: 'hsl(0 0% 97.3%)',
@@ -197,6 +209,7 @@ export const LogoGallery = ({ className }: LogoGalleryProps) => (
               getCopyText={() => fetchText(asset.svg)}
               downloads={[
                 { href: asset.svg, label: '.svg' },
+                { href: asset.png, label: '.png' },
               ]}
               className={cn(
                 'items-center justify-center p-10',

@@ -11,23 +11,33 @@ export interface BrandAsset {
 
 export const BRAND_ASSETS: BrandAsset[] = [
   {
-    id: 'openstead-mark',
-    group: 'icon',
-    name: 'Openstead mark',
-    canvas: 'light',
-    svg: '/brand-assets/openstead-mark.svg',
-    png: '/brand-assets/openstead-mark.svg',
-    pngWidth: 96,
-    pngHeight: 96,
+    id: 'openstead-icon-light', group: 'icon', name: 'Openstead icon for light backgrounds',
+    canvas: 'light', svg: '/brand-assets/openstead-icon-black.svg',
+    png: '/brand-assets/openstead-icon-black.png', pngWidth: 512, pngHeight: 512,
   },
   {
-    id: 'openstead-mark-transparent',
-    group: 'icon',
-    name: 'Openstead transparent mark',
-    canvas: 'light',
-    svg: '/brand-assets/openstead-mark-transparent.svg',
-    png: '/brand-assets/openstead-mark-transparent.svg',
-    pngWidth: 96,
-    pngHeight: 96,
+    id: 'openstead-icon-dark', group: 'icon', name: 'Openstead icon for dark backgrounds',
+    canvas: 'dark', svg: '/brand-assets/openstead-icon-white.svg',
+    png: '/brand-assets/openstead-icon-white.png', pngWidth: 512, pngHeight: 512,
+  },
+  {
+    id: 'openstead-wordmark-light', group: 'logo', name: 'Openstead wordmark for light backgrounds',
+    canvas: 'light', svg: '/brand-assets/openstead-wordmark-black.svg',
+    png: '/brand-assets/openstead-wordmark-black.png', pngWidth: 1856, pngHeight: 320,
+  },
+  {
+    id: 'openstead-wordmark-dark', group: 'logo', name: 'Openstead wordmark for dark backgrounds',
+    canvas: 'dark', svg: '/brand-assets/openstead-wordmark-white.svg',
+    png: '/brand-assets/openstead-wordmark-white.png', pngWidth: 1856, pngHeight: 320,
+  },
+  {
+    id: 'openstead-one-color-light', group: 'one-color', name: 'One-color Openstead wordmark, black',
+    canvas: 'light', svg: '/brand-assets/openstead-wordmark-black.svg',
+    png: '/brand-assets/openstead-wordmark-black.png', pngWidth: 1856, pngHeight: 320,
+  },
+  {
+    id: 'openstead-one-color-dark', group: 'one-color', name: 'One-color Openstead wordmark, white',
+    canvas: 'dark', svg: '/brand-assets/openstead-wordmark-white.svg',
+    png: '/brand-assets/openstead-wordmark-white.png', pngWidth: 1856, pngHeight: 320,
   },
 ]

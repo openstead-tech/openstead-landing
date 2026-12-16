@@ -17,8 +17,8 @@ describe('brand assets catalog', () => {
   it('the markdown digest links every catalog file', () => {
     const markdown = readFileSync(path.join(process.cwd(), 'content/md/brand.md'), 'utf-8')
     for (const asset of BRAND_ASSETS) {
-      expect(markdown).toContain(`(https://supabase.com${asset.svg})`)
-      expect(markdown).toContain(`(https://supabase.com${asset.png})`)
+      expect(markdown).toContain(`(https://openstead.tech${asset.svg})`)
+      expect(markdown).toContain(`(https://openstead.tech${asset.png})`)
     }
   })
 })

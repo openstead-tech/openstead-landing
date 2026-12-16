@@ -14,11 +14,11 @@ const Index = () => {
   const [isPromptCopied, setIsPromptCopied] = useState(false)
   const meta_title = 'Brand Guidelines: Logos and Icons | Openstead'
   const meta_description =
-    'Official Openstead brand assets and usage guidelines.'
+    'Official Openstead logos, colors, and usage guidelines for light and dark backgrounds.'
 
   const handlePromptCopy = () => {
     copyToClipboard(
-      'Use the official Openstead mark from https://openstead.tech/brand. Keep its proportions and colors unchanged.',
+      'Use the official Openstead wordmark or icon from https://openstead.tech/brand. Choose the black file for light backgrounds and the white file for dark backgrounds. Keep its proportions unchanged.',
       () => {
         setIsPromptCopied(true)
         setTimeout(() => setIsPromptCopied(false), 2000)
@@ -51,7 +51,7 @@ const Index = () => {
                 Brand Guidelines
               </h1>
               <p className="m-0 max-w-xl text-balance text-sm text-foreground-lighter">
-                Official Openstead brand assets for light backgrounds{' '}
+                Official Openstead logos and colors, as SVG and PNG files for light and dark backgrounds{' '}
                 <a
                   href="#icon"
                   className="hit-area-2 text-xs text-foreground-light underline underline-offset-4 transition-colors hover:text-foreground"
@@ -62,8 +62,8 @@ const Index = () => {
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-2">
                 <Button asChild size="small">
-                  <a href="/brand-assets/openstead-mark.svg" download>
-                    Download mark
+                  <a href="/brand-assets.zip" download>
+                    Download logo kit
                   </a>
                 </Button>
                 <Button
@@ -100,8 +100,7 @@ const Index = () => {
                 </li>
                 <li>All files have a transparent background.</li>
                 <li>
-                  There is no file with the lettering alone. Every wordmark file includes the
-                  symbol.
+                  Use the icon in small spaces and the wordmark when the name should be visible.
                 </li>
               </ul>
             </section>
@@ -114,8 +113,7 @@ const Index = () => {
             <section className="flex max-w-2xl flex-col gap-2">
               <h2 className="m-0 text-3xl tracking-tight text-foreground">Usage</h2>
               <p className="m-0 text-pretty text-base text-foreground-light">
-                Use the Openstead mark only to refer to Openstead. Do not change the files or the
-                logo colors.
+                Use Openstead logos only to refer to Openstead. Keep the artwork, colors, and proportions unchanged.
               </p>
               <p className="m-0 text-pretty text-base text-foreground-light">
                 Openstead and its mark belong to Openstead Inc.
