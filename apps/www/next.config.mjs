@@ -60,6 +60,8 @@ const nextConfig = {
     // Keep the large MDX/Webpack compilation below Render's Node heap limit.
     webpackMemoryOptimizations: true,
     webpackBuildWorker: true,
+    // Render exposes many CPUs but caps build memory at 8 GB.
+    cpus: 2,
   },
   /**
    * Exclude huge directories from being traced into serverless functions
