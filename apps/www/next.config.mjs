@@ -41,6 +41,17 @@ const withBundleAnalyzer = bundleAnalyzer({
  */
 const nextConfig = {
   basePath: '',
+  async rewrites() {
+    const kb = 'https://openstead-kb.onrender.com/kb'
+    return {
+      beforeFiles: [
+        { source: '/kb', destination: kb },
+        { source: '/kb/:path*', destination: `${kb}/:path*` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   pageExtensions: ['landing.ts', 'landing.tsx', 'ts', 'tsx', 'md', 'mdx'],
   trailingSlash: false,
   transpilePackages: [
