@@ -7,7 +7,7 @@ import { NextPage } from 'next'
 import { NextSeo } from 'next-seo'
 import dynamic from 'next/dynamic'
 
-const WhySupabase = dynamic(() => import('components/Solutions/FeaturesSection'))
+const WhyOpenstead = dynamic(() => import('components/Solutions/FeaturesSection'))
 const PricingComparison = dynamic(() => import('components/Solutions/PricingComparisonSection'))
 const FeatureGrid = dynamic(() => import('components/Solutions/FeatureGrid'))
 const ResultsSection = dynamic(() => import('components/Solutions/ResultsSection'))
@@ -27,7 +27,7 @@ const HostedPostgresPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://supabase.com/solutions/hosted-postgres`,
+          url: `https://openstead.tech/solutions/hosted-postgres`,
         }}
       />
       <Layout className="overflow-visible">
@@ -37,7 +37,7 @@ const HostedPostgresPage: NextPage = () => {
           className="[&_h1]:2xl:text-5xl! bg-default border-0 lg:pb-8 [&_.ph-footer]:mt-0 [&_.ph-footer]:lg:mt-16 [&_.ph-footer]:xl:mt-24"
           sectionContainerClassName="lg:gap-4"
         />
-        <WhySupabase {...content.why} />
+        <WhyOpenstead {...content.why} />
         <PricingComparison {...content.pricing} />
         <FeatureGrid {...content.included} />
         <FeatureGrid {...content.bundled} />
@@ -46,6 +46,7 @@ const HostedPostgresPage: NextPage = () => {
           heading={content.resultsSection.heading}
           subheading={content.resultsSection.subheading}
           highlights={content.resultsSection.highlights}
+          showGrowthChart={false}
         />
         <FeatureGrid {...content.performanceGrid} />
         <Security

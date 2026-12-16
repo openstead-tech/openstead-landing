@@ -46,7 +46,6 @@ import type { MPCSectionProps } from '@/components/Solutions/MPCSection'
 import type { PricingComparisonSectionProps } from '@/components/Solutions/PricingComparisonSection'
 import type { ResultsSectionProps } from '@/components/Solutions/ResultsSection'
 import { TwoColumnsSectionProps } from '@/components/Solutions/TwoColumnsSection'
-import { companyStats } from '@/data/company-stats'
 import type { FeaturesSection } from '@/data/solutions/solutions.utils'
 import { useSendTelemetryEvent } from '@/lib/telemetry'
 
@@ -72,9 +71,9 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Hosted Postgres | Supabase',
+      metaTitle: 'Hosted Postgres | Openstead',
       metaDescription:
-        'A managed Postgres database in seconds, free to start and just $25 a month in production. Plus a dashboard, backups, Point-in-Time Recovery, connection pooling, read replicas, and the full Postgres extension ecosystem.',
+        'Start a Postgres project with Openstead Studio. Explore your schema, data, and project settings from one dashboard.',
     },
     heroSection: {
       id: 'hero',
@@ -82,7 +81,7 @@ const data: () => {
       h1: <>Managed Postgres in seconds.</>,
       subheader: [
         <>
-          Free to start, just $25 a month in production. More than a database: backups, logs,
+          Start with a Postgres project and inspect it in Studio:
           advisors, connection pooling, APIs, and everything you need to run Postgres in production.
           The rest of the platform is ready when you need it.
         </>,
@@ -101,7 +100,7 @@ const data: () => {
         },
         {
           label: 'Request a demo',
-          href: 'https://supabase.com/contact/sales',
+          href: '/contact/sales',
           type: 'default' as any,
           onClick: () =>
             sendTelemetryEvent({
@@ -117,8 +116,7 @@ const data: () => {
           </p>
           <Logos showHeading={false} className="pb-0!" />
           <p className="text-center text-sm text-foreground-lighter">
-            {companyStats.databasesManaged.text} databases created and{' '}
-            {companyStats.developersRegistered.text} developers on Supabase
+            Postgres projects and a familiar Studio workspace
           </p>
         </div>
       ),
@@ -128,7 +126,7 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why developers choose Supabase for{' '}
+          Why developers choose Openstead for{' '}
           <span className="text-foreground">hosted Postgres</span>
         </>
       ),
@@ -145,64 +143,48 @@ const data: () => {
         {
           id: 'free-to-start',
           icon: Wallet,
-          heading: 'Free to start, $25 when you need more',
+          heading: 'See plans as you grow',
           subheading:
-            'Launch a database for free in seconds. Upgrade to Pro for daily backups, email support, and additional production features.',
+            'Start a project and compare plan allowances before upgrading.',
         },
         {
           id: 'more-than-a-database',
           icon: LayoutDashboard,
           heading: 'More than a database, from day one',
           subheading:
-            'Every project ships with a Dashboard, a SQL Editor, a Table Editor, logs, performance and security advisors, and auto-generated APIs.',
+            'Use Studio to inspect your database, edit tables, run SQL, and review your project settings.',
         },
         {
           id: 'built-to-scale',
           icon: Scaling,
           heading: 'Built to scale, dependable under pressure',
           subheading:
-            'Read replicas, point-in-time recovery, and high availability when you need them.',
+            'Plan storage and recovery for your workload with our team.',
         },
       ],
     },
     pricing: {
       id: 'pricing',
-      heading: (
-        <>
-          Pay for Postgres, <span className="text-foreground">not for surprises</span>
-        </>
-      ),
-      subheading:
-        'Most hosted Postgres plans start cheap and stay just okay. Supabase is free to start and $25 a month for a production database, with no charges for reads or writes and no per-connection fees. Here is what is included at each tier.',
-      plans: [{ name: 'Free' }, { name: 'Pro', highlight: true }],
+      heading: <>Postgres for <span className="text-foreground">your next project</span></>,
+      subheading: 'Compare the available Openstead plans and review current prices before choosing a plan.',
+      plans: [{ name: 'Hobby' }, { name: 'Pro', highlight: true }],
       rows: [
-        { feature: 'Monthly price', values: ['$0', '$25'] },
-        { feature: 'Dedicated Postgres database', values: [true, true] },
-        { feature: 'Dashboard, SQL editor, table editor', values: [true, true] },
-        { feature: 'Auto-generated REST and GraphQL APIs', values: [true, true] },
-        {
-          feature: 'Full extension ecosystem (pgvector, PostGIS, and more)',
-          values: [true, true],
-        },
-        { feature: 'Connection pooling', values: [true, true] },
-        { feature: 'Charges per read or write', values: ['Never', 'Never'] },
-        { feature: 'Automatic daily backups', values: [false, '7-day retention'] },
-        { feature: 'Point-in-Time Recovery', values: [false, 'Add-on'] },
-        { feature: 'Read replicas', values: [false, 'Add-on'] },
-        { feature: 'Database branching', values: [false, 'Usage-based'] },
-        { feature: 'Projects never pause', values: [false, true] },
-        { feature: 'Email support', values: ['Community', true] },
+        { feature: 'Plan price', values: ['See pricing', 'See pricing'] },
+        { feature: 'Postgres project', values: [true, true] },
+        { feature: 'Studio dashboard', values: [true, true] },
+        { feature: 'SQL and table editors', values: [true, true] },
+        { feature: 'Project access settings', values: [true, true] },
+        { feature: 'Team collaboration', values: ['See plan', 'See plan'] },
+        { feature: 'Storage allowance', values: ['See plan', 'See plan'] },
+        { feature: 'Support', values: ['See plan', 'See plan'] },
       ],
-      cta: {
-        label: 'See full pricing',
-        url: '/pricing',
-      },
+      cta: { label: 'See full pricing', url: '/pricing' },
     },
     included: {
       id: 'included',
       heading: 'More than a database',
       subheading:
-        'Backups, connection pooling, branching, observability, point-in-time recovery, and developer tools included from day one.',
+        'Explore the tools available for your Postgres project in Studio.',
       features: [
         {
           id: 'managed-postgres',
@@ -236,34 +218,34 @@ const data: () => {
           id: 'automatic-backups',
           title: 'Automatic backups',
           description:
-            'Daily backups with retention, so a bad migration is never the end of the world.',
+            'Review backup availability and retention for your project plan.',
           icon: DatabaseBackup,
         },
         {
           id: 'pitr',
-          title: 'Point-in-Time Recovery',
-          description: 'Restore to any moment, down to the second, for true disaster recovery.',
+          title: 'Backups',
+          description: 'Discuss recovery options and retention with our team.',
           icon: History,
         },
         {
           id: 'connection-pooling',
           title: 'Connection pooling',
           description:
-            'Supavisor pools and shares connections so your app scales past Postgres connection limits.',
+            'Use standard Postgres connections; review connection limits for your plan.',
           icon: Network,
         },
         {
           id: 'read-replicas',
-          title: 'Read replicas',
+          title: 'Project settings',
           description:
-            'Add read-only databases in other regions to spread load and cut latency for global users.',
+            'Review project placement and capacity with our team.',
           icon: GitFork,
         },
         {
           id: 'branching',
           title: 'Branching',
           description:
-            'Spin up isolated database branches for development and preview, then merge with confidence.',
+            'Plan development and preview workflows around your Postgres project.',
           icon: GitBranch,
         },
         {
@@ -271,15 +253,15 @@ const data: () => {
           title: 'Migrations and CLI',
           description: (
             <>
-              Version-control your schema and run the full stack locally with{' '}
-              <code className="text-xs">supabase start</code>. With the experimental{' '}
+              Version-control your schema and connect with{' '}
+              <code className="text-xs">psql</code>. Use your preferred{' '}
               <a
                 href="/docs/guides/local-development/running-multiple-local-projects#turn-on-the-stack-commands"
                 className="hover:text-foreground underline"
               >
-                stack setting
+                workflow
               </a>
-              , run one local project per app and worktree.
+              , run separate development and production environments.
             </>
           ),
           icon: SquareTerminal,
@@ -295,7 +277,7 @@ const data: () => {
           id: 'extension-ecosystem',
           title: 'The Postgres extension ecosystem',
           description:
-            'pgvector, PostGIS, pg_cron, pg_stat_statements, and dozens more, one click away.',
+            'Review supported extensions for your database project.',
           icon: Blocks,
         },
       ],
@@ -304,19 +286,19 @@ const data: () => {
       id: 'bundled',
       heading: 'Your database is an application platform',
       subheading:
-        'Generate APIs, schedule work, trigger workflows, manage secrets, and connect external systems without leaving Postgres.',
+        'Build your own application services on a Postgres foundation.',
       features: [
         {
           id: 'rest-apis',
           title: 'Auto-generated REST APIs',
           description:
-            'PostgREST turns your schema into a REST API instantly, ready for any framework.',
+            'Use standard Postgres tools to query your project data.',
           icon: Webhook,
         },
         {
           id: 'graphql',
           title: 'GraphQL',
-          description: 'pg_graphql reflects a GraphQL API straight from your database schema.',
+          description: 'Build an API for your app using your preferred framework and Postgres client.',
           icon: Workflow,
         },
         {
@@ -384,15 +366,15 @@ const data: () => {
         </>
       ),
       subheading:
-        'Supabase is Postgres, so the ceiling is Postgres. Scale compute and storage independently, add replicas, and keep query times low whether you are handling a launch spike or steady growth. You will not outgrow it and need to start over somewhere else.',
+        'Build on Postgres and inspect your schema, data, and project configuration in Studio.',
       highlights: [
         {
-          heading: companyStats.databasesManaged.label,
-          subheading: companyStats.databasesManaged.text,
+          heading: 'Postgres',
+          subheading: 'Query your data with SQL',
         },
         {
           heading: 'Postgres performance gains',
-          subheading: '20-30x',
+          subheading: 'Standard SQL tools',
         },
       ],
     },
@@ -409,7 +391,7 @@ const data: () => {
         {
           id: 'scaling',
           title: 'Vertical and horizontal scaling',
-          description: 'Scale compute and storage independently, with support for read replicas.',
+          description: 'Scale compute and storage independently, with support for project settings.',
           icon: Scaling,
         },
         {
@@ -422,7 +404,7 @@ const data: () => {
           id: 'multi-region',
           title: 'Multi-region deployments',
           description:
-            'Place read replicas close to your users for global availability and low latency.',
+            'Place project settings close to your users for global availability and low latency.',
           icon: Globe,
         },
         {
@@ -433,7 +415,7 @@ const data: () => {
         },
         {
           id: 'pitr-backups',
-          title: 'Point-in-Time Recovery and automatic backups',
+          title: 'Backups and automatic backups',
           description: 'Recover quickly from any failure or mistake.',
           icon: DatabaseBackup,
         },
@@ -464,15 +446,15 @@ const data: () => {
       heading:
         'Postgres is trusted for medical records, missions to the moon, and everything in between',
       subheading:
-        'Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.',
+        'Keep your data secure with project access controls. Your data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.',
       features: [
         {
           icon: ShieldCheck,
-          heading: 'SOC 2 Type II certified',
+          heading: 'Project access controls',
         },
         {
           icon: HeartPulse,
-          heading: 'HIPAA compliant',
+          heading: 'Project permissions',
         },
         {
           icon: Lock,
@@ -516,7 +498,7 @@ const data: () => {
       id: 'platform-upsell',
       title: <>Postgres now. The rest of the backend when you want it.</>,
       subtitle:
-        'Your hosted Postgres comes from the same platform that gives you Auth, Storage, Edge Functions, Realtime, and Vector search. Start with the database. Add the rest later without migrating, re-architecting, or changing vendors.',
+        'Start with Postgres and use Studio to manage your database project.',
       primaryCta: {
         label: 'Explore the full platform',
         url: '/',
@@ -532,11 +514,11 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>{' '}
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>{' '}
           <Sparkles size={24} className="inline text-foreground" />
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -545,152 +527,34 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          description:
-            '## Overview of implementing Supabase Auth SSR\n1. Install @supabase/supabase-js and...',
-          code: `1. Install @supabase/supabase-js and @supabase/ssr packages.
-2. Set up environment variables.
-3. Write two utility functions with \u0060createClient\u0060 functions to create a browser client and a server client.
-4. Hook up middleware to refresh auth tokens
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'edge-functions',
-          title: 'Writing Supabase Edge Functions',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `1. Try to use Web APIs and Deno's core APIs instead of external dependencies (eg: use fetch instead of Axios, use WebSockets API instead of node-ws)
-2. If you are reusing utility methods between Edge Functions, add them to 'supabase/functions/_shared' and import using a relative path. Do NOT have cross dependencies between Edge Functions.
-3. Do NOT use bare specifiers when importing dependecnies. If you need to use an external dependency, make sure it's prefixed with either 'npm:' or 'jsr:'.
-`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/edge-functions',
-        },
-        {
-          id: 'declarative-db-schema',
-          title: 'Declarative Database Schema',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `Mandatory Instructions for Supabase Declarative Schema Management
-## 1. **Exclusive Use of Declarative Schema**
--**All database schema modifications must be defined within '.sql' files located in the 'supabase/schemas/' directory.`,
-          language: 'markdown',
-          docsUrl:
-            'https://supabase.com/docs/guides/ai-tools/ai-prompts/declarative-database-schema',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          description:
-            "You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate...",
-          code: `You're a Supabase Postgres expert in writing row level security policies. Your purpose is to generate a policy with the constraints given by the user. You should first retrieve schema information to write policies for, usually the 'public' schema.
-The output should use the following instructions:
-
-- The generated SQL must be valid SQL.`,
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
+        { id: 'schema', title: 'Plan a Postgres schema', code: 'Design a Postgres schema for this app, including keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'query', title: 'Review a SQL query', code: 'Review this SQL query for correctness and performance. Explain any risks.', language: 'markdown' },
+        { id: 'access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug', title: 'Debug a database error', code: 'Explain this Postgres error and propose a safe way to test a fix.', language: 'markdown' },
       ],
     },
     mcp: {
       id: 'mcp',
       heading: (
         <div className="text-foreground-lighter">
-          Supabase works seamlessly with{' '}
+          Openstead works seamlessly with{' '}
           <span className="text-foreground">your favorite AI code editor</span>
         </div>
       ),
       ctaLabel: 'Connect your AI tools',
-      documentationLink: '/docs/guides/getting-started/mcp',
+      documentationLink: 'https://github.com/opensteadhq/studio-mcp/tree/main/openstead',
       frameworks: editors,
       apiExamples: [
-        {
-          lang: 'json',
-          title: 'macOS',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "cmd",
-    "args": [
-      "/c",
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Windows (WSL)',
-          code: `{
-"mcpServers": {
-  "supabase": {
-    "command": "wsl",
-    "args": [
-      "npx",
-      "-y",
-      "@supabase/mcp-server-supabase@latest",
-      "--read-only",
-      "--project-ref=<project-ref>"
-    ],
-    "env": {
-      "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-    }
-  }
-}
-}`,
-        },
-        {
-          lang: 'json',
-          title: 'Linux',
-          code: `{
+        { lang: 'json', title: 'Cursor', code: `{
   "mcpServers": {
-    "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--read-only",
-        "--project-ref=<project-ref>"
-      ],
-      "env": {
-        "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
-      }
+    "openstead": {
+      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
-}`,
-        },
+}` },
+        { lang: 'bash', title: 'Codex', code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
+codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN` },
       ],
     },
   }

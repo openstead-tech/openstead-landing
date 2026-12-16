@@ -9,7 +9,7 @@ import SolutionsStickyNav from 'components/SolutionsStickyNav'
 import getContent from 'data/solutions/agents'
 import { Solutions } from 'data/Solutions'
 
-const WhySupabase = dynamic(() => import('components/Solutions/FeaturesSection'))
+const WhyOpenstead = dynamic(() => import('components/Solutions/FeaturesSection'))
 const SingleQuote = dynamic(() => import('components/Sections/SingleQuote'))
 const PlatformSection = dynamic(() => import('components/Solutions/PlatformSection'))
 const DXSection = dynamic(() => import('components/Solutions/DeveloperExperienceSection'))
@@ -32,7 +32,7 @@ const AgentsPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://supabase.com/solutions/agents`,
+          url: `https://openstead.tech/solutions/agents`,
         }}
       />
       <Layout className="overflow-visible">
@@ -53,7 +53,7 @@ const AgentsPage: NextPage = () => {
           }}
           className="pb-8! md:pb-12! [&_q]:max-w-2xl"
         />
-        <WhySupabase {...content.why} />
+        <WhyOpenstead {...content.why} />
         <PlatformSection {...content.platform} />
         <DXSection
           id={content.developerExperience.id}
@@ -67,6 +67,7 @@ const AgentsPage: NextPage = () => {
           heading={content.resultsSection.heading}
           subheading={content.resultsSection.subheading}
           highlights={content.resultsSection.highlights}
+          showGrowthChart={false}
         />
         <FeatureGrid id={content.featureGrid.id} features={content.featureGrid.features} />
         <Security
@@ -77,7 +78,7 @@ const AgentsPage: NextPage = () => {
           features={content.securitySection.features}
           cta={content.securitySection.cta}
         />
-        <WhySupabase {...content.ecosystemSection} />
+        <WhyOpenstead {...content.ecosystemSection} />
         <PlatformStarterSection {...content.platformStarterSection} />
         <CustomerEvidenceSection {...content.customerEvidence} />
       </Layout>

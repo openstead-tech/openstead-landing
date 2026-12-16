@@ -68,13 +68,13 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Supabase for B2B SaaS',
+      metaTitle: 'Openstead for B2B SaaS',
       metaDescription:
-        'Ship faster. Scale smarter. Own your backend. Supabase gives B2B SaaS teams the tools to build, launch, and scale modern applications.',
+        'Ship faster. Scale smarter. Own your backend. Openstead gives B2B SaaS teams the tools to build, launch, and scale modern applications.',
     },
     heroSection: {
       id: 'hero',
-      title: 'Supabase for B2B SaaS',
+      title: 'Openstead for B2B SaaS',
       h1: (
         <>
           <span className="block text-foreground">Ship faster. Scale smarter.</span>
@@ -83,7 +83,7 @@ const data: () => {
       ),
       subheader: [
         <>
-          Supabase gives B2B SaaS teams the tools to build, launch, and scale modern applications
+          Openstead gives B2B SaaS teams the tools to build, launch, and scale modern applications
           without backend complexity. Focus on product velocity, multi-tenant architecture, and zero
           backend boilerplate.
         </>,
@@ -102,7 +102,7 @@ const data: () => {
         },
         {
           label: 'Request a demo',
-          href: 'https://supabase.com/contact/sales',
+          href: '/contact/sales',
           type: 'default' as any,
           onClick: () =>
             sendTelemetryEvent({
@@ -115,28 +115,10 @@ const data: () => {
     singleQuote: {
       id: 'social-proof',
       quote: {
-        text: 'Supabase enabled us to focus on building the best email infrastructure for developers, without worrying about backend complexity.',
-        author: 'Zeno Rocha',
-        role: 'CEO, Resend',
-        link: '/customers/resend',
-        logo: (
-          <>
-            <Image
-              src="/images/customers/logos/on-light/resend.png"
-              alt="Resend"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 dark:hidden"
-            />
-            <Image
-              src="/images/customers/logos/on-dark/resend.png"
-              alt="Resend"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 hidden dark:block"
-            />
-          </>
-        ),
+        text: 'Create a Postgres project and use Studio to explore your schema, data, and project settings.',
+        author: 'Openstead Inc.',
+        role: 'Product guide',
+        link: '/support',
       },
     },
     why: {
@@ -144,7 +126,7 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why <span className="text-foreground">B2B SaaS companies</span> choose Supabase
+          Why <span className="text-foreground">B2B SaaS companies</span> choose Openstead
         </>
       ),
       subheading:
@@ -162,14 +144,14 @@ const data: () => {
           icon: Lock,
           heading: 'Own your data layer, avoid lock-in.',
           subheading:
-            'Supabase is just Postgres. No proprietary query language, no vendor-specific APIs. Export your data, self-host if you need to, and keep full control of your architecture.',
+            'Openstead is just Postgres. No proprietary query language, no vendor-specific APIs. Export your data, self-host if you need to, and keep full control of your architecture.',
         },
         {
           id: 'scale',
           icon: Check,
           heading: 'Scale from first customer to enterprise tier.',
           subheading:
-            'Start free, scale to millions of rows with read replicas, connection pooling, and HA failover. Same platform from prototype through SOC 2 audit.',
+            'Start with a Postgres project, then plan capacity and access as your application grows.',
         },
       ],
     },
@@ -177,11 +159,11 @@ const data: () => {
       ...shared.platform,
       title: (
         <>
-          Supabase is the <span className="text-foreground">Postgres platform</span> you control
+          Openstead is the <span className="text-foreground">Postgres platform</span> you control
         </>
       ),
       subheading:
-        'Supabase includes everything you need to deliver robust, scalable, and dependable software as a service.',
+        'Openstead includes everything you need to deliver robust, scalable, and dependable software as a service.',
     },
     developerExperience: shared.developerExperience,
     resultsSection: shared.resultsSection,
@@ -195,10 +177,10 @@ const data: () => {
         </>
       ),
       subheading:
-        "Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
+        "Keep your data secure with project access controls. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
       features: [
-        { icon: ShieldCheck, heading: 'SOC 2 Type II certified' },
-        { icon: HeartPulse, heading: 'HIPAA compliant' },
+        { icon: ShieldCheck, heading: 'Project access controls' },
+        { icon: HeartPulse, heading: 'Project permissions' },
         { icon: ShieldAlert, heading: 'DDoS Protection' },
         { icon: Lock, heading: 'Multi-factor Authentication' },
         { icon: ClipboardCheck, heading: 'Vulnerability Management' },
@@ -222,10 +204,10 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -234,66 +216,18 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          code: 'Set up Supabase Auth with Next.js: install @supabase/supabase-js and @supabase/ssr, configure environment variables, create browser and server clients, and add middleware for token refresh.',
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          code: "Generate Row Level Security policies for tenant isolation. Retrieve your schema, then write policies that restrict users to their tenant's data using the auth.uid() or custom claims.",
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
+        { id: 'schema', title: 'Plan a Postgres schema', code: 'Design a Postgres schema for this app, including keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'query', title: 'Review a SQL query', code: 'Review this SQL query for correctness and performance. Explain any risks.', language: 'markdown' },
+        { id: 'access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug', title: 'Debug a database error', code: 'Explain this Postgres error and propose a safe way to test a fix.', language: 'markdown' },
       ],
     },
     customerEvidence: {
       id: 'case-studies',
-      heading: (
-        <>
-          Customer <span className="text-foreground">stories</span>
-        </>
-      ),
+      heading: <>Explore <span className="text-foreground">Openstead</span></>,
       customers: [
-        {
-          name: 'Resend',
-          logo: '/images/customers/logos/on-light/resend.png',
-          highlights: [
-            'Focus on building the best email infrastructure for developers',
-            'Backend complexity handled by Supabase',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/resend' },
-        },
-        {
-          name: 'Mobbin',
-          logo: '/images/customers/logos/on-light/mobbin.png',
-          highlights: [
-            'Migrated 200,000 users from Firebase',
-            'Better authentication experience at scale',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/mobbin' },
-        },
-        {
-          name: 'Shotgun',
-          logo: '/images/customers/logos/on-light/shotgun.png',
-          highlights: [
-            '83% reduction in data infrastructure costs',
-            'Remarkable database efficiency through migration',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/shotgun' },
-        },
-        {
-          name: 'Quilia',
-          logo: '/images/customers/logos/on-light/quilia.png',
-          highlights: [
-            '75% reduction in development time',
-            '50% lower costs with enhanced security for sensitive client data',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/quilia' },
-        },
+        { name: 'Postgres projects', logo: '/brand-assets/openstead-mark.svg', highlights: ['Create a database project', 'Work with standard SQL tools'], cta: { label: 'Explore Postgres', href: '/solutions/hosted-postgres' } },
+        { name: 'Openstead Studio', logo: '/brand-assets/openstead-mark.svg', highlights: ['Inspect tables and schema', 'Review project settings'], cta: { label: 'Explore Studio', href: '/solutions/developers' } },
       ],
     },
   }

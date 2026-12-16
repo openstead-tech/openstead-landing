@@ -67,13 +67,13 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Supabase for Financial Services',
+      metaTitle: 'Openstead for Financial Services',
       metaDescription:
-        'Secure, compliant financial applications without the complexity. SOC 2, ACID transactions, real-time data, and audit trails built in.',
+        'Build financial applications on Postgres and review regulatory requirements before deployment.',
     },
     heroSection: {
       id: 'hero',
-      title: 'Supabase for Financial Services',
+      title: 'Openstead for Financial Services',
       h1: (
         <>
           <span className="block text-foreground">Secure, compliant financial applications</span>
@@ -82,8 +82,8 @@ const data: () => {
       ),
       subheader: [
         <>
-          Supabase is a Postgres development platform with SOC 2 certification, ACID transactions,
-          real-time data, and audit trails built in. Build for trading, payments, lending, and
+          Openstead is a Postgres development platform with project access controls, ACID transactions,
+          Postgres data, and audit trails built in. Build for trading, payments, lending, and
           embedded finance from one platform.
         </>,
       ],
@@ -101,7 +101,7 @@ const data: () => {
         },
         {
           label: 'Request a demo',
-          href: 'https://supabase.com/contact/sales',
+          href: '/contact/sales',
           type: 'default' as any,
           onClick: () =>
             sendTelemetryEvent({
@@ -114,28 +114,10 @@ const data: () => {
     singleQuote: {
       id: 'social-proof',
       quote: {
-        text: 'We wanted a backend that could accelerate our development while maintaining security and scalability. Supabase stood out due to its automation, integrations, and ecosystem.',
-        author: 'Raunak Kathuria',
-        role: 'VP of Engineering, Deriv',
-        link: '/customers/deriv',
-        logo: (
-          <>
-            <Image
-              src="/images/customers/logos/on-light/deriv.png"
-              alt="Deriv"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 dark:hidden"
-            />
-            <Image
-              src="/images/customers/logos/on-dark/deriv.png"
-              alt="Deriv"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 hidden dark:block"
-            />
-          </>
-        ),
+        text: 'Create a Postgres project and use Studio to explore your schema, data, and project settings.',
+        author: 'Openstead Inc.',
+        role: 'Product guide',
+        link: '/support',
       },
     },
     why: {
@@ -143,7 +125,7 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why <span className="text-foreground">financial services companies</span> choose Supabase
+          Why <span className="text-foreground">financial services companies</span> choose Openstead
         </>
       ),
       subheading: 'Build secure, scalable financial applications using a trusted data platform.',
@@ -153,7 +135,7 @@ const data: () => {
           icon: ShieldCheck,
           heading: 'Compliance you can prove, not just claim.',
           subheading:
-            'SOC 2 Type II certified with comprehensive audit logs, encryption at rest and in transit, and database-level access controls. Meet regulatory requirements with infrastructure that documents every action automatically.',
+            'Project access controls with comprehensive audit logs, encryption at rest and in transit, and database-level access controls. Review your regulatory requirements with our team before deploying.',
         },
         {
           id: 'transactional-integrity',
@@ -167,7 +149,7 @@ const data: () => {
           icon: MainProducts[PRODUCT_SHORTNAMES.REALTIME].icon,
           heading: 'Real-time data for real-time decisions.',
           subheading:
-            'Process transactions, detect fraud signals, and push updates to dashboards as they happen. Realtime subscriptions and Edge Functions give your applications the speed financial workloads demand.',
+            'Use Postgres transactions and design the application monitoring your workload requires.',
         },
       ],
     },
@@ -175,12 +157,12 @@ const data: () => {
       ...shared.platform,
       title: (
         <>
-          Supabase is the <span className="text-foreground">SOC 2-compliant Postgres platform</span>{' '}
+          Openstead is the <span className="text-foreground">Postgres based Postgres platform</span>{' '}
           you control
         </>
       ),
       subheading:
-        'Supabase includes everything you need to build secure, compliant financial applications.',
+        'Openstead includes everything you need to build secure, compliant financial applications.',
     },
     developerExperience: shared.developerExperience,
     resultsSection: shared.resultsSection,
@@ -195,10 +177,10 @@ const data: () => {
         </>
       ),
       subheading:
-        "Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
+        "Keep your data secure with project access controls. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.",
       features: [
-        { icon: ShieldCheck, heading: 'SOC 2 Type II certified' },
-        { icon: HeartPulse, heading: 'HIPAA compliant' },
+        { icon: ShieldCheck, heading: 'Project access controls' },
+        { icon: HeartPulse, heading: 'Project permissions' },
         { icon: ShieldAlert, heading: 'DDoS Protection' },
         { icon: Lock, heading: 'Multi-factor Authentication' },
         { icon: ClipboardCheck, heading: 'Vulnerability Management' },
@@ -222,10 +204,10 @@ const data: () => {
       ),
       headingRight: (
         <>
-          Or, start with <span className="text-foreground">Supabase AI Prompts</span>
+          Or, start with <span className="text-foreground">Openstead AI Prompts</span>
         </>
       ),
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -234,72 +216,18 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'auth-setup',
-          title: 'Bootstrap Next.js app with Supabase Auth',
-          code: 'Set up Supabase Auth with Next.js: install @supabase/supabase-js and @supabase/ssr, configure environment variables, create browser and server clients, and add middleware for token refresh.',
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/nextjs-supabase-auth',
-        },
-        {
-          id: 'rls-policies',
-          title: 'Create RLS policies',
-          code: 'Generate Row Level Security policies for secure access control. Retrieve your schema, then write policies that restrict access to sensitive data based on user roles and auth.uid().',
-          language: 'markdown',
-          docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts/database-rls-policies',
-        },
+        { id: 'schema', title: 'Plan a Postgres schema', code: 'Design a Postgres schema for this app, including keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'query', title: 'Review a SQL query', code: 'Review this SQL query for correctness and performance. Explain any risks.', language: 'markdown' },
+        { id: 'access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug', title: 'Debug a database error', code: 'Explain this Postgres error and propose a safe way to test a fix.', language: 'markdown' },
       ],
     },
     customerEvidence: {
       id: 'case-studies',
-      heading: (
-        <>
-          Customer <span className="text-foreground">stories</span>
-        </>
-      ),
+      heading: <>Explore <span className="text-foreground">Openstead</span></>,
       customers: [
-        {
-          name: 'Deriv',
-          logo: '/images/customers/logos/on-light/deriv.png',
-          highlights: [
-            'Accelerating online trading with scalable Postgres',
-            'Automation, integrations, and ecosystem',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/deriv' },
-        },
-        {
-          name: 'Bree',
-          logo: '/images/customers/logos/on-light/bree.png',
-          highlights: [
-            '10X performance gains when switching from Fauna',
-            'Greater developer velocity and AI-ready foundation',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/bree' },
-        },
-        {
-          name: 'Next Door Lending',
-          logo: '/images/customers/logos/on-light/next-door-lending.png',
-          highlights: [
-            'Top 10 mortgage broker with Supabase',
-            'Leveraged Postgres for lending workflows',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/next-door-lending' },
-        },
-        {
-          name: 'Rally',
-          logo: '/images/customers/logos/on-light/rally.png',
-          highlights: ['Building financial applications on Supabase'],
-          cta: { label: 'Read the case study', href: '/customers/rally' },
-        },
-        {
-          name: 'Xendit',
-          logo: '/images/customers/logos/on-light/xendit.png',
-          highlights: [
-            'Full solution shipped to production in less than one week',
-            'Payment processor with transaction verification',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/xendit' },
-        },
+        { name: 'Postgres projects', logo: '/brand-assets/openstead-mark.svg', highlights: ['Create a database project', 'Work with standard SQL tools'], cta: { label: 'Explore Postgres', href: '/solutions/hosted-postgres' } },
+        { name: 'Openstead Studio', logo: '/brand-assets/openstead-mark.svg', highlights: ['Inspect tables and schema', 'Review project settings'], cta: { label: 'Explore Studio', href: '/solutions/developers' } },
       ],
     },
   }

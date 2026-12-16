@@ -9,7 +9,7 @@ import SolutionsStickyNav from 'components/SolutionsStickyNav'
 import getContent from 'data/solutions/finserv'
 import { Solutions } from 'data/Solutions'
 
-const WhySupabase = dynamic(() => import('components/Solutions/FeaturesSection'))
+const WhyOpenstead = dynamic(() => import('components/Solutions/FeaturesSection'))
 const SingleQuote = dynamic(() => import('components/Sections/SingleQuote'))
 const PlatformSection = dynamic(() => import('components/Solutions/PlatformSection'))
 const DXSection = dynamic(() => import('components/Solutions/DeveloperExperienceSection'))
@@ -32,7 +32,7 @@ const FinServPage: NextPage = () => {
         openGraph={{
           title: content.metadata.metaTitle,
           description: content.metadata.metaDescription,
-          url: `https://supabase.com/solutions/finserv`,
+          url: `https://openstead.tech/solutions/finserv`,
         }}
       />
       <Layout className="overflow-visible">
@@ -53,7 +53,7 @@ const FinServPage: NextPage = () => {
           }}
           className="pb-8! md:pb-12! [&_q]:max-w-2xl"
         />
-        <WhySupabase {...content.why} />
+        <WhyOpenstead {...content.why} />
         <PlatformSection {...content.platform} />
         <DXSection
           id={content.developerExperience.id}
@@ -67,6 +67,7 @@ const FinServPage: NextPage = () => {
           heading={content.resultsSection.heading}
           subheading={content.resultsSection.subheading}
           highlights={content.resultsSection.highlights}
+          showGrowthChart={false}
         />
         <FeatureGrid id={content.featureGrid.id} features={content.featureGrid.features} />
         <Security

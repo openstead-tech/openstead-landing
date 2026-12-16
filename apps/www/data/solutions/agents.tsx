@@ -67,13 +67,13 @@ const data: () => {
 
   return {
     metadata: {
-      metaTitle: 'Supabase for Agents',
+      metaTitle: 'Openstead for Agents',
       metaDescription:
         'One platform for your agents. Memory, tools, and data in one place. Stop stitching together separate services.',
     },
     heroSection: {
       id: 'hero',
-      title: 'Supabase for Agents',
+      title: 'Openstead for Agents',
       h1: (
         <>
           One platform for your agents.
@@ -84,7 +84,7 @@ const data: () => {
       subheader: [
         <>
           Stop stitching together separate services for memory, vectors, auth, file storage, and
-          APIs. Supabase gives your agents a complete Postgres backend with everything they need,
+          APIs. Openstead gives your agents a complete Postgres backend with everything they need,
           from one dashboard, one connection string, one bill.
         </>,
       ],
@@ -102,7 +102,7 @@ const data: () => {
         },
         {
           label: 'Request a demo',
-          href: 'https://supabase.com/contact/sales',
+          href: '/contact/sales',
           type: 'default' as any,
           onClick: () =>
             sendTelemetryEvent({
@@ -115,28 +115,10 @@ const data: () => {
     singleQuote: {
       id: 'social-proof',
       quote: {
-        text: "Supabase is great because it has everything. I don't need a different solution for authentication, a different solution for database, or a different solution for storage.",
-        author: 'Yasser Elsaid',
-        role: 'Founder, Chatbase',
-        link: '/customers/chatbase',
-        logo: (
-          <>
-            <Image
-              src="/images/customers/logos/on-light/chatbase.png"
-              alt="Chatbase"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 dark:hidden"
-            />
-            <Image
-              src="/images/customers/logos/on-dark/chatbase.png"
-              alt="Chatbase"
-              width={128}
-              height={48}
-              className="object-contain w-24 md:w-32 hidden dark:block"
-            />
-          </>
-        ),
+        text: 'Create a Postgres project and use Studio to explore your schema, data, and project settings.',
+        author: 'Openstead Inc.',
+        role: 'Product guide',
+        link: '/support',
       },
     },
     why: {
@@ -144,25 +126,25 @@ const data: () => {
       label: '',
       heading: (
         <>
-          Why <span className="text-foreground">agent builders</span> choose Supabase
+          Why <span className="text-foreground">agent builders</span> choose Openstead
         </>
       ),
       subheading:
-        'You need infrastructure that keeps up with agents that plan, act, and learn autonomously. Supabase is the complete Postgres developer platform built for agentic workloads.',
+        'You need infrastructure that keeps up with agents that plan, act, and learn autonomously. Openstead is the complete Postgres developer platform built for agentic workloads.',
       features: [
         {
           id: 'one-platform',
           icon: CubeIcon,
           heading: 'One platform, not five.',
           subheading:
-            'Most agent stacks require a vector database, an auth provider, a file store, an API layer, and a separate Postgres instance. Supabase replaces all of them. One connection string, one dashboard, one bill.',
+            'Most agent stacks require a vector database, an auth provider, a file store, an API layer, and a separate Postgres instance. Start with a Postgres project and inspect it in Studio.',
         },
         {
           id: 'security-at-agent-speed',
           icon: Lock,
           heading: 'Security at agent speed.',
           subheading:
-            'Agents make autonomous decisions with no human in the loop. Row Level Security ensures every database call respects tenant boundaries. Combined with SOC 2 Type II certification and database audit logs, your agent workloads stay secure at production scale.',
+            'Agents make autonomous decisions with no human in the loop. Row Level Security ensures every database call respects tenant boundaries. Combined with project access controls and database audit logs, your agent workloads stay secure at production scale.',
         },
         {
           id: 'native-mcp',
@@ -186,7 +168,7 @@ const data: () => {
           ),
           heading: 'Native MCP from day one.',
           subheading:
-            'Supabase includes an MCP server that supports both read and write operations. Your agents can query schemas, insert records, and manage data through a standardized protocol.',
+            'Use the Openstead Studio MCP endpoint to connect compatible AI editors to your project.',
         },
       ],
     },
@@ -194,7 +176,7 @@ const data: () => {
       ...shared.platform,
       title: (
         <>
-          Supabase is the Postgres platform{' '}
+          Openstead is the Postgres platform{' '}
           <span className="text-foreground">your agents control</span>
         </>
       ),
@@ -212,10 +194,10 @@ const data: () => {
         </>
       ),
       subheading:
-        'Keep your data secure with SOC 2, HIPAA, and GDPR compliance. Your data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.',
+        'Keep your data secure with project access controls. Your data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.',
       features: [
-        { icon: ShieldCheck, heading: 'SOC 2 Type II certified' },
-        { icon: HeartPulse, heading: 'HIPAA compliant' },
+        { icon: ShieldCheck, heading: 'Project access controls' },
+        { icon: HeartPulse, heading: 'Project permissions' },
         { icon: ShieldAlert, heading: 'DDoS Protection' },
         { icon: Lock, heading: 'Multi-factor Authentication' },
         { icon: ClipboardCheck, heading: 'Vulnerability Management' },
@@ -238,7 +220,7 @@ const data: () => {
           Works with every <span className="text-foreground">agent framework</span>
         </>
       ),
-      subheading: 'Supabase integrates with the tools and frameworks agent builders already use.',
+      subheading: 'Openstead integrates with the tools and frameworks agent builders already use.',
       features: [
         {
           id: 'agent-frameworks',
@@ -252,7 +234,7 @@ const data: () => {
           icon: Check,
           heading: 'AI providers.',
           subheading:
-            'OpenAI, Anthropic, Google, Mistral, and any model provider. Supabase is model-agnostic.',
+            'OpenAI, Anthropic, Google, Mistral, and any model provider. Openstead is model-agnostic.',
         },
         {
           id: 'development-tools',
@@ -271,8 +253,8 @@ const data: () => {
         </>
       ),
       subheading:
-        'Copy these prompts into your AI editor to scaffold agent infrastructure on Supabase:',
-      docsUrl: 'https://supabase.com/docs/guides/ai-tools/ai-prompts',
+        'Copy these prompts into your AI editor to scaffold agent infrastructure on Openstead:',
+      docsUrl: '/support',
       leftFooter: (
         <div className="grid grid-cols-5 divide-x divide-y rounded-lg overflow-hidden border">
           {frameworks.map((framework) => (
@@ -281,74 +263,18 @@ const data: () => {
         </div>
       ),
       aiPrompts: [
-        {
-          id: 'agent-memory',
-          title: 'Build an agent memory store',
-          code: 'Create a Supabase schema for persistent agent memory with session tracking, JSONB state storage, and vector embeddings for semantic recall.',
-          language: 'markdown',
-          copyable: true,
-        },
-        {
-          id: 'rag-pipeline',
-          title: 'Set up a RAG pipeline',
-          code: 'Build a RAG pipeline on Supabase with document upload to Storage, text extraction via Edge Functions, and pgvector embeddings with hybrid search.',
-          language: 'markdown',
-          copyable: true,
-        },
-        {
-          id: 'multi-tenant',
-          title: 'Configure multi-tenant agent access',
-          code: "Design a multi-tenant Supabase schema with Row Level Security policies that restrict each agent to its own tenant's data.",
-          language: 'markdown',
-          copyable: true,
-        },
-        {
-          id: 'tool-endpoint',
-          title: 'Deploy a tool-calling endpoint',
-          code: 'Create a Supabase Edge Function that serves as a tool endpoint for an AI agent, accepting structured input, querying the database, and returning formatted results.',
-          language: 'markdown',
-          copyable: true,
-        },
+        { id: 'schema', title: 'Plan a Postgres schema', code: 'Design a Postgres schema for this app, including keys, indexes, and a migration plan.', language: 'markdown' },
+        { id: 'query', title: 'Review a SQL query', code: 'Review this SQL query for correctness and performance. Explain any risks.', language: 'markdown' },
+        { id: 'access', title: 'Plan project access', code: 'List the roles this project needs and the least access each role should receive.', language: 'markdown' },
+        { id: 'debug', title: 'Debug a database error', code: 'Explain this Postgres error and propose a safe way to test a fix.', language: 'markdown' },
       ],
     },
     customerEvidence: {
       id: 'case-studies',
-      heading: (
-        <>
-          Customer <span className="text-foreground">stories</span>
-        </>
-      ),
+      heading: <>Explore <span className="text-foreground">Openstead</span></>,
       customers: [
-        {
-          name: 'Hyper',
-          logo: '/images/customers/logos/on-light/hyper.png',
-          highlights: [
-            '100x cost reduction by having agents query SQL instead of live platform APIs',
-            'Per-customer isolated databases for agencies managing hundreds of clients',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/hyper' },
-        },
-        {
-          name: 'Humata',
-          logo: '/images/customers/logos/on-light/humata.png',
-          highlights: ['AI-powered document analysis at scale'],
-          cta: { label: 'Read the case study', href: '/customers/humata' },
-        },
-        {
-          name: 'Chatbase',
-          logo: '/images/customers/logos/on-light/chatbase.png',
-          highlights: [
-            'One of the most successful single-founder AI products',
-            'Built entirely on Supabase',
-          ],
-          cta: { label: 'Read the case study', href: '/customers/chatbase' },
-        },
-        {
-          name: 'Markprompt',
-          logo: '/images/customers/logos/on-light/markprompt.png',
-          highlights: ['GDPR-compliant AI chatbots on Supabase'],
-          cta: { label: 'Read the case study', href: '/customers/markprompt' },
-        },
+        { name: 'Postgres projects', logo: '/brand-assets/openstead-mark.svg', highlights: ['Create a database project', 'Work with standard SQL tools'], cta: { label: 'Explore Postgres', href: '/solutions/hosted-postgres' } },
+        { name: 'Openstead Studio', logo: '/brand-assets/openstead-mark.svg', highlights: ['Inspect tables and schema', 'Review project settings'], cta: { label: 'Explore Studio', href: '/solutions/developers' } },
       ],
     },
   }
