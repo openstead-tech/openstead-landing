@@ -1,76 +1,41 @@
 import * as Sentry from '@sentry/nextjs'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
-
-const personalEmailDomains = [
-  '@gmail.com',
-  '@yahoo.com',
-  '@hotmail.',
-  '@outlook.com',
-  '@aol.com',
-  '@icloud.com',
-  '@live.com',
-  '@protonmail.com',
-  '@mail.com',
-  '@example.com',
-]
-
-const isValidEmail = (email: string): boolean => {
-  const emailPattern = /^[\w-\.+]+@([\w-]+\.)+[\w-]{2,8}$/
-  return emailPattern.test(email)
-}
-
-const isCompanyEmail = (email: string): boolean => {
-  for (const domain of personalEmailDomains) {
-    if (email.includes(domain)) {
-      return false
-    }
-  }
-
-  return true
-}
+const portalId = '150004485'
+const formId = 'ab3e9e13-bc6a-4abe-93b0-f5e4f5f0a257'
+const reply = (message: string, status: number) => Response.json({ message }, { status })
 
 export async function POST(req: Request) {
-  const HUBSPOT_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID
-  const HUBSPOT_FORM_GUID = process.env.HUBSPOT_ENTERPRISE_FORM_GUID
-
-  const body = await req.json()
-  const { firstName, secondName, companyEmail, message } = body
-
-  if (!firstName || !secondName || !companyEmail || !message) {
-    return new Response(JSON.stringify({ message: 'All fields are required' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 422,
-    })
+  let body: Record<string, unknown>
+  try {
+    body = await req.json()
+  } catch {
+    return reply('Invalid submission', 400)
   }
 
-  // Validate email
-  if (companyEmail && !isValidEmail(companyEmail)) {
-    return new Response(JSON.stringify({ message: 'Invalid email address' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 422,
-    })
-  }
+  if (body.honeypot) return reply('Submission received', 200)
 
-  // Validate company email
-  if (companyEmail && !isCompanyEmail(companyEmail)) {
-    return new Response(JSON.stringify({ message: 'Please use a company email address' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 422,
-    })
+  const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : ''
+  const secondName = typeof body.secondName === 'string' ? body.secondName.trim() : ''
+  const companyEmail = typeof body.companyEmail === 'string' ? body.companyEmail.trim() : ''
+  const message = typeof body.message === 'string' ? body.message.trim() : ''
+
+  if (!firstName || !secondName || !companyEmail || !message || body.privacyConsent !== true) {
+    return reply('Complete all fields and agree to the Privacy Policy', 422)
+  }
+  if (firstName.length > 100 || secondName.length > 100 || message.length > 5000) {
+    return reply('One or more fields are too long', 422)
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(companyEmail) || companyEmail.length > 254) {
+    return reply('Enter a valid email address', 422)
   }
 
   try {
     const response = await fetch(
-      `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`,
+      `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
         body: JSON.stringify({
           fields: [
             { objectTypeId: '0-1', name: 'firstname', value: firstName },
@@ -79,13 +44,13 @@ export async function POST(req: Request) {
             { objectTypeId: '0-1', name: 'message', value: message },
           ],
           context: {
-            pageUri: 'https://supabase.com/contact/sales',
-            pageName: 'Enterprise Demo Request Form',
+            pageUri: 'https://openstead.tech/contact/sales',
+            pageName: 'Openstead Sales Inquiry',
           },
           legalConsentOptions: {
             consent: {
               consentToProcess: true,
-              text: 'By submitting this form, I confirm that I have read and understood the Privacy Policy.',
+              text: 'I have read and understood the Openstead Privacy Policy.',
             },
           },
         }),
@@ -93,23 +58,12 @@ export async function POST(req: Request) {
     )
 
     if (!response.ok) {
-      const errorData = await response.json()
-      Sentry.captureException(errorData)
-      return new Response(JSON.stringify({ message: errorData.message }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: response.status,
-      })
+      Sentry.captureMessage(`HubSpot sales form submission failed: ${response.status}`)
+      return reply('We could not send your request. Please try again.', 502)
     }
-
-    return new Response(JSON.stringify({ message: 'Submission successful' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
-    })
-  } catch (error: any) {
+    return reply('Submission received', 200)
+  } catch (error) {
     Sentry.captureException(error)
-    return new Response(JSON.stringify({ error: error.message }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 500,
-    })
+    return reply('We could not send your request. Please try again.', 502)
   }
 }

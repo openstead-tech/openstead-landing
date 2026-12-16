@@ -64,31 +64,8 @@ const formConfig: FormConfig = {
 }
 
 const isValidEmail = (email: string): boolean => {
-  const emailPattern = /^[\w-\.+]+@([\w-]+\.)+[\w-]{2,8}$/
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   return emailPattern.test(email)
-}
-
-const personalEmailDomains = [
-  '@gmail.com',
-  '@yahoo.com',
-  '@hotmail.',
-  '@outlook.com',
-  '@aol.com',
-  '@icloud.com',
-  '@live.com',
-  '@protonmail.com',
-  '@mail.com',
-  '@example.com',
-]
-
-const isCompanyEmail = (email: string): boolean => {
-  for (const domain of personalEmailDomains) {
-    if (email.includes(domain)) {
-      return false
-    }
-  }
-
-  return true
 }
 
 const defaultFormValue: FormData = {
@@ -101,6 +78,7 @@ const defaultFormValue: FormData = {
 const RequestADemoForm: FC<Props> = ({ className }) => {
   const [formData, setFormData] = useState<FormData>(defaultFormValue)
   const [honeypot, setHoneypot] = useState<string>('') // field to prevent spam
+  const [privacyConsent, setPrivacyConsent] = useState(false)
   const [errors, setErrors] = useState<{ [key: string]: string }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [success, setSuccess] = useState<string | null>(null)
@@ -116,12 +94,13 @@ const RequestADemoForm: FC<Props> = ({ className }) => {
   const handleReset = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault()
     setFormData(defaultFormValue)
+    setPrivacyConsent(false)
     setSuccess(null)
     setErrors({})
   }
 
   const validate = (): boolean => {
-    const newErrors: { [key in keyof FormData]?: string } = {}
+    const newErrors: Record<string, string> = {}
 
     // Check required fields
     for (const key in formConfig) {
@@ -135,11 +114,7 @@ const RequestADemoForm: FC<Props> = ({ className }) => {
       newErrors.companyEmail = 'Invalid email address'
     }
 
-    // Validate company email
-    if (formData.companyEmail && !isCompanyEmail(formData.companyEmail)) {
-      newErrors.companyEmail = 'Please use a company email address'
-    }
-
+    if (!privacyConsent) newErrors.privacyConsent = 'Please agree to the Privacy Policy'
     setErrors(newErrors)
 
     // Return validation status, also check if honeypot is filled (indicating a bot)
@@ -171,12 +146,13 @@ const RequestADemoForm: FC<Props> = ({ className }) => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, honeypot, privacyConsent }),
       })
 
       if (response.ok) {
         setSuccess('Thank you for your submission!')
         setFormData({ firstName: '', secondName: '', companyEmail: '', message: '' })
+        setPrivacyConsent(false)
       } else {
         const errorData = await response.json()
         setErrors({ general: `Submission failed: ${errorData.message}` })
@@ -270,13 +246,22 @@ const RequestADemoForm: FC<Props> = ({ className }) => {
             >
               Request a demo
             </Button>
-            <p className="text-foreground-lighter text-sm col-span-full">
-              By submitting this form, I confirm that I have read and understood the{' '}
+            <label className="text-foreground-lighter text-sm col-span-full flex items-start gap-2">
+              <input
+                type="checkbox"
+                checked={privacyConsent}
+                onChange={(event) => setPrivacyConsent(event.target.checked)}
+                className="mt-1"
+              />
+              <span>I have read and understood the{' '}
               <Link href="/privacy" className="text-foreground hover:underline">
                 Privacy Policy
               </Link>
-              .
-            </p>
+              .</span>
+            </label>
+            {errors.privacyConsent && (
+              <p className="text-destructive text-xs col-span-full">{errors.privacyConsent}</p>
+            )}
             {errors.general && (
               <Alert className="flex gap-2 text-foreground text-sm col-span-full">
                 <CircleAlert className="w-3 h-3" /> <span>{errors.general}</span>
