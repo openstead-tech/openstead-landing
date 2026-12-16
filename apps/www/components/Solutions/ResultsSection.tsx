@@ -7,6 +7,7 @@ export interface ResultsSectionProps {
   heading: ReactNode
   subheading: ReactNode
   highlights: Highlight[]
+  showGrowthChart?: boolean
 }
 
 type Highlight = {
@@ -29,7 +30,7 @@ const ResultsSection: FC<ResultsSectionProps> = (props) => {
           ))}
         </div>
       </div>
-      <UsersGrowthChart />
+      {props.showGrowthChart !== false && <UsersGrowthChart />}
     </SectionContainer>
   )
 }

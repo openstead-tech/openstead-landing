@@ -9,11 +9,10 @@ import { TweetCard } from 'ui-patterns/TweetCard'
 
 interface Props {
   className?: string
+  tweets?: typeof topTweets
 }
 
-const tweetsData = topTweets
-
-const TwitterSocialProof: React.FC<Props> = ({ className }) => {
+const TwitterSocialProof: React.FC<Props> = ({ className, tweets = topTweets }) => {
   const { basePath } = useRouter()
   const isSm = useBreakpoint()
   const isMd = useBreakpoint(1024)
@@ -39,7 +38,7 @@ const TwitterSocialProof: React.FC<Props> = ({ className }) => {
               'will-change-transform transition-transform'
             )}
           >
-            {tweetsData.slice(0, isSm ? 9 : isMd ? 12 : 18).map((tweet: any, i: number) => (
+            {tweets.slice(0, isSm ? 9 : isMd ? 12 : 18).map((tweet: any, i: number) => (
               <Link
                 key={tweet.text}
                 href={tweet.url}
