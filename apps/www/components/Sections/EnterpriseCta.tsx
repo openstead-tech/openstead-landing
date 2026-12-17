@@ -17,7 +17,7 @@ const EnterpriseCta = () => {
         </p>
         <div className="w-full mt-4 flex items-center justify-center text-center gap-4">
           <Button variant="primary" asChild size="medium">
-            <Link href="/contact/sales">Contact sales</Link>
+            <Link href="/contact/enterprise">Contact sales</Link>
           </Button>
         </div>
       </div>

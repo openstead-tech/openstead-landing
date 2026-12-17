@@ -97,7 +97,7 @@ export const plans: PricingInformation[] = [
     id: 'tier_enterprise',
     planId: 'enterprise',
     name: 'Enterprise',
-    href: 'https://forms.supabase.com/enterprise',
+    href: '/contact/enterprise',
     description: 'For large-scale applications running Internet scale workloads.',
     features: [
       'Technical Account Management',
