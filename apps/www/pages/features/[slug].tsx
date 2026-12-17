@@ -199,7 +199,7 @@ const FeaturePage: React.FC<FeaturePageProps> = ({ feature, prevFeature, nextFea
             </SectionContainer>
           </header>
           <SectionContainer className="pt-0!">
-            <div className="prose w-full max-w-3xl mx-auto pb-4 mb-8 border-b flex flex-col md:flex-row gap-4 md:gap-8 flex-wrap justify-center text-sm text-foreground-lighter">
+            {feature.status && <div className="prose w-full max-w-3xl mx-auto pb-4 mb-8 border-b flex flex-col md:flex-row gap-4 md:gap-8 flex-wrap justify-center text-sm text-foreground-lighter">
               <div className="flex gap-2 items-center">
                 <span>Stage:</span>
                 <Badge>{feature.status?.stage}</Badge>
@@ -221,7 +221,7 @@ const FeaturePage: React.FC<FeaturePageProps> = ({ feature, prevFeature, nextFea
                   <Badge>{feature.status?.availableOnSelfHosted ? 'Yes' : 'N/A'}</Badge>
                 )}
               </div>
-            </div>
+            </div>}
             <main className="max-w-xl mx-auto flex flex-col items-start gap-8">
               <FeatureDescription
                 title={feature.title}

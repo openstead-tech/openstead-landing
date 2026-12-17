@@ -5,8 +5,8 @@ import {
   type FeatureType,
 } from './features'
 
-// Only publish capabilities with an Openstead project flow. The upstream list
-// also includes Supabase commercial features that Openstead does not provide.
+// Preserve every upstream feature page. Publish Openstead-specific copy only
+// where there is a known project flow; keep the others clearly unverified.
 const copy: Record<string, { subtitle: string; description: string }> = {
   'postgres-database': {
     subtitle: 'A Postgres database for every Openstead project.',
@@ -65,17 +65,26 @@ ${FEATURE_CTA_MARKER}`,
 }
 
 export const features: FeatureType[] = upstreamFeatures
-  .filter((feature) => feature.slug in copy)
   .map((feature) => {
-    const { heroImageLight, docsUrl, blogUrl, ...publishedFeature } = feature
+    const { heroImageLight, docsUrl, blogUrl, status, ...publishedFeature } = feature
+    const verified = copy[feature.slug]
     return {
       ...publishedFeature,
-      ...copy[feature.slug],
+      title: feature.title.replace(/^Supabase /, ''),
+      subtitle:
+        verified?.subtitle ?? 'Availability in Openstead has not been verified.',
+      description:
+        verified?.description ??
+        'This feature page is retained from the upstream catalog. Openstead has not verified or announced support for this capability. Check your project settings before relying on it.',
       heroImage: '',
       hideHero: true,
-      status: {
-        stage: PRODUCT_STAGES.PUBLIC_BETA,
-        availableOnSelfHosted: false,
-      },
+      ...(verified
+        ? {
+            status: {
+              stage: PRODUCT_STAGES.PUBLIC_BETA,
+              availableOnSelfHosted: false,
+            },
+          }
+        : {}),
     }
   })
