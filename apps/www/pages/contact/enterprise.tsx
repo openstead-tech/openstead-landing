@@ -35,6 +35,7 @@ export default function EnterpriseContact() {
           companyEmail: value('email'),
           message,
           privacyConsent: data.get('privacyConsent') === 'on',
+          honeypot: value('website'),
         }),
       })
       setStatus(response.ok ? 'sent' : 'error')
@@ -67,7 +68,7 @@ export default function EnterpriseContact() {
             <div className="hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} /></div>
             <label className="flex items-start gap-3 text-sm text-[#b5b5b5]"><input type="checkbox" name="privacyConsent" required className="mt-1" /><span>I agree to the processing of my enquiry as described in the <Link href="/privacy" className="text-[#3ecf8e] underline">Privacy Policy</Link>.</span></label>
             {status === 'error' && <p role="alert" className="text-sm text-red-400">We couldn’t send your request. Please try again.</p>}
-            <button type="submit" disabled={status === 'sending'} className="h-11 rounded-md bg-[#3ecf8e] px-5 text-sm font-medium text-[#111] disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Submit'}</button>
+            <button type="submit" tabIndex={0} disabled={status === 'sending'} className="h-11 rounded-md bg-[#3ecf8e] px-5 text-sm font-medium text-[#111] disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Submit'}</button>
           </form>}
       </div>
     </main>
