@@ -29,7 +29,7 @@ export const MetaFaviconsPagesRouter = ({
       <meta name="application-name" content={applicationName} />
       <meta name="theme-color" content={`#${themeColor}`} />
       {genFaviconLinks(basePath, route).map((link) => (
-        <link key={link.rel} {...link} />
+        <link key={link.rel} {...link} href={`${link.href}?v=2`} />
       ))}
       {includeRssXmlFeed && (
         <link rel="alternate" type="application/rss+xml" title="Openstead Updates" href={`${basePath}/rss.xml`} />

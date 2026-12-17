@@ -1,10 +1,10 @@
 {
-  "name": "Supabase",
-  "short_name": "Supabase",
-  "description": "The Postgres development platform.",
+  "name": "Openstead",
+  "short_name": "Openstead",
+  "description": "The managed platform for builders.",
   "display": "standalone",
-  "theme_color": "#1C1C1C",
-  "background_color": "#1C1C1C",
+  "theme_color": "#171717",
+  "background_color": "#171717",
   "icons": [
     {
       "src": "android-icon-192x192.png",

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   title: site_title,
   description: DEFAULT_META_DESCRIPTION,
   icons: {
-    icon: '/brand-assets/openstead-mark.svg',
-    shortcut: '/brand-assets/openstead-mark.svg',
-    apple: '/brand-assets/openstead-mark.svg',
+    icon: '/favicon/favicon.svg?v=2',
+    shortcut: '/favicon/favicon.ico?v=2',
+    apple: '/favicon/apple-icon-180x180.png?v=2',
   },
   manifest: '/site.webmanifest',
   openGraph: {
