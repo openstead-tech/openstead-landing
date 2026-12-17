@@ -20,22 +20,22 @@ const author_url = 'https://github.com/opensteadhq'
 const examples: Example[] = [
   {
     type: 'example', tags: ['Next.js'], products: [PRODUCT_NAMES.DATABASE, PRODUCT_NAMES.AUTHENTICATION],
-    title: 'Next.js Starter', description: 'Start a Next.js application with Openstead.',
+    title: 'Next.js Starter', description: 'A minimal Next.js app with TypeScript and Tailwind CSS, ready to deploy on Openstead.',
     author, author_url, repo_name: 'opensteadhq/nextjs-starter', repo_url: 'https://github.com/opensteadhq/nextjs-starter',
   },
   {
     type: 'example', tags: ['Laravel'], products: [PRODUCT_NAMES.DATABASE, PRODUCT_NAMES.AUTHENTICATION],
-    title: 'Laravel Starter', description: 'Connect a Laravel application to Openstead.',
+    title: 'Laravel Starter', description: 'A deployable Laravel starter configured for Openstead hosting.',
     author, author_url, repo_name: 'opensteadhq/laravel-starter', repo_url: 'https://github.com/opensteadhq/laravel-starter',
   },
   {
     type: 'example', tags: ['Django'], products: [PRODUCT_NAMES.DATABASE],
-    title: 'Django Starter', description: 'Build a Django application with an Openstead database.',
+    title: 'Django Starter', description: 'A deployable Django starter for Openstead hosting.',
     author, author_url, repo_name: 'opensteadhq/django-starter', repo_url: 'https://github.com/opensteadhq/django-starter',
   },
   {
     type: 'example', tags: ['Python'], products: [PRODUCT_NAMES.DATABASE],
-    title: 'Python Worker Starter', description: 'Start a Python worker connected to Openstead.',
+    title: 'Python Worker Starter', description: 'Run a Python background worker or scheduled job on Openstead.',
     author, author_url, repo_name: 'opensteadhq/python-worker-starter', repo_url: 'https://github.com/opensteadhq/python-worker-starter',
   },
   {
