@@ -27,7 +27,7 @@ import {
 import DefaultLayout from '@/components/Layouts/Default'
 import SectionContainer from '@/components/Layouts/SectionContainer'
 import Panel from '@/components/Panel'
-import { features } from '@/data/features'
+import { features } from '@/data/openstead-features'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { FEATURES_PAGE_META as meta } from '@/lib/features-meta'
 import { breadcrumbListSchema, serializeJsonLd } from '@/lib/json-ld'
@@ -179,7 +179,7 @@ function FeaturesPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 0.5, easing: 'easeOut' } }}
             >
-              <h1 className="h1 text-foreground m-0!">Supabase Features</h1>
+              <h1 className="h1 text-foreground m-0!">Openstead Features</h1>
               <p className="text-foreground-light text-base">
                 Everything you need <br className="md:hidden" /> to build and ship your next
                 project.

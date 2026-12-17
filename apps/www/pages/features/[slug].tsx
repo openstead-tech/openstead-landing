@@ -11,7 +11,7 @@ import { FeatureDescription } from '@/components/FeatureDescription'
 import DefaultLayout from '@/components/Layouts/Default'
 import SectionContainer from '@/components/Layouts/SectionContainer'
 import PrevNextFeatureNav from '@/components/PrevNextFeatureNav'
-import { features } from '@/data/features'
+import { features } from '@/data/openstead-features'
 import type { FeatureType } from '@/data/features'
 
 interface FeaturePageProps {
@@ -56,9 +56,9 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
 const FeaturePage: React.FC<FeaturePageProps> = ({ feature, prevFeature, nextFeature }) => {
   const meta = {
-    title: `${feature.title} | Supabase Features`,
+    title: `${feature.title} | Openstead Features`,
     description: feature.subtitle,
-    url: `https://supabase.com/features/${feature.slug}`,
+    url: `https://openstead.tech/features/${feature.slug}`,
     // image: ogImageUrl,
   }
 

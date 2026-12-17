@@ -1,4 +1,5 @@
-import { features, type FeatureType } from '~/data/features'
+import { features } from '~/data/openstead-features'
+import type { FeatureType } from '~/data/features'
 import { ArrowLeft, ArrowRight, List } from 'lucide-react'
 import Link, { LinkProps } from 'next/link'
 import { useRouter } from 'next/router'
@@ -83,7 +84,7 @@ const PrevNextFeatureNav: React.FC<Props> = ({
             </DropdownMenuItem>
             <DropdownMenuSeparator className="mb-0" />
             <DropdownMenuGroup className="max-h-[400px] overflow-y-scroll py-1">
-              {features
+              {[...features]
                 .sort((a, b) => {
                   if (a['title'] < b['title']) return -1
                   if (a['title'] > b['title']) return 1
