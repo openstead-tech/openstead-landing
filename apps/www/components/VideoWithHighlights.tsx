@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { useTheme } from 'next-themes'
 
 type VideoType = {
   sources: {
@@ -16,8 +15,6 @@ interface Props {
 }
 
 const VideoWithHighlights = (props: Props) => {
-  const { resolvedTheme } = useTheme()
-
   return (
     <div className="relative h-full w-full">
       <video
@@ -29,16 +26,13 @@ const VideoWithHighlights = (props: Props) => {
         autoPlay
         controls={false}
         playsInline
-        poster={
-          props.video.poster ??
-          `/images/index/dashboard/supabase-table-editor${resolvedTheme?.includes('dark') ? '' : '-light'}.png`
-        }
+        poster={props.video.poster}
       >
         {props.video.sources.map((source, i) => (
           <source
-            key={`${source.src}${i === 0 ? '.webm' : '.mp4'}`}
-            src={`${source.src}${i === 0 ? '.webm' : '.mp4'}`}
-            type={(source.type ?? i === 0) ? 'video/webm' : 'video/mp4'}
+            key={`${source.src}-${i}`}
+            src={source.src}
+            type={source.type}
           />
         ))}
       </video>
