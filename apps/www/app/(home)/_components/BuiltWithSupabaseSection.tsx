@@ -10,15 +10,10 @@ import { useSendTelemetryEvent } from '@/lib/telemetry'
 const EXAMPLE_LOGO: Record<string, { src: string; invert?: boolean }> = {
   'Stripe Subscriptions Starter': { src: '/images/logos/frameworks/stripe.svg' },
   'Next.js Starter': { src: '/images/logos/frameworks/nextjs.svg', invert: true },
-  'Laravel Starter': { src: '/images/logos/frameworks/laravel.svg' },
-  'Django Starter': { src: '/images/logos/frameworks/django.svg' },
-  'Python Worker Starter': { src: '/images/logos/frameworks/python.svg' },
-  'JavaScript SDK': { src: '/images/logos/frameworks/javascript.svg' },
   'AI Chatbot': { src: '/images/logos/frameworks/openai.svg', invert: true },
   'LangChain + Next.js Starter': { src: '/images/logos/frameworks/langchain.svg' },
   'Flutter User Management': { src: '/images/logos/frameworks/flutter.svg' },
   'Expo React Native Starter': { src: '/images/logos/frameworks/expo.svg', invert: true },
-  'Flutter SDK': { src: '/images/logos/frameworks/flutter.svg' },
 }
 
 function SkeletonBar({ className }: { className?: string }) {
@@ -122,7 +117,7 @@ export function BuiltWithSupabaseSection() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <h3 className="text-2xl md:text-4xl text-foreground-lighter max-w-xl">
           Kickstart your next project <br />
-          <span className="text-foreground">with Openstead starters and clients</span>
+          <span className="text-foreground">with production ready templates</span>
         </h3>
         <a
           href="https://github.com/opensteadhq"
