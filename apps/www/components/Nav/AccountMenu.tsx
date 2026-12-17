@@ -1,6 +1,5 @@
 'use client'
 
-import { logOut, useUser } from 'common/auth'
 import { Command } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, KeyboardShortcut } from 'ui'
@@ -12,21 +11,19 @@ import {
   TopNavThemeGroup,
 } from 'ui-patterns/TopNav/TopNavDropdown'
 
-export const AccountMenu = () => {
-  const user = useUser()
+export const AccountMenu = ({ email }: { email: string | null }) => {
   const { theme, setTheme } = useTheme()
   const setCommandMenuOpen = useSetCommandMenuOpen()
 
   const handleCommandMenuSelect = () => setCommandMenuOpen(true)
 
-  const handleSignOut = async () => {
-    await logOut()
+  const handleSignOut = () => {
     window.location.assign('https://app.openstead.tech/logout')
   }
 
   return (
-    <TopNavDropdown>
-      <TopNavAccountItems email={user?.email} />
+    <TopNavDropdown signedIn>
+      <TopNavAccountItems email={email ?? undefined} />
       <DropdownMenuItem className="gap-2" onSelect={handleCommandMenuSelect}>
         <Command aria-hidden className="size-4 text-foreground-lighter" strokeWidth={1.5} />
         Command Menu

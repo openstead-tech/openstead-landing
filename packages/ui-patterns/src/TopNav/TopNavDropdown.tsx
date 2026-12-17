@@ -21,6 +21,7 @@ import {
 export interface TopNavDropdownProps {
   children: ReactNode
   className?: string
+  signedIn?: boolean
 }
 
 export interface TopNavThemeGroupProps {
@@ -40,7 +41,7 @@ interface TriggerIconProps {
   user: User | null
 }
 
-export const TopNavDropdown = ({ children, className }: TopNavDropdownProps) => {
+export const TopNavDropdown = ({ children, className, signedIn }: TopNavDropdownProps) => {
   const user = useUser()
   const isUserLoading = useIsUserLoading()
 
@@ -53,14 +54,14 @@ export const TopNavDropdown = ({ children, className }: TopNavDropdownProps) => 
             buttonVariants({ variant: 'default' }),
             'size-7.5 min-w-7.5 space-x-0 border-default bg-transparent px-0 text-foreground-light',
             'hover:border-strong hover:bg-overlay-hover/50! data-open:border-stronger data-open:bg-overlay-hover/30',
-            user ? 'overflow-hidden rounded-full' : null,
+            user || signedIn ? 'overflow-hidden rounded-full' : null,
             isUserLoading
               ? 'in-data-signed-in:overflow-hidden in-data-signed-in:rounded-full'
               : null,
             className
           )}
         >
-          {isUserLoading ? <LoadingTriggerIcon /> : <TriggerIcon user={user} />}
+          {signedIn ? <UserIcon aria-hidden className="size-4" strokeWidth={1.5} /> : isUserLoading ? <LoadingTriggerIcon /> : <TriggerIcon user={user} />}
           <span className="sr-only">Open menu</span>
         </button>
       </DropdownMenuTrigger>

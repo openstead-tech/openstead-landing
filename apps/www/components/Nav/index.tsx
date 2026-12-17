@@ -5,7 +5,6 @@ import { getMenu } from 'data/nav'
 import { useSendTelemetryEvent } from 'lib/telemetry'
 import { usePathname } from 'next/navigation'
 import React, { useRef, useState } from 'react'
-import { useIsLoggedIn } from 'common'
 import { Button, cn, FloatingPlate } from 'ui'
 import { TopNavMenu, TopNavMenuItem, TopNavMenuLink } from 'ui-patterns/TopNav/TopNavMenu'
 import { TopNavMenuToggle } from 'ui-patterns/TopNav/TopNavMenuToggle'
@@ -16,6 +15,7 @@ import { getLinkComponent } from './MenuItem'
 import { MobileMenu } from './MobileMenu'
 import RightClickBrandLogo from './RightClickBrandLogo'
 import { DASHBOARD_SIGN_IN_URL, DASHBOARD_SIGN_UP_URL } from '@/lib/dashboard-links'
+import { useStudioSession } from '@/lib/studio-session'
 
 interface Props {
   hideNavbar: boolean
@@ -28,7 +28,8 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const menu = getMenu()
   const sendTelemetryEvent = useSendTelemetryEvent()
-  const isLoggedIn = useIsLoggedIn()
+  const studioSession = useStudioSession()
+  const isLoggedIn = studioSession.authenticated === true
 
   const isGAWeekSection = pathname?.startsWith('/ga-week')
   const isStateOfStartupsPage = pathname?.startsWith('/state-of-startups')
@@ -110,9 +111,9 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                     <Button asChild>
                       <a href="https://app.openstead.tech/organizations">Dashboard</a>
                     </Button>
-                    <AccountMenu />
+                    <AccountMenu email={studioSession.email} />
                   </div>
-                ) : (
+                ) : studioSession.authenticated === false ? (
                   <>
                       {isStateOfStartupsPage ? (
                         <FloatingPlate rounded="md" className="hidden lg:inline-flex">
@@ -159,7 +160,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                         </a>
                       </Button>
                   </>
-                )}
+                ) : null}
 
               </div>
             </div>
@@ -180,6 +181,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
         toggleRef={menuButtonRef}
         onLinkClick={handleMenuClose}
         className="lg:hidden"
+        isLoggedIn={studioSession.authenticated}
       />
     </>
   )

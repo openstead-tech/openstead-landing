@@ -16,6 +16,7 @@ import { isCrossZoneHref } from '@/lib/cross-zone'
 import { useSendTelemetryEvent } from '@/lib/telemetry'
 
 interface MobileMenuProps {
+  isLoggedIn: boolean | null
   open: boolean
   menu: Menu
   toggleRef: RefObject<HTMLElement | null>
@@ -23,7 +24,7 @@ interface MobileMenuProps {
   className?: string
 }
 
-export const MobileMenu = ({ open, menu, toggleRef, onLinkClick, className }: MobileMenuProps) => {
+export const MobileMenu = ({ open, menu, toggleRef, onLinkClick, className, isLoggedIn }: MobileMenuProps) => {
   const sendTelemetryEvent = useSendTelemetryEvent()
   const [pickedTitle, setPickedTitle] = useState<string>(menu.primaryNav[0].title)
   const pickedItem = menu.primaryNav.find((menuItem) => menuItem.title === pickedTitle)
@@ -51,9 +52,9 @@ export const MobileMenu = ({ open, menu, toggleRef, onLinkClick, className }: Mo
       toggleRef={toggleRef}
       onClick={handleDrawerClick}
       className={className}
-      footer={
+      footer={isLoggedIn === null ? null :
         <MobileNavAccountActions
-          isLoggedIn={false}
+          isLoggedIn={isLoggedIn}
           onSignInClick={handleSignInClick}
           onSignUpClick={handleSignUpClick}
         />
