@@ -4,7 +4,7 @@ import getContent from '~/data/home/content'
 import dynamic from 'next/dynamic'
 
 import { BuiltWithSupabaseSection } from './BuiltWithSupabaseSection'
-import { BuildPathsSection } from './BuildPathsSection'
+import { CustomerStoriesSection } from './CustomerStoriesSection'
 import { CommunityResourcesSection } from './CommunityResourcesSection'
 import { Hero } from './Hero'
 
@@ -37,7 +37,7 @@ export function HomeContent({ frameworksSlot }: { frameworksSlot: React.ReactNod
         <BuiltWithSupabaseSection />
       </section>
       <section id="build-paths">
-        <BuildPathsSection />
+        <CustomerStoriesSection />
       </section>
       <section id="community">
         <CommunityResourcesSection />

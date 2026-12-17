@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { Code2, Database, FolderOpen, LockKeyhole, Plug } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from 'ui'
@@ -10,16 +11,14 @@ import { useSendTelemetryEvent } from '@/lib/telemetry'
 
 const customerStories = [
   {
-    name: 'Lovable',
-    icon: '/images/customers/logos/lovable-homepage-icon.svg',
-    tagline: 'Powering millions of AI-generated apps with a complete Supabase backend.',
-    quote:
-      'Lovable is about unlocking creativity for anyone. Only 1% of the population knows how to code. Lovable has unlocked that ability for the other 99%.',
-    author: 'Bryan Byrne, Product Manager, Lovable',
-    authorImg: '/images/blog/avatars/bryan-byrne-lovable.jpeg',
-    slug: 'lovable',
-    rawIcon: true,
-    iconFilter: 'brightness(0) invert(1)',
+    name: 'Postgres Database',
+    icon: Database,
+    tagline: 'Build on a managed Postgres project.',
+    quote: 'Create tables, write SQL, and work with your data in Openstead Studio.',
+    author: 'Openstead product',
+    authorImg: '/brand-assets/openstead-icon-white.svg',
+    slug: 'database',
+    href: '/database',
     bgColor: '#FD49A8',
     bgGradient:
       'linear-gradient(to bottom, #FD49A8 0%, #FD2980 10%, #FC1A58 20%, #FA1F41 30%, #FA2733 40%, #FB3D26 50%, #FC541F 60%, #FE6A1E 70%, #FE771D 80%, #FF861B 90%, #FF8F1B 100%)',
@@ -27,64 +26,56 @@ const customerStories = [
     textColor: 'light' as 'light' | 'dark',
   },
   {
-    name: 'eXp Realty',
-    icon: '/images/customers/logos/exprealty-homepage-icon.svg',
-    rawIcon: true,
-    iconFilter: 'brightness(0) invert(1)',
-    iconScale: 1.35,
-    tagline: 'Empowering 2,000+ employees to build production software with AI.',
-    quote:
-      "The thing that makes everything possible, all of our rapid development now and AI-generated or assisted development, is Supabase. That's the giant whose shoulders we can stand on.",
-    author: 'Seth Siegler, Chief Innovation Officer, eXp Realty',
-    authorImg: '/images/blog/avatars/seth-siegler.jpg',
-    slug: 'exprealty',
+    name: 'Authentication',
+    icon: LockKeyhole,
+    tagline: 'Add user accounts to your application.',
+    quote: 'Manage sign-in, sessions, and access alongside your project data.',
+    author: 'Openstead product',
+    authorImg: '/brand-assets/openstead-icon-white.svg',
+    slug: 'auth',
+    href: '/auth',
     bgColor: '#0c0f24',
     bgGradient: '#0c0f24',
     dimBgColor: '#0c0f24',
     textColor: 'light' as 'light' | 'dark',
   },
   {
-    name: 'Phoenix Energy',
-    icon: '/images/customers/logos/phoenix-energy-homepage-icon.svg',
-    rawIcon: true,
-    iconFilter: 'brightness(0) invert(1)',
-    tagline: 'Migrated critical infrastructure from MongoDB with zero downtime.',
-    quote:
-      'We needed a system that could handle serious performance and security requirements — without slowing down our developers. Supabase has given us both.',
-    author: 'Kris Woods, CTO, Phoenix Energy',
-    authorImg: '/images/blog/avatars/kris-woods-phoenix-energy.jpg',
-    slug: 'phoenix-energy',
+    name: 'Storage',
+    icon: FolderOpen,
+    tagline: 'Keep files with your project.',
+    quote: 'Organize uploads and control how your application accesses them.',
+    author: 'Openstead product',
+    authorImg: '/brand-assets/openstead-icon-white.svg',
+    slug: 'storage',
+    href: '/storage',
     bgColor: '#002533',
     bgGradient: '#002533',
     dimBgColor: '#002533',
     textColor: 'light' as 'light' | 'dark',
   },
   {
-    name: 'Chatbase',
-    icon: '/images/customers/logos/chatbase-homepage-icon.svg',
-    tagline: 'Scaled from zero to $10M ARR on a single Postgres-backed platform.',
-    quote:
-      "Instead of splitting things out as we go, we try to consolidate things more as we do. The technology itself works better when you have things that are closely tied together. That's why we're on Supabase.",
-    author: 'Yasser Elsaid, Founder and CEO, Chatbase',
-    authorImg: '/images/blog/avatars/yasser-elsaid-chatbase.jpeg',
-    slug: 'chatbase',
-    rawIcon: true,
-    iconFilter: 'brightness(0) invert(1)',
+    name: 'Studio',
+    icon: Code2,
+    tagline: 'One place to work with your project.',
+    quote: 'Explore your schema, edit tables, and manage project settings from Studio.',
+    author: 'Openstead product',
+    authorImg: '/brand-assets/openstead-icon-white.svg',
+    slug: 'studio',
+    href: 'https://openstead-studio.onrender.com/',
     bgColor: '#000000',
     bgGradient: '#000000',
     dimBgColor: '#000000',
     textColor: 'light' as 'light' | 'dark',
   },
   {
-    name: 'Rally',
-    icon: '/images/customers/logos/rally-icon.svg',
-    rawIcon: true,
-    tagline: 'From first line of code to fully licensed fintech in three months.',
-    quote:
-      "We could not have built this company without Supabase. If I had to go and build all these components myself, we wouldn't even have launched.",
-    author: 'Thiago Peres, Founder & CTO, Rally',
-    authorImg: '/images/blog/avatars/thiago-peres-rally.jpeg',
-    slug: 'rally',
+    name: 'Project API',
+    icon: Plug,
+    tagline: 'Connect your application to Openstead.',
+    quote: 'Use your project URL and publishable key to connect your app to its backend.',
+    author: 'Openstead product',
+    authorImg: '/brand-assets/openstead-icon-white.svg',
+    slug: 'api',
+    href: '/docs',
     bgColor: 'color(display-p3 0.275 0.306 0.8)',
     bgGradient:
       'linear-gradient(to bottom left, color(display-p3 0.275 0.306 0.8 / 1) 0%, color(display-p3 0.118 0.176 0.769 / 1) 100%)',
@@ -100,19 +91,12 @@ function IconChip({
   story: (typeof customerStories)[0]
   size?: 'sm' | 'md'
 }) {
-  const isLight = story.textColor === 'light'
-  const s = story as any
-  const filter =
-    s.iconFilter ?? (s.rawIcon ? undefined : isLight ? 'brightness(0) invert(1)' : 'brightness(0)')
+  const Icon = story.icon
   return (
-    <img
-      src={story.icon}
-      alt={story.name}
+    <Icon
+      aria-label={story.name}
       className={cn('object-contain shrink-0', size === 'md' ? 'h-8 w-8' : 'h-6 w-6')}
-      style={{
-        filter,
-        transform: s.iconScale ? `scale(${s.iconScale})` : undefined,
-      }}
+      color={story.textColor === 'light' ? 'white' : '#111'}
     />
   )
 }
@@ -134,14 +118,14 @@ export function CustomerStoriesSection() {
       <SectionContainer className="py-0!">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h3 className="text-2xl md:text-4xl text-foreground-lighter max-w-xl">
-            How industry leaders <br />{' '}
-            <span className="text-foreground">are building with Supabase</span>
+            Build your next project <br />{' '}
+            <span className="text-foreground">with Openstead</span>
           </h3>
           <Link
-            href="/customers"
+            href="#products"
             className="text-sm text-foreground-light hover:text-foreground underline"
           >
-            More customer stories
+            Explore products
           </Link>
         </div>
       </SectionContainer>
@@ -210,7 +194,7 @@ export function CustomerStoriesSection() {
                       </p>
                     </div>
                     <Link
-                      href={`/customers/${story.slug}`}
+                      href={story.href}
                       onClick={() =>
                         sendTelemetryEvent({
                           action: 'homepage_customer_story_card_clicked',
@@ -220,7 +204,7 @@ export function CustomerStoriesSection() {
                       className="text-xs underline"
                       style={{ color: isDark ? '#555' : 'rgba(255,255,255,0.7)' }}
                     >
-                      Read the story →
+                      Explore {story.name} →
                     </Link>
                   </div>
                 )}
@@ -332,7 +316,7 @@ export function CustomerStoriesSection() {
                       </motion.p>
                     </motion.div>
                     <Link
-                      href={`/customers/${story.slug}`}
+                      href={story.href}
                       onClick={() =>
                         sendTelemetryEvent({
                           action: 'homepage_customer_story_card_clicked',
@@ -342,7 +326,7 @@ export function CustomerStoriesSection() {
                       className="text-xs underline"
                       style={{ color: isDark ? '#555' : 'rgba(255,255,255,0.7)' }}
                     >
-                      Read the story →
+                      Explore {story.name} →
                     </Link>
                   </motion.div>
                 </motion.div>
