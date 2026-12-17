@@ -24,7 +24,7 @@ export function FrameworksSectionClient({ frameworks }: { frameworks: Framework[
   const active = frameworks[activeIdx]
   const docsLinkLabel = (
     <>
-      {`Read docs for ${active.name}`}
+      {`View client for ${active.name}`}
       <svg
         width={12}
         height={12}

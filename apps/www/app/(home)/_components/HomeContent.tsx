@@ -4,23 +4,16 @@ import getContent from '~/data/home/content'
 import dynamic from 'next/dynamic'
 
 import { BuiltWithSupabaseSection } from './BuiltWithSupabaseSection'
+import { BuildPathsSection } from './BuildPathsSection'
+import { CommunityResourcesSection } from './CommunityResourcesSection'
 import { Hero } from './Hero'
 
 const Products = dynamic(() => import('@/components/Products/index'))
-const CommunitySection = dynamic(() =>
-  import('./CommunitySectionV2').then((mod) => mod.CommunitySectionV2)
-)
 const CTASection = dynamic(() => import('./CTASection').then((mod) => mod.CTASection))
-const CustomerStoriesSection = dynamic(() =>
-  import('./CustomerStoriesSection').then((mod) => mod.CustomerStoriesSection)
-)
 const DashboardFeaturesSection = dynamic(() =>
   import('./DashboardFeaturesSection').then((mod) => mod.DashboardFeaturesSection)
 )
 const LogosGrid = dynamic(() => import('./LogosGrid').then((mod) => mod.LogosGrid))
-const OpenSourceSection = dynamic(() =>
-  import('./OpenSourceSection').then((mod) => mod.OpenSourceSection)
-)
 
 export function HomeContent({ frameworksSlot }: { frameworksSlot: React.ReactNode }) {
   const content = getContent()
@@ -43,14 +36,11 @@ export function HomeContent({ frameworksSlot }: { frameworksSlot: React.ReactNod
       <section id="examples" className="border-b border-border">
         <BuiltWithSupabaseSection />
       </section>
-      <section id="customer-stories">
-        <CustomerStoriesSection />
+      <section id="build-paths">
+        <BuildPathsSection />
       </section>
       <section id="community">
-        <CommunitySection />
-      </section>
-      <section id="open-source" className="border-b border-border overflow-hidden">
-        <OpenSourceSection />
+        <CommunityResourcesSection />
       </section>
       <section id="cta">
         <CTASection />

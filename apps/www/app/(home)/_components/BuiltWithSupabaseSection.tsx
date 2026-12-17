@@ -14,6 +14,7 @@ const EXAMPLE_LOGO: Record<string, { src: string; invert?: boolean }> = {
   'LangChain + Next.js Starter': { src: '/images/logos/frameworks/langchain.svg' },
   'Flutter User Management': { src: '/images/logos/frameworks/flutter.svg' },
   'Expo React Native Starter': { src: '/images/logos/frameworks/expo.svg', invert: true },
+  'Flutter SDK': { src: '/images/logos/frameworks/flutter.svg' },
 }
 
 function SkeletonBar({ className }: { className?: string }) {
@@ -117,13 +118,13 @@ export function BuiltWithSupabaseSection() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <h3 className="text-2xl md:text-4xl text-foreground-lighter max-w-xl">
           Kickstart your next project <br />
-          <span className="text-foreground">with production ready templates</span>
+          <span className="text-foreground">with starters and clients</span>
         </h3>
         <a
-          href="/docs/guides/examples"
+          href="https://github.com/opensteadhq"
           className="text-sm text-foreground-light hover:text-foreground underline"
         >
-          View all examples
+          Explore GitHub
         </a>
       </div>
 

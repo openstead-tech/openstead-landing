@@ -67,17 +67,17 @@ export default () => {
       tabs: [
         {
           label: 'Table Editor',
-          panel: ({ isDark }: { isDark: boolean }) => (
+          panel: () => (
             <VideoWithHighlights
               video={{
                 title: 'Table editor preview',
                 sources: [
                   {
-                    src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-table-editor${isDark ? '' : '-light'}`,
+                    src: '/videos/home/table-editor.mp4',
                     type: 'video/mp4',
                   },
                 ],
-                poster: `/images/index/dashboard/supabase-table-editor${isDark ? '' : '-light'}.png`,
+                poster: '/videos/home/table-editor.jpg',
               }}
             />
           ),
@@ -100,17 +100,17 @@ export default () => {
         },
         {
           label: 'SQL Editor',
-          panel: ({ isDark }: { isDark: boolean }) => (
+          panel: () => (
             <VideoWithHighlights
               video={{
                 title: 'SQL editor preview',
                 sources: [
                   {
-                    src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-sql-editor${isDark ? '' : '-light'}`,
+                    src: '/videos/home/sql-editor.mp4',
                     type: 'video/mp4',
                   },
                 ],
-                poster: `/images/index/dashboard/supabase-sql-editor${isDark ? '' : '-light'}.png`,
+                poster: '/videos/home/sql-editor.jpg',
               }}
             />
           ),
@@ -132,17 +132,17 @@ export default () => {
         },
         {
           label: 'RLS Policies',
-          panel: ({ isDark }: { isDark: boolean }) => (
+          panel: () => (
             <VideoWithHighlights
               video={{
                 title: 'Row Level Security preview',
                 sources: [
                   {
-                    src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-rls${isDark ? '' : '-light'}`,
+                    src: '/videos/home/rls-policies.mp4',
                     type: 'video/mp4',
                   },
                 ],
-                poster: `/images/index/dashboard/supabase-rls${isDark ? '' : '-light'}.png`,
+                poster: '/videos/home/rls-policies.jpg',
               }}
             />
           ),
