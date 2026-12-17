@@ -106,7 +106,7 @@ async function generate() {
         const segments = page.split('/').slice(1, -1)
         if (segments.some((segment) => segment.includes('['))) return null
         const path = segments.filter((segment) => !/^\(.*\)$/.test(segment)).join('/')
-        return urlEntry(`https://supabase.com${path ? `/${path}` : ''}`)
+        return urlEntry(`https://openstead.tech${path ? `/${path}` : ''}`)
       }
 
       const path = page
@@ -182,7 +182,7 @@ async function generate() {
         ? contentLastmod(page)
         : undefined
 
-      return urlEntry(`https://supabase.com${route}`, lastmod)
+      return urlEntry(`https://openstead.tech${route}`, lastmod)
     })
     .filter(Boolean)
 
@@ -192,7 +192,7 @@ async function generate() {
       'No prerendered /features/[slug] pages found in .next/prerender-manifest.json; refusing to write a sitemap without them'
     )
   }
-  const featureUrls = featurePaths.map((path) => urlEntry(`https://supabase.com${path}`))
+  const featureUrls = featurePaths.map((path) => urlEntry(`https://openstead.tech${path}`))
 
   // Changelog detail pages are dynamic routes; include them from generated changelog RSS links.
   const changelogDetailUrls = (() => {
@@ -205,7 +205,7 @@ async function generate() {
 
     const lastmodByUrl = new Map()
     for (const [, item] of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-      const link = item.match(/<link>(https:\/\/supabase\.com\/changelog\/[^<]+)<\/link>/)?.[1]
+      const link = item.match(/<link>(https:\/\/openstead\.tech\/changelog\/[^<]+)<\/link>/)?.[1]
       if (!link || lastmodByUrl.has(link)) continue
       const pubDate = item.match(/<pubDate>([^<]*)<\/pubDate>/)?.[1]
       lastmodByUrl.set(link, pubDate ? changelogLastmod(pubDate, link) : undefined)
@@ -217,12 +217,7 @@ async function generate() {
   // /evals, /migrate/instantdb, and the public /dashboard auth pages are served by other apps
   // proxied onto supabase.com via rewrites in lib/rewrites.js, so they have no page file for the
   // globs above to find. Hardcode them here.
-  const proxiedAppUrls = [
-    urlEntry('https://supabase.com/evals'),
-    urlEntry('https://supabase.com/migrate/instantdb'),
-    urlEntry('https://supabase.com/dashboard/sign-in'),
-    urlEntry('https://supabase.com/dashboard/sign-up'),
-  ]
+  const proxiedAppUrls = []
 
   const sitemap = `
     <?xml version="1.0" encoding="UTF-8"?>
@@ -248,16 +243,7 @@ async function generate() {
   const sitemapRouter = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://supabase.com/sitemap_www.xml</loc>
-  </sitemap>
-  <sitemap>
-    <loc>https://supabase.com/docs/sitemap.xml</loc>
-  </sitemap>
-  <sitemap>
-    <loc>https://supabase.com/kb/sitemap-index.xml</loc>
-  </sitemap>
-  <sitemap>
-    <loc>https://supabase.com/library/sitemap.xml</loc>
+    <loc>https://openstead.tech/sitemap_www.xml</loc>
   </sitemap>
 </sitemapindex>
 `

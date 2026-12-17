@@ -5,6 +5,7 @@ import '../pages/launch-week/launchWeek.css'
 
 import { inter, manrope, sourceCodePro } from '~/lib/fonts'
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 
 import Providers from './providers'
 import { APP_NAME, DEFAULT_META_DESCRIPTION } from '@/lib/constants'
@@ -53,6 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${manrope.variable} ${inter.variable} ${sourceCodePro.variable}`}
     >
       <body>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-4HWHQX27MP" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments)} gtag('js', new Date()); gtag('config', 'G-4HWHQX27MP');`}
+        </Script>
         <Providers>
           {children}
         </Providers>
