@@ -62,7 +62,7 @@ export function FrameworksSectionClient({ frameworks }: { frameworks: Framework[
           {/* Left: title */}
           <div className="flex flex-col justify-between gap-6 md:gap-10">
             <h3 className="text-2xl md:text-4xl text-foreground-lighter">
-              Use Supabase with{' '}
+              Use Openstead with{' '}
               <span className="md:block">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span

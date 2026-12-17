@@ -24,7 +24,7 @@ export default () => {
       ),
       subheading: (
         <>
-          Supabase is the Postgres development platform. <br className="hidden md:block" />
+          Openstead is a managed Postgres development platform. <br className="hidden md:block" />
           Start your project with a Postgres database, Authentication, instant APIs, Edge Functions,
           Realtime subscriptions, Storage, and Vector embeddings.
         </>
@@ -32,7 +32,7 @@ export default () => {
       image: '/images/index/gradient-bg.png',
       cta: {
         label: 'Start your project',
-        link: 'https://app.supabase.com',
+        link: 'https://openstead-studio.onrender.com/',
       },
       secondaryCta: {
         label: 'Documentation',
@@ -53,7 +53,7 @@ export default () => {
           ),
           description_short: 'Instant ready-to-use REST APIs.',
           label: '',
-          url: 'https://supabase.com/docs/guides/api',
+          url: '/database',
         },
       },
     },
@@ -70,7 +70,7 @@ export default () => {
           panel: ({ isDark }: { isDark: boolean }) => (
             <VideoWithHighlights
               video={{
-                title: 'Supabase dashboard table editor',
+                title: 'Table editor preview',
                 sources: [
                   {
                     src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-table-editor${isDark ? '' : '-light'}`,
@@ -103,7 +103,7 @@ export default () => {
           panel: ({ isDark }: { isDark: boolean }) => (
             <VideoWithHighlights
               video={{
-                title: 'Supabase dashboard SQL editor',
+                title: 'SQL editor preview',
                 sources: [
                   {
                     src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-sql-editor${isDark ? '' : '-light'}`,
@@ -135,7 +135,7 @@ export default () => {
           panel: ({ isDark }: { isDark: boolean }) => (
             <VideoWithHighlights
               video={{
-                title: 'Supabase dashboard Row Level Security',
+                title: 'Row Level Security preview',
                 sources: [
                   {
                     src: `https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-rls${isDark ? '' : '-light'}`,

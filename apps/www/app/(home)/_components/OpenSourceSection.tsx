@@ -160,7 +160,7 @@ export function OpenSourceSection() {
             <div>
               <h2 className="text-4xl text-foreground text-balance">Open source from day one</h2>
               <p className="mt-4 text-sm leading-relaxed text-foreground-lighter">
-                Supabase is built in the open because we believe great developer tools should be
+                Openstead is built in the open because we believe great developer tools should be
                 transparent, inspectable, and owned by the community. Read, contribute, self-host.
                 You&apos;re never locked in, and always in control.
               </p>
@@ -182,7 +182,7 @@ export function OpenSourceSection() {
                 }
               >
                 <Link
-                  href="https://github.com/supabase"
+                  href="https://github.com/openstead-tech"
                   target="_blank"
                   onClick={() => sendTelemetryEvent({ action: 'homepage_github_button_clicked' })}
                 >

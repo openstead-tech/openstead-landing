@@ -16,7 +16,7 @@ export function CTASection() {
         <div className="flex items-center gap-2">
           <Button variant="primary" asChild size="medium">
             <a
-              href="https://v3.dashboard.openstead.tech/register"
+              href="https://openstead-studio.onrender.com/"
             >
               Start your project
             </a>
