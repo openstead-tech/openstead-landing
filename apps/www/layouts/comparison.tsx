@@ -1,6 +1,7 @@
 import CTABanner from '~/components/CTABanner'
 import DefaultLayout from '~/components/Layouts/Default'
 import { getAbsoluteBlogSocialImage } from '~/lib/blog-images'
+import { SITE_ORIGIN } from '~/lib/constants'
 import { generateReadingTime } from '~/lib/helpers'
 import authors from 'lib/authors.json'
 import { MDXClient } from 'next-mdx-remote-client/csr'
@@ -20,16 +21,16 @@ const LayoutComparison = ({ components, props }: Props) => {
 
   const authorArray = props.blog.author.split(',')
 
-  const author = []
-  for (let i = 0; i < authorArray.length; i++) {
-    author.push(
-      // @ts-ignore
-      authors.find((authors: string) => {
-        // @ts-ignore
-        return authors.author_id === authorArray[i]
-      })
-    )
-  }
+  const author = authorArray.map((authorId: string) =>
+    authorId === 'oluwamayowa'
+      ? {
+          author: 'Oluwamayowa Oladosu',
+          position: 'CTO and Co-Founder',
+          author_url: 'https://github.com/mayowaoladosu',
+          author_image_url: 'https://avatars.githubusercontent.com/u/122877254?v=4',
+        }
+      : authors.find((candidate) => candidate.author_id === authorId),
+  )
 
   const NextCard = (props: any) => {
     const { post, label, className } = props
@@ -51,6 +52,7 @@ const LayoutComparison = ({ components, props }: Props) => {
       </Link>
     )
   }
+  const comparisonUrl = `${SITE_ORIGIN}/alternatives/${props.blog.slug}`
 
   return (
     <>
@@ -59,7 +61,7 @@ const LayoutComparison = ({ components, props }: Props) => {
         openGraph={{
           title: props.blog.title,
           description: props.blog.description,
-          url: `https://supabase.com/alternatives/${props.blog.slug}`,
+          url: comparisonUrl,
           type: 'article',
           article: {
             //
@@ -69,13 +71,13 @@ const LayoutComparison = ({ components, props }: Props) => {
             //
             // to do: author urls should be internal in future
             // currently we have external links to github profiles
-            authors: [props.blog.author_url],
+            authors: author.filter(Boolean).map((entry: any) => entry.author_url),
             tags: props.blog.tags?.map((cat: string) => {
               return cat
             }),
           },
           images: (() => {
-            const url = getAbsoluteBlogSocialImage(props.blog, 'https://supabase.com')
+            const url = getAbsoluteBlogSocialImage(props.blog, SITE_ORIGIN)
             if (!url) return []
             return [{ url }]
           })(),
@@ -131,7 +133,7 @@ const LayoutComparison = ({ components, props }: Props) => {
               <div className="text-foreground-lighter text-sm">Share this article</div>
               <div className="mt-4 flex items-center space-x-4">
                 <Link
-                  href={`https://twitter.com/share?text=${props.blog.title}&url=https://supabase.com/blog/${props.blog.slug}`}
+                  href={`https://twitter.com/share?text=${encodeURIComponent(props.blog.title)}&url=${encodeURIComponent(comparisonUrl)}`}
                   target="_blank"
                   className="text-muted hover:text-foreground"
                 >
@@ -150,7 +152,7 @@ const LayoutComparison = ({ components, props }: Props) => {
                 </Link>
 
                 <Link
-                  href={`https://www.linkedin.com/shareArticle?url=https://supabase.com/blog/${props.blog.slug}&title=${props.blog.title}`}
+                  href={`https://www.linkedin.com/shareArticle?url=${encodeURIComponent(comparisonUrl)}&title=${encodeURIComponent(props.blog.title)}`}
                   target="_blank"
                   className="text-muted hover:text-foreground"
                 >

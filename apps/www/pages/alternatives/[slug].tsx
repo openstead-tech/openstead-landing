@@ -1,5 +1,4 @@
 import matter from 'gray-matter'
-import authors from 'lib/authors.json'
 import LayoutComparison from '~/layouts/comparison'
 import mdxComponents from '~/lib/mdx/mdxComponents'
 import { mdxSerialize } from '~/lib/mdx/mdxSerialize'
@@ -56,22 +55,6 @@ export async function getStaticProps({ params }: any) {
 }
 
 function BlogPostPage(props: any) {
-  // @ts-ignore
-  // const content = hydrate(props.blog.content, { components })
-  // const content = props.blog.content
-  const authorArray = props.blog.author.split(',')
-
-  const author = []
-  for (let i = 0; i < authorArray.length; i++) {
-    author.push(
-      // @ts-ignore
-      authors.find((authors: string) => {
-        // @ts-ignore
-        return authors.author_id === authorArray[i]
-      })
-    )
-  }
-
   return <LayoutComparison components={mdxComponents()} props={props} />
 }
 

@@ -12,13 +12,13 @@ export const data = {
   comparisons: [
     {
       name: 'Firebase',
-      url: '/alternatives/supabase-vs-firebase',
+      url: '/alternatives/openstead-vs-firebase',
       icon: migrationSolutions.solutions.find((solution) => solution.id === Solutions.firebase)
         ?.icon,
     },
     {
       name: 'Heroku Postgres',
-      url: '/alternatives/supabase-vs-heroku-postgres',
+      url: '/alternatives/openstead-vs-heroku-postgres',
       icon: ({ className }: ComparisonIconProps) => (
         <Image
           src="/images/logos/heroku-icon.svg"
@@ -31,7 +31,7 @@ export const data = {
     },
     {
       name: 'Auth0',
-      url: '/alternatives/supabase-vs-auth0',
+      url: '/alternatives/openstead-vs-auth0',
       icon: ({ className }: ComparisonIconProps) => (
         <>
           <Image
@@ -49,6 +49,25 @@ export const data = {
             className={cn(className, 'hidden dark:block')}
           />
         </>
+      ),
+    },
+    {
+      name: 'Neon',
+      url: '/alternatives/openstead-vs-neon',
+      icon: migrationSolutions.solutions.find((solution) => solution.id === Solutions.neon)
+        ?.icon,
+    },
+    {
+      name: 'Supabase',
+      url: '/alternatives/openstead-vs-supabase',
+      icon: ({ className }: ComparisonIconProps) => (
+        <Image
+          src="/images/supabase-logo-icon.svg"
+          alt=""
+          width={16}
+          height={16}
+          className={className}
+        />
       ),
     },
   ],

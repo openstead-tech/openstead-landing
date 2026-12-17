@@ -1,6 +1,21 @@
 [
   {
     "permanent": true,
+    "source": "/alternatives/supabase-vs-auth0",
+    "destination": "/alternatives/openstead-vs-auth0"
+  },
+  {
+    "permanent": true,
+    "source": "/alternatives/supabase-vs-firebase",
+    "destination": "/alternatives/openstead-vs-firebase"
+  },
+  {
+    "permanent": true,
+    "source": "/alternatives/supabase-vs-heroku-postgres",
+    "destination": "/alternatives/openstead-vs-heroku-postgres"
+  },
+  {
+    "permanent": true,
     "source": "/brand-assets",
     "destination": "/brand"
   },
