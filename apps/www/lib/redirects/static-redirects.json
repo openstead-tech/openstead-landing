@@ -1081,11 +1081,6 @@
   },
   {
     "permanent": true,
-    "source": "/contact/enterprise",
-    "destination": "https://forms.openstead.tech/enterprise"
-  },
-  {
-    "permanent": true,
     "source": "/legal/soc2",
     "destination": "https://forms.supabase.com/soc2"
   },

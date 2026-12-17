@@ -218,7 +218,7 @@ function CaseStudyPage(props: any) {
                           <div>
                             <Button asChild iconRight={<ChevronRight />}>
                               <Link
-                                href="https://forms.openstead.tech/enterprise"
+                                href="/contact/enterprise"
                                 className="no-underline"
                               >
                                 Contact sales

@@ -37,7 +37,7 @@ function ProductsCta(props: Props) {
             Start for free
           </StartYourProjectButton>
           <Button asChild size="small">
-            <Link href="https://forms.openstead.tech/enterprise">Contact Enterprise</Link>
+            <Link href="/contact/enterprise">Contact Enterprise</Link>
           </Button>
         </div>
       </div>
