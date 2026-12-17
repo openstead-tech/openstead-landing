@@ -21,7 +21,7 @@ export const AccountMenu = () => {
 
   const handleSignOut = async () => {
     await logOut()
-    window.location.reload()
+    window.location.assign('https://openstead-studio.onrender.com/logout')
   }
 
   return (

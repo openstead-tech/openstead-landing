@@ -5,11 +5,13 @@ import { getMenu } from 'data/nav'
 import { useSendTelemetryEvent } from 'lib/telemetry'
 import { usePathname } from 'next/navigation'
 import React, { useRef, useState } from 'react'
+import { useIsLoggedIn } from 'common'
 import { Button, cn, FloatingPlate } from 'ui'
 import { TopNavMenu, TopNavMenuItem, TopNavMenuLink } from 'ui-patterns/TopNav/TopNavMenu'
 import { TopNavMenuToggle } from 'ui-patterns/TopNav/TopNavMenuToggle'
 
 import GitHubButton from './GitHubButton'
+import { AccountMenu } from './AccountMenu'
 import { getLinkComponent } from './MenuItem'
 import { MobileMenu } from './MobileMenu'
 import RightClickBrandLogo from './RightClickBrandLogo'
@@ -26,6 +28,7 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const menu = getMenu()
   const sendTelemetryEvent = useSendTelemetryEvent()
+  const isLoggedIn = useIsLoggedIn()
 
   const isGAWeekSection = pathname?.startsWith('/ga-week')
   const isStateOfStartupsPage = pathname?.startsWith('/state-of-startups')
@@ -102,6 +105,15 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
               </div>
               <div className="flex items-center gap-2 opacity-0 animate-fade-in scale-100! delay-300">
                 <GitHubButton />
+                {isLoggedIn ? (
+                  <div className="hidden items-center gap-2 lg:flex">
+                    <Button asChild>
+                      <a href="https://openstead-studio.onrender.com/organizations">Dashboard</a>
+                    </Button>
+                    <AccountMenu />
+                  </div>
+                ) : (
+                  <>
                       {isStateOfStartupsPage ? (
                         <FloatingPlate rounded="md" className="hidden lg:inline-flex">
                           <Button asChild>
@@ -146,6 +158,8 @@ const Nav = ({ hideNavbar, stickyNavbar = true }: Props) => {
                           Start your project
                         </a>
                       </Button>
+                  </>
+                )}
 
               </div>
             </div>
