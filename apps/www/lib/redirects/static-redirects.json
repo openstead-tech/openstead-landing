@@ -1082,7 +1082,7 @@
   {
     "permanent": true,
     "source": "/contact/enterprise",
-    "destination": "https://forms.supabase.com/enterprise"
+    "destination": "https://forms.openstead.tech/enterprise"
   },
   {
     "permanent": true,

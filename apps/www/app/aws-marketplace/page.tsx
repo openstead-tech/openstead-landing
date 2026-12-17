@@ -11,7 +11,7 @@ import Panel from '@/components/Panel'
 import BackgroundPattern from '@/components/Partners/BackgroundPattern'
 import { AWS_MARKETPLACE_DOCS_URL, AWS_MARKETPLACE_LANDING_URL } from '@/lib/aws-marketplace'
 
-const ENTERPRISE_CONTACT_URL = 'https://forms.supabase.com/enterprise'
+const ENTERPRISE_CONTACT_URL = 'https://forms.openstead.tech/enterprise'
 
 export const metadata: Metadata = {
   title: 'Supabase on AWS Marketplace',
