@@ -6,9 +6,17 @@ import { Button } from 'ui'
 import SectionContainer from '@/components/Layouts/SectionContainer'
 
 export function Hero() {
-
   return (
-    <SectionContainer className="pt-12 pb-8 md:pt-40! md:pb-16">
+    <section className="relative isolate overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[url('/images/home/halftone-great-wall.webp')] bg-cover bg-center opacity-45 dark:opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/35"
+      />
+      <SectionContainer className="relative z-10 pt-12 pb-8 md:pt-40! md:pb-16">
       <div className="flex flex-col gap-6 lg:gap-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-end">
           <h1 className="text-foreground text-4xl sm:text-5xl sm:leading-none">
@@ -37,6 +45,7 @@ export function Hero() {
           </Button>
         </div>
       </div>
-    </SectionContainer>
+      </SectionContainer>
+    </section>
   )
 }

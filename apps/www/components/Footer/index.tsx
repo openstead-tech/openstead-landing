@@ -19,6 +19,7 @@ import { ThemeToggle } from 'ui-patterns/ThemeToggle'
 
 import useDarkLaunchWeeks from '../../hooks/useDarkLaunchWeeks'
 import SectionContainer from '../Layouts/SectionContainer'
+import DitheredRidges from './DitheredRidges'
 
 interface Props {
   className?: string
@@ -166,6 +167,7 @@ const Footer = (props: Props) => {
           </div>
         </div>
       </SectionContainer>
+      <DitheredRidges />
     </footer>
   )
 }
