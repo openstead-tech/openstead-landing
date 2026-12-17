@@ -211,12 +211,12 @@ export function WaitlistForm() {
                 <span>Project ID</span>
                 <InfoTooltip className="max-w-[450px] text-foreground-light text-pretty">
                   <p>
-                    The project ID shown in your Openstead Studio project settings. See{' '}
+                    The project ID shown in your Openstead project settings. See{' '}
                     <a
                       className="hover:text-foreground underline"
                       target="_blank"
                       rel="noreferrer"
-                      href="https://openstead-studio.onrender.com"
+                      href="https://app.openstead.tech"
                     >
                       Settings → General
                     </a>

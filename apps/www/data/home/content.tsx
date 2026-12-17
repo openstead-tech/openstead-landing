@@ -32,7 +32,7 @@ export default () => {
       image: '/images/index/gradient-bg.png',
       cta: {
         label: 'Start your project',
-        link: 'https://openstead-studio.onrender.com/',
+        link: 'https://app.openstead.tech/',
       },
       secondaryCta: {
         label: 'Documentation',

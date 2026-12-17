@@ -37,7 +37,7 @@ export default (isMobile?: boolean) => ({
     icon: PRODUCT_MODULES.vector.icon[24],
     cta: {
       label: 'Launch a free database',
-      link: 'https://openstead-studio.onrender.com/organizations',
+      link: 'https://app.openstead.tech/organizations',
     },
     secondaryCta: {
       label: 'Explore documentation',

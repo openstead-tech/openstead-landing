@@ -31,7 +31,7 @@ export function Hero() {
         <div className="flex items-center gap-2">
           <Button variant="primary" asChild size="medium">
             <a
-              href="https://openstead-studio.onrender.com/"
+              href="https://app.openstead.tech/"
             >
               Start your project
             </a>

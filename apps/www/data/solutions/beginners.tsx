@@ -471,7 +471,7 @@ const data: () => {
       subheading: 'Follow our channels for project updates and learning resources.',
       ctas: null,
       tweets: [
-        { text: 'Create a Postgres project and explore your database in Studio.', url: 'https://x.com/openstead', handle: 'openstead', img_url: '/brand-assets/openstead-mark.svg' },
+        { text: 'Create a Postgres project and explore your database in your Dashboard.', url: 'https://x.com/openstead', handle: 'openstead', img_url: '/brand-assets/openstead-mark.svg' },
         { text: 'Manage your schema, data, and project settings in one workspace.', url: 'https://x.com/openstead', handle: 'openstead', img_url: '/brand-assets/openstead-mark.svg' },
         { text: 'Follow Openstead for new guides and product updates.', url: 'https://x.com/openstead', handle: 'openstead', img_url: '/brand-assets/openstead-mark.svg' },
       ],
@@ -562,7 +562,7 @@ The output should use the following instructions:
           code: `{
   "mcpServers": {
     "openstead": {
-      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "url": "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp",
       "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
@@ -572,7 +572,7 @@ The output should use the following instructions:
           lang: 'bash',
           title: 'Codex',
           code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
-codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+codex mcp add openstead --url "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
         },
       ],
     },

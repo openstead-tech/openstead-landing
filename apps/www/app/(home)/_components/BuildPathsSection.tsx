@@ -6,7 +6,7 @@ const paths = [
   {
     number: '01',
     title: 'Start with Postgres',
-    description: 'Create a managed database and work with your schema, tables, and SQL in Studio.',
+    description: 'Create a managed database and work with your schema, tables, and SQL in your Dashboard.',
     href: '/database',
     action: 'Explore Database',
   },
@@ -14,8 +14,8 @@ const paths = [
     number: '02',
     title: 'Connect your application',
     description: 'Use a project URL and publishable key to connect your app to Openstead.',
-    href: 'https://openstead-studio.onrender.com/',
-    action: 'Open Studio',
+    href: 'https://app.openstead.tech/',
+    action: 'Open Dashboard',
   },
   {
     number: '03',

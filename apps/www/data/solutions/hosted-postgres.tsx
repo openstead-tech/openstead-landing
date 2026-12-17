@@ -73,7 +73,7 @@ const data: () => {
     metadata: {
       metaTitle: 'Hosted Postgres | Openstead',
       metaDescription:
-        'Start a Postgres project with Openstead Studio. Explore your schema, data, and project settings from one dashboard.',
+        'Start a Postgres project with Openstead Dashboard. Explore your schema, data, and project settings from one dashboard.',
     },
     heroSection: {
       id: 'hero',
@@ -81,7 +81,7 @@ const data: () => {
       h1: <>Managed Postgres in seconds.</>,
       subheader: [
         <>
-          Start with a Postgres project and inspect it in Studio:
+          Start with a Postgres project and inspect it in :
           advisors, connection pooling, APIs, and everything you need to run Postgres in production.
           The rest of the platform is ready when you need it.
         </>,
@@ -116,7 +116,7 @@ const data: () => {
           </p>
           <Logos showHeading={false} className="pb-0!" />
           <p className="text-center text-sm text-foreground-lighter">
-            Postgres projects and a familiar Studio workspace
+            Postgres projects and a familiar workspace
           </p>
         </div>
       ),
@@ -152,7 +152,7 @@ const data: () => {
           icon: LayoutDashboard,
           heading: 'More than a database, from day one',
           subheading:
-            'Use Studio to inspect your database, edit tables, run SQL, and review your project settings.',
+            'Use your Dashboard to inspect your database, edit tables, run SQL, and review your project settings.',
         },
         {
           id: 'built-to-scale',
@@ -171,7 +171,7 @@ const data: () => {
       rows: [
         { feature: 'Plan price', values: ['See pricing', 'See pricing'] },
         { feature: 'Postgres project', values: [true, true] },
-        { feature: 'Studio dashboard', values: [true, true] },
+        { feature: 'Your dashboard', values: [true, true] },
         { feature: 'SQL and table editors', values: [true, true] },
         { feature: 'Project access settings', values: [true, true] },
         { feature: 'Team collaboration', values: ['See plan', 'See plan'] },
@@ -184,7 +184,7 @@ const data: () => {
       id: 'included',
       heading: 'More than a database',
       subheading:
-        'Explore the tools available for your Postgres project in Studio.',
+        'Explore the tools available for your Postgres project in your Dashboard.',
       features: [
         {
           id: 'managed-postgres',
@@ -195,7 +195,7 @@ const data: () => {
         },
         {
           id: 'studio-dashboard',
-          title: 'Studio dashboard',
+          title: 'Your dashboard',
           description:
             'Manage your database from a clean UI: browse data, inspect schema, and run queries from anywhere.',
           icon: LayoutDashboard,
@@ -366,7 +366,7 @@ const data: () => {
         </>
       ),
       subheading:
-        'Build on Postgres and inspect your schema, data, and project configuration in Studio.',
+        'Build on Postgres and inspect your schema, data, and project configuration in your Dashboard.',
       highlights: [
         {
           heading: 'Postgres',
@@ -498,7 +498,7 @@ const data: () => {
       id: 'platform-upsell',
       title: <>Postgres now. The rest of the backend when you want it.</>,
       subtitle:
-        'Start with Postgres and use Studio to manage your database project.',
+        'Start with Postgres and use your Dashboard to manage your database project.',
       primaryCta: {
         label: 'Explore the full platform',
         url: '/',
@@ -548,13 +548,13 @@ const data: () => {
         { lang: 'json', title: 'Cursor', code: `{
   "mcpServers": {
     "openstead": {
-      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "url": "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp",
       "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
 }` },
         { lang: 'bash', title: 'Codex', code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
-codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN` },
+codex mcp add openstead --url "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN` },
       ],
     },
   }

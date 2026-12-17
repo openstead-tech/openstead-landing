@@ -8,7 +8,7 @@ export default function KbLayout({ children }: { children: React.ReactNode }) {
         <nav className="flex items-center gap-6 text-sm text-foreground-light">
           <a href="/kb/topics/faqs" className="hover:text-foreground">FAQs</a>
           <Link href="/support" className="hover:text-foreground">Support</Link>
-          <a href="https://openstead-studio.onrender.com/" className="hover:text-foreground">Sign in</a>
+          <a href="https://app.openstead.tech/" className="hover:text-foreground">Sign in</a>
         </nav>
       </header>
       <main>{children}</main>

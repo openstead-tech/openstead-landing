@@ -1087,7 +1087,7 @@
   {
     "permanent": true,
     "source": "/support/new",
-    "destination": "https://openstead-studio.onrender.com/support/new"
+    "destination": "https://app.openstead.tech/support/new"
   },
   {
     "permanent": true,

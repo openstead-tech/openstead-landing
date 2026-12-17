@@ -35,4 +35,4 @@
 ## Links
 
 - Documentation: https://github.com/citusdata/pg_cron
-- Dashboard: https://openstead-studio.onrender.com/organizations
+- Dashboard: https://app.openstead.tech/organizations

@@ -119,7 +119,7 @@ const data: () => {
           icon: CubeIcon,
           heading: 'A complete development platform',
           subheading:
-            'Start with Postgres and use Studio to inspect your schema, data, and project settings.',
+            'Start with Postgres and use your Dashboard to inspect your schema, data, and project settings.',
         },
         {
           id: 'scalable',
@@ -324,7 +324,7 @@ const data: () => {
           icon: MainProducts[PRODUCT_SHORTNAMES.FUNCTIONS].icon,
           subheading: (
             <>
-              Use Studio to <span className="text-foreground">review your project</span> as you build.
+              Use your Dashboard to <span className="text-foreground">review your project</span> as you build.
             </>
           ),
           className: 'border-l-0! sm:border-l! lg:border-l-0!',
@@ -569,14 +569,14 @@ const data: () => {
         </>
       ),
       subheading:
-        "Build on Postgres and inspect your schema, data, and project settings in Studio.",
+        "Build on Postgres and inspect your schema, data, and project settings in your Dashboard.",
       highlights: [
         {
           heading: 'Postgres',
           subheading: 'Query your data with SQL',
         },
         {
-          heading: 'Studio',
+          heading: 'Dashboard',
           subheading: 'Manage your project in one place',
         },
       ],
@@ -755,7 +755,7 @@ const data: () => {
           code: `{
   "mcpServers": {
     "openstead": {
-      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "url": "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp",
       "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
@@ -765,7 +765,7 @@ const data: () => {
           lang: 'bash',
           title: 'Codex',
           code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
-codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+codex mcp add openstead --url "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
         },
       ]
     },

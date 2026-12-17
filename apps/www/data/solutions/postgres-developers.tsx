@@ -681,14 +681,14 @@ const data: () => {
         </>
       ),
       subheading:
-        'Build on Postgres and use Studio to inspect your schema, manage data, and configure project access.',
+        'Build on Postgres and use your Dashboard to inspect your schema, manage data, and configure project access.',
       highlights: [
         {
           heading: 'Postgres',
           subheading: 'A database you can query with SQL',
         },
         {
-          heading: 'Studio',
+          heading: 'Dashboard',
           subheading: 'One place to manage your project',
         },
       ],
@@ -915,7 +915,7 @@ The output should use the following instructions:
           code: `{
   "mcpServers": {
     "openstead": {
-      "url": "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp",
+      "url": "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp",
       "headers": { "Authorization": "Bearer <studio-token>" }
     }
   }
@@ -925,7 +925,7 @@ The output should use the following instructions:
           lang: 'bash',
           title: 'Codex',
           code: `export OPENSTEAD_STUDIO_TOKEN=<studio-token>
-codex mcp add openstead --url "https://openstead-studio.onrender.com/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
+codex mcp add openstead --url "https://app.openstead.tech/api/platform/projects/<project-ref>/mcp" --bearer-token-env-var OPENSTEAD_STUDIO_TOKEN`,
         },
       ],
     },

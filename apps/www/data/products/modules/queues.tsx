@@ -8,7 +8,7 @@ export default () => ({
   metaDescription:
     'Postgres module that uses the pgmq database extension to manage Message Queues with guaranteed delivery.',
   metaImage: '/images/modules/queues/og.png',
-  url: 'https://openstead-studio.onrender.com/organizations',
+  url: 'https://app.openstead.tech/organizations',
   docsUrl: 'https://github.com/pgmq/pgmq',
   heroSection: {
     title: 'Openstead Queues',
@@ -22,7 +22,7 @@ export default () => ({
     icon: PRODUCT_MODULES.queues.icon[24],
     cta: {
       label: 'Create your first Queue',
-      link: 'https://openstead-studio.onrender.com/organizations',
+      link: 'https://app.openstead.tech/organizations',
     },
     secondaryCta: {
       label: 'Explore documentation',
@@ -176,7 +176,7 @@ export default () => ({
     subheading: 'Create Queues and manage messages using SQL with any Postgres client.',
     cta: {
       label: 'Start message queuing',
-      url: 'https://openstead-studio.onrender.com/organizations',
+      url: 'https://app.openstead.tech/organizations',
     },
     image: (
       <Image
@@ -201,7 +201,7 @@ export default () => ({
       'Create and manage messages through SQL or the PostgREST API.',
     cta: {
       label: 'Start message queuing',
-      url: 'https://openstead-studio.onrender.com/organizations',
+      url: 'https://app.openstead.tech/organizations',
     },
     reverse: true,
     image: (
@@ -228,7 +228,7 @@ export default () => ({
       'Create Queues and manage messages in the Dashboard as well as monitor your Queues and message processing in real-time.',
     cta: {
       label: 'Start message queuing',
-      url: 'https://openstead-studio.onrender.com/organizations',
+      url: 'https://app.openstead.tech/organizations',
     },
     image: (
       <Image

@@ -1,7 +1,7 @@
 import { DASHBOARD_SIGN_UP_URL } from 'common/constants/dashboard-urls'
 
 export { DASHBOARD_SIGN_IN_URL, DASHBOARD_SIGN_UP_URL } from 'common/constants/dashboard-urls'
-export const DASHBOARD_URL = 'https://openstead-studio.onrender.com/organizations'
+export const DASHBOARD_URL = 'https://app.openstead.tech/organizations'
 
 /** Homepage/product "Start your project" CTA: sign-up for guests, dashboard for signed-in users. */
 export function getDashboardCtaHref(isLoggedIn: boolean): string {

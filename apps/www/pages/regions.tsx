@@ -48,8 +48,8 @@ const RegionsPage = () => {
               <br /> See where projects run.
               </>
             }
-            subheader="Hosted project runtimes currently run in Helsinki, Finland. Check your project in Openstead Studio for its assigned location."
-            cta={{ label: 'Open Studio', link: 'https://openstead-studio.onrender.com/' }}
+            subheader="Hosted project runtimes currently run in Helsinki, Finland. Check your project in Openstead Dashboard for its assigned location."
+            cta={{ label: 'Open Dashboard', link: 'https://app.openstead.tech/' }}
             secondaryCta={{ label: 'Security', link: '/security' }}
           />
         </SectionContainer>

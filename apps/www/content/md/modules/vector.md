@@ -46,4 +46,4 @@ Openstead Vector is an AI toolkit that lets you store vector embeddings alongsid
 
 - Documentation: https://github.com/pgvector/pgvector
 - Python client: https://github.com/pgvector/pgvector-python
-- Dashboard: https://openstead-studio.onrender.com/organizations
+- Dashboard: https://app.openstead.tech/organizations
