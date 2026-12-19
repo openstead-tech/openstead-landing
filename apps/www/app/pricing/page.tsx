@@ -7,23 +7,16 @@ import { breadcrumbListSchema, serializeJsonLd } from '@/lib/json-ld'
 import { mdAlternates } from '@/lib/md-alternates'
 
 export const metadata: Metadata = {
-  title: 'Pricing & Fees | Supabase',
-  description:
-    "Explore Supabase fees and pricing information. Find our competitive pricing Plans, with no hidden pricing. We have a generous Free Plan for those getting started, and Pay As You Go for those scaling up. Projects on paid plans aren't paused for inactivity.",
+  title: 'Pricing | Openstead',
+  description: 'Openstead plans for individuals and teams. Start free, or choose Pro or Team billing monthly in USD.',
   alternates: {
     ...canonicalAlternates('/pricing'),
     ...mdAlternates('pricing'),
   },
   openGraph: {
-    title: 'Pricing & Fees | Supabase',
-    description:
-      "Explore Supabase fees and pricing information. Find our competitive pricing Plans, with no hidden pricing. We have a generous Free Plan for those getting started, and Pay As You Go for those scaling up. Projects on paid plans aren't paused for inactivity.",
-    url: 'https://supabase.com/pricing',
-    images: [
-      {
-        url: 'https://supabase.com/images/og/supabase-og.png',
-      },
-    ],
+    title: 'Pricing | Openstead',
+    description: 'Openstead plans for individuals and teams. Start free, or choose Pro or Team billing monthly in USD.',
+    url: 'https://openstead.tech/pricing',
   },
 }
 

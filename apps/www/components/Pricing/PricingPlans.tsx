@@ -126,23 +126,9 @@ const PricingPlans = ({ organizations, hasExistingOrganizations }: PricingPlansP
                       )}
                     </Button>
                   )}
-                  {footer || isUpgradablePlan ? (
+                  {footer ? (
                     <p className="mt-4 recessed-surface rounded-lg px-3 py-2.5 text-[13px] leading-5 text-foreground-light whitespace-pre-wrap text-pretty">
-                      {isUpgradablePlan ? (
-                        <span>
-                          First project included.
-                          <br />
-                          Additional from $10/mo.
-                          <Link
-                            href="#addon-compute"
-                            className="block w-fit underline underline-offset-2 hover:text-foreground"
-                          >
-                            See how pricing scales
-                          </Link>
-                        </span>
-                      ) : (
-                        footer
-                      )}
+                      {footer}
                     </p>
                   ) : null}
                   <div aria-hidden="true" className="mt-auto pt-6">
